@@ -203,10 +203,8 @@
 ### September 21
 
 * **Phase 1 Deliverables Code Freeze & Submission:**
-* Updated and committed `PROGRESS_LOG.md` to GitHub.
+* Updated and committed [Progress Log file](Progress_logs.md) to GitHub.
 
 
-* Uploaded final `Punjab_Agriculture_Source_Inventory.xlsx` to the submission portal.
+* Uploaded final [Phase 1 CSV file](docs\Punjab-Phase-1 Submission.csv) to the submission portal.
 
-
-* Submitted presentation deck and GitHub repository link for Phase 1 Evaluation (Sept 21–25 evaluation window).
