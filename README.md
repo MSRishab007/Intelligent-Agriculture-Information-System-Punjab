@@ -21,5 +21,5 @@
 ### September 21
 
 **Phase 1 Deliverables Code Freeze & Submission:**
-* Updated and committed [Progress Log file](Progress_logs.md) to GitHub.
-* Uploaded final [Phase 1 CSV file](../docs/Punjab-Phase-1-Submission.csv) to the submission portal.
+* Updated and committed [Progress Log file](logs/Progress_logs.md) to GitHub.
+* Uploaded final [Phase 1 CSV file](docs/Punjab-Phase-1-Submission.csv) to the submission portal.
