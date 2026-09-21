@@ -8,16 +8,13 @@
 
 **Team Members & Roles:**
 
-* **Source Lead:** Data discovery, URL verification, licensing, and manifest tracking.
+* **Ashish Shetty (2025H1030064P)** **Source and Evaluation Lead:** Data discovery, URL verification, licensing, and manifest tracking, benchmark setup, eval dataset creation, provenance validation, and error analysis.
 
 
-* **Data Engineering Lead:** Schema design, database architecture, scraper scripts, and dynamic payload parsing.
+* **Manmay Maheshwari (2025H1030049P)** **Data Engineering Lead:** Schema design, database architecture, scraper scripts, and dynamic payload parsing.
 
 
-* **Model Lead:** Agentic AI workflow, multi-modal layout OCR setup, Gurmukhi NLP pipeline, and fine-tuning strategy.
-
-
-* **Evaluation Lead:** Benchmark setup, eval dataset creation, provenance validation, and error analysis.
+* **S Rishab (2025H1030066P)**  **Model Lead:** Agentic AI workflow, multi-modal layout OCR setup, Gurmukhi NLP pipeline, and fine-tuning strategy.
 
 
 
@@ -51,7 +48,7 @@
 * **Ethics & Compliance Verification:** Signed the course IP/NDA agreements covering responsible scraping, data use, and artifact IP policies.
 
 
-* **GitHub Repository Setup:** Initialized private GitHub repository `TEAMID_PUNJAB_AGRICULTURE`.
+* **GitHub Repository Setup:** Initialized private GitHub repository.
 
 
 * **Collaborator Access:** Added Course Instructor (`Dajyu-20188`) and TA (`aniketaw`) as repository collaborators as required by project guidelines.
@@ -61,22 +58,6 @@
 ### September 10
 
 * **Directory Structure Setup:** Standardized the workspace layout:
-```text
-├── docs/
-├── data/
-│   ├── raw/
-│   └── processed/
-├── src/
-│   ├── scrapers/
-│   └── models/
-├── manifest.csv
-├── PROGRESS_LOG.md
-└── README.md
-
-```
-
-
-* **Git Governance:** Created `.gitignore` rules preventing accidental commit of raw PDF binaries, database dumps, and API keys.
 
 
 
