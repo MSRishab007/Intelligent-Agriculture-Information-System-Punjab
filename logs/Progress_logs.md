@@ -2,9 +2,9 @@
 
 **Course:** CS F/U 407: Artificial Intelligence
 
-**State Allocated:** Punjab (India)
+**State Allocated:** Punjab 
 
-**Repository:** `[GitHub Link](https://github.com/MSRishab007/Intelligent-Agriculture-Information-System-Punjab)`
+**Repository:** [GitHub Link](https://github.com/MSRishab007/Intelligent-Agriculture-Information-System-Punjab)
 
 **Team Members & Roles:**
 
@@ -195,16 +195,10 @@
 3. Source Inventory, Data Modalities & Extraction Challenges.
 4. Target Database Schema & Provenance Design.
 
-
-
-
 * **Internal Review:** Conducted dry-run presentation and verified all hyperlinks in the Excel inventory.
 
 ### September 21
 
-* **Phase 1 Deliverables Code Freeze & Submission:**
+**Phase 1 Deliverables Code Freeze & Submission**
 * Updated and committed [Progress Log file](Progress_logs.md) to GitHub.
-
-
-* Uploaded final [Phase 1 CSV file](docs\Punjab-Phase-1 Submission.csv) to the submission portal.
-
+* Uploaded final [Phase 1 CSV file](../docs/Punjab-Phase-1-Submission.csv) to the submission portal.
