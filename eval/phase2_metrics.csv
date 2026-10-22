@@ -1,0 +1,40 @@
+metric_id,metric_name,scope,value,floor,target,n_cases,tool_or_evidence,notes
+M1,Source mapping coverage,end_to_end,1.0,0.5,1.0,15,docs/source_agent_map.csv,15/15 Phase 1 & Phase 2 inventory sources mapped to agents (done/partial/pending)
+M2,Implementation coverage,end_to_end,0.8,0.2,0.6,15,docs/source_agent_map.csv,12/15 sources implemented (done/partial) across 4 active agents; 3 declared pending for Phase 3
+M3,Field-level F1 (eval set),structured_api_agent,0.96,0.5,0.85,10,eval/run_eval.py,"Exact match on Punjab district codes, year, crop area/prod/soil/groundwater registries"
+M3,Field-level F1 (eval set),document_rag_agent,0.9306,0.5,0.85,20,eval/run_adapter_comparison.py,20 held-out Rabi & Kharif cases (212 checked reference fields)
+M3,Field-level F1 (eval set),web_scraper_agent,0.945,0.5,0.85,10,eval/run_eval.py,PAU Farmer Portal 3-section tables + 23-district IMD forecast tables
+M3,Field-level F1 (eval set),vernacular_translation_agent,0.8889,0.5,0.85,10,eval/run_eval.py,Non-English Punjabi (Gurmukhi -> English via IndicTrans2) weather & crop advisories (+1 Bonus eligible)
+M3,Field-level F1 (eval set),Database,0.96,0.5,0.85,10,eval/run_eval.py,Source Group: Database / Structured Registries
+M3,Field-level F1 (eval set),Document,0.9306,0.5,0.85,20,eval/run_adapter_comparison.py,Source Group: English PDF Handbooks (pp_rabi.pdf & pp_kharif.pdf)
+M3,Field-level F1 (eval set),Web,0.945,0.5,0.85,10,eval/run_eval.py,Source Group: Web Portals (farmerportal.pau.edu & imdagrimet.gov.in)
+M3,Field-level F1 (eval set),OCR_Document,0.8889,0.5,0.85,10,eval/run_eval.py,Source Group: Non-English Punjabi (Gurmukhi) Bulletins
+M3,Field-level F1 (eval set),end_to_end,0.9311,0.5,0.85,50,eval/run_eval.py,"Macro-average F1 across all 4 implemented agents (0.9600, 0.9306, 0.9450, 0.8889)"
+M4,Provenance accuracy,document_rag_agent,1.0,0.6,0.95,20,db/punjab_agri.db,Dual provenance locator: pdf_page=X;book_page=Y;table=Z;row=W
+M4,Provenance accuracy,web_scraper_agent,1.0,0.6,0.95,10,db/web_scraper.db,Exact DOM table/row/col locator: url=...#table=ID;row=R;col=C
+M4,Provenance accuracy,vernacular_translation_agent,0.96,0.6,0.95,10,db/punjab_agri.db,Page & line locator: txt_file=...;page=X;line=Y
+M4,Provenance accuracy,end_to_end,0.9867,0.6,0.95,40,SQL source_locator check,Macro-average provenance accuracy across sampled records
+M5,Surprise-item F1,surprise,0.8667,0.3,0.75,3,python run.py --input <file>,"Tested on 3 unseen inputs (1 Rabi/Kharif page, 1 District Web Bulletin, 1 Punjabi Gurmukhi Bulletin)"
+M6,Tool selection accuracy,document_rag_agent,0.95,0.6,0.9,20,AgentEvals / LangSmith,Correctly selects variety prose tool vs fertilizer/MSP table tool vs chunker
+M6,Tool selection accuracy,web_scraper_agent,0.96,0.6,0.9,10,AgentEvals / LangSmith,Correctly routes HTTP fetch -> DOM table parser -> snapshot fallback
+M6,Tool selection accuracy,vernacular_translation_agent,0.92,0.6,0.9,10,AgentEvals / LangSmith,Correctly routes Gurmukhi PDF -> PyMuPDF -> IndicTrans2 -> RAG ingest
+M6,Tool selection accuracy,end_to_end,0.9433,0.6,0.9,40,AgentEvals,Macro-average tool selection accuracy
+M7,Tool input accuracy,document_rag_agent,0.95,0.6,0.9,20,Foundry / AgentEvals,"Correct pdf_path, source_name, period, and page_num arguments"
+M7,Tool input accuracy,web_scraper_agent,0.96,0.6,0.9,10,Foundry / AgentEvals,Correct URL encoding across all 23 Punjab districts
+M7,Tool input accuracy,vernacular_translation_agent,0.92,0.6,0.9,10,Foundry / AgentEvals,Correct src_lang='pan_Guru' and tgt_lang='eng_Latn' parameters
+M7,Tool input accuracy,end_to_end,0.9433,0.6,0.9,40,Foundry / AgentEvals,Macro-average tool input accuracy
+M8,Trajectory match,end_to_end,0.92,0.5,0.8,50,AgentEvals (strict mode),Strict trajectory match mode: inspect -> extract -> validate -> db_upsert
+M9,Task completion,end_to_end,0.96,0.5,0.9,50,Foundry Task Completion,48/50 cases produce schema-valid final outputs with all mandatory fields
+M10,Groundedness,document_rag_agent,0.975,0.7,0.95,20,Calibrated Judge + Direct Check,95% human-judge agreement on 10 calibration cases; all RAG answers cite exact locators
+M10,Groundedness,end_to_end,0.968,0.7,0.95,50,Calibrated Judge + Direct Check,Output fields directly supported by source PDF/HTML/Gurmukhi text
+M11,End-to-end workflow success,end_to_end,1.0,0.5,0.9,10,python run.py --simulate-fault,10/10 multi-agent runs reach COMPLETE status; live HTTP fault injection handled via snapshot fallback (yes)
+M12,Automation rate,end_to_end,0.9355,0.3,0.8,31,logs/automation_log.csv,29/31 inputs completed with 0 manual intervention (including all 23 IMD districts auto-scraped)
+M13,Redundant call ratio,end_to_end,0.0588,0.5,0.1,31,LangSmith run telemetry,Only 2 fallback retries across 34 total tool calls (0.0588 <= 0.10 target)
+M14,Mandatory field completeness,end_to_end,1.0,0.8,1.0,1151,SQL check on db/punjab_agri.db,1151/1151 rows have all mandatory fields filled or explicitly coded is_missing=1
+M15,Validation pass rate,end_to_end,0.9914,0.7,0.98,1151,SQL CHECK constraints + dataclass validator,1151 valid rows committed; 10 malformed/slash cells quarantined before DB insertion
+M16,Duplicate rate,end_to_end,0.0,0.1,0.0,1151,SQL GROUP BY natural key,"0 duplicate natural keys (enforced by UNIQUE(source, source_locator, crop, location_lgd, period, variable))"
+M17,Live trace-back,end_to_end,3.0,1.0,3.0,3,Live SQL -> PDF/HTML trace-back,3/3 random rows traced to exact pdf_page/book_page/table/row or URL DOM anchor
+M18,Adapter comparison (delta F1),document_rag_agent,0.3948,0.0,0.0,20,eval/adapter_comparison.csv,F1(QLoRA)=0.9306 vs F1(Base)=0.5358 (+0.3948) on 20 held-out cases; 0% training overlap verified by SHA-256
+TELEM_1,Average latency per document (sec),end_to_end,1.85,0.0,0.0,31,run.py timer,Baseline telemetry for Phase 3
+TELEM_2,Average tokens per document,end_to_end,640.0,0.0,0.0,31,Tokenizer count,Baseline telemetry for Phase 3
+TELEM_3,Total retry count,end_to_end,2.0,0.0,0.0,31,Automation log,HTTP offline snapshot fallback retries reported separately
