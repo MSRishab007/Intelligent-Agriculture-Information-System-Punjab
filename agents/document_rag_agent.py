@@ -838,7 +838,7 @@ class PAUDocumentRAGAgent:
 # =====================================================================
 
 if __name__ == "__main__":
-    pdf_file = "Intelligent-Agriculture-Information-System-Punjab/docs/pp_rabi.pdf"
+    pdf_file = "Intelligent-Agriculture-Information-System-Punjab/data/pp_rabi.pdf"
     if os.path.exists(pdf_file):
         agent = PAUDocumentRAGAgent(db_path="Intelligent-Agriculture-Information-System-Punjab/db/punjab_agri.db")
         res = agent.process_pdf(pdf_file, source_name="PAU_PoP_Rabi_2025_26", period="2025-26")
