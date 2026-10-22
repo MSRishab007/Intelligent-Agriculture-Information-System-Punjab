@@ -1,3 +1,42 @@
+CREATE TABLE IF NOT EXISTS lgd_locations (
+    lgd_code INTEGER PRIMARY KEY,
+    canonical_name TEXT NOT NULL UNIQUE,
+    admin_level TEXT NOT NULL CHECK (admin_level IN ('STATE', 'DISTRICT'))
+);
+
+CREATE TABLE IF NOT EXISTS extracted_records (
+    record_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    source TEXT NOT NULL,
+    source_type TEXT NOT NULL CHECK (source_type IN ('Database', 'Document', 'Web', 'OCR_Document')),
+    agent TEXT NOT NULL,
+    run_id TEXT NOT NULL,
+    source_locator TEXT NOT NULL,
+    crop TEXT NOT NULL,
+    variety_or_context TEXT,
+    location_lgd INTEGER NOT NULL,
+    location_name TEXT NOT NULL,
+    period TEXT NOT NULL,
+    variable TEXT NOT NULL,
+    raw_value TEXT,
+    raw_unit TEXT,
+    value REAL,
+    unit TEXT NOT NULL CHECK (unit IN ('kg/ha', 'ha', 'tonnes', 'INR/100kg', 'kg/acre', 'pH', 'g/kg', 'celsius', 'mm', 'percent', 'MISSING')),
+    is_missing INTEGER NOT NULL DEFAULT 0 CHECK (is_missing IN (0, 1)),
+    UNIQUE(source, source_locator, crop, location_lgd, period, variable),
+    CHECK (is_missing = 1 OR (value IS NOT NULL AND value >= -10.0 AND value <= 100000000.0))
+);
+
+CREATE TABLE IF NOT EXISTS rag_chunks (
+    chunk_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    source TEXT NOT NULL,
+    agent TEXT NOT NULL,
+    run_id TEXT NOT NULL,
+    source_locator TEXT NOT NULL,
+    crop TEXT NOT NULL,
+    language_original TEXT NOT NULL,
+    text_original TEXT NOT NULL,
+    text_english TEXT NOT NULL,
+    UNIQUE(source, source_locator)
 
 CREATE TABLE IF NOT EXISTS groundwater (
     state_code INTEGER,
