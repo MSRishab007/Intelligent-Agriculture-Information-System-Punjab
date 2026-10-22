@@ -1,0 +1,30 @@
+SOURCE: PAU_PoP_Kharif_2026 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 173
+
+165
+ANNEXURE  - I
+Minimum Support Price of Different Crops  
+                  (Rs. per quintal)
+Crop
+Crop Year
+2021-22 2022-23 2023-24 2024-25 2025-26
+Paddy (Common) 1940 2040 2183 2300 2369
+Paddy (Grade ‘A’) 1960 2060 2203 2320 2389
+Jowar (Hybrid) 2738 2970 3180 3371 3699
+Bajra 2250 2350 2500 2625 2775
+Maize 1870 1962 2090 2225 2400
+Tur (Arhar) 6300 6600 7000 7550 8000
+Moong 7275 7755 8558 8682 8768
+Mash (Urad) 6300 6600 6950 7400 7800
+Groundnut 5550 5850 6377 6783 7263
+Sunflower 6015 6400 6760 7280 7721
+Soybean 3950 4300 4600 4892 5328
+Sesamum 7307 7830 8635 9267 9846
+Cotton (Medium staple) 5726 6080 6620 7121 7710
+Cotton (Long staple) 6025 6380 7020 7521 8110
+Wheat 2015 2125 2275 2425 2585
+Barley 1635 1735 1850 1980 2150
+Gram 5230 5335 5440 5650 5875
+Lentil 5500 6000 6425 6700 7000
+Rapseed/Mustard 5050 5450 5650 5950 6200
+Sugarcane# 360/350/345 380/370/365 391/381/381 401/391/391 416/406/406
+#State-agreed price for early, mid and late sugarcane varieties
