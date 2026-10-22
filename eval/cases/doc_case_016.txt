@@ -1,0 +1,56 @@
+SOURCE: PAU_PoP_Kharif_2026 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 160
+
+152
+Table 1. Fertilizer recommendations (kg per acre) for major crops grown on 
+different fertility category soils
+Crops Soil test category
+Nitrogen Phosphorus
+Low Me-
+dium
+High Low Medium High Very high
+Urea SSP *DAP SSP *DAP SSP *DAP SSP *DAP
+Rice 110 90 70 75 27 -- -- -- -- -- --
+Maize 130 110 90 190 65 155 55 125 45 -- --
+Cotton 
+(Bt and non-Bt hybrids
+110 90 70 95 35 75 25 55 20 -- --
+Cotton (varieties) 80 65 50 95 35 75 25 55 20 -- --
+Sugarcane (plant crop) 165 130 100 75 25 -- -- -- -- -- --
+* For every 50 kg Diammonium phosphate, reduce the dose of Urea by 20 kg
+Since the organic carbon content also influences the amount of fertilizer phosphorus 
+required, the dose of phosphatic fertilizer should be decided based on both the soil organic 
+carbon and available phosphorus content as shown in table 2. As such, if the soil organic 
+carbon content is 0.4 to 0.6 per cent, reduce the phosphatic fertilizer dose by 25 per cent in 
+medium phosphorus soils, by 50 per cent in high phosphorus soils and omit its application 
+in very high phosphorus soils. If organic carbon content of the soil is more than 0.6 per 
+cent and available phosphorus is 5-9 kg per acre, reduce the dose by 50 per cent. However, 
+if soil phosphorus status is more than 9 kg per acre, omit the application of phosphatic 
+fertilizers. In all other categories viz. soil with less than 5 kg phosphorus/acre irrespective 
+of organic carbon content and soils with less than 0.4 per cent organic carbon irrespective 
+of soil phosphorus status, apply the recommended dose of phosphatic fertilizer.
+Table 2. Recommendations for fertilizer phosphorus based on available phosphorus 
+and organic carbon content in soils
+Soil organic
+carbon (%)
+Available Phosphorus (kg per acre)
+Low (below 5) Medium (5-9) High (9-20) Very High (above 20)
+Below 0.4 25% more than
+Recommended
+Recommended* 25% less than
+Recommended
+Nil
+0.4-0.6 25% more than
+Recommended
+25% less than
+Recommended
+50% less than
+Recommended
+Nil
+Above 0.6 25% more than
+Recommended
+50% less than
+Recommended
+Nil Nil
+*  Fertilizer dose for medium soils as given in table 1.
+Potassium: Based on the available potassium status, soils are grouped into two 
+categorizes viz. deficient (less than 55 kg K 2O/acre) and sufficient (more than 55 kg

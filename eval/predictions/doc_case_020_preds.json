@@ -1,0 +1,5 @@
+{
+  "case_id": "doc_case_020",
+  "base_raw": "```json\n{\n  \"district\": \"Sri Muktsar\",\n  \"sub_district\": \"Sahib\",\n  \"area_in_thousand_hectares\": 0.1,\n  \"production_in_thousand_tonnes\": 950,\n  \"average_yield_in_kg_per_ha\": 8.3\n}\n```",
+  "adapter_raw": "[\n  {\n    \"district\": \"Sas Nagar\",\n    \"crop\": \"Guava\",\n    \"variety\": \"PAU_PoP_Kharif_2026\",\n    \"source_locator\": \"docs/pp_kharif.pdf;page=178\"\n  },\n  {\n    \"district\": \"Sas Nagar\",\n    \"crop\": \"Guava\",\n    \"variety\": \"PAU_PoP_Kharif_2026\",\n    \"source_locator\": \"docs/pp_kharif.pdf;page=178\"\n  }\n]"
+}

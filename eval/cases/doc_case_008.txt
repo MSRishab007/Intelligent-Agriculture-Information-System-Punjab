@@ -1,0 +1,40 @@
+SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 152
+
+144
+and fertigate remaining P and K in 5 splits and N in 7 splits at 9 days interval starting 
+from 15 DAS. Apply sub surface drip irrigation at 7 days interval up to mid February and 
+thereafter at 5 days interval to wheat with fertigation of 80 % recommended dose of NPK. 
+In wheat, apply 1/5th dose of NPK at sowing and fertigated the remaining NPK in 
+8 splits at seven days interval starting from crown root initiation. In summer moong 
+fertigated NPK dose in 5 equal splits at 6 days interval starting from 10 DAS. Use urea, 
+mono ammonium phosphate and muraite of potash as source of N, P and K, respectively. 
+If dripper discharge is 2.2 litre per hour, the following schedule should be adopted for sub 
+surface drip irrigation in maize-wheat-summer moong cropping system:
+Crop Month Time of irrigation (Minutes)*
+Maize
+July 35
+Aug 35
+Sept 50
+Oct 30
+Wheat
+Dec 30
+Jan 65
+Feb 70
+March 50
+Summer Moong
+May 60
+June 45
+If discharge rate is different then t ime of irrigation may be adjusted proportionally by 
+the formula
+       = (2.2 x time of irrigation (min)*) ÷  Discharge of dripper (litre per hour)   
+In field experiments, sub surface drip irrigation and fertigation resulted in 18.4% higher 
+system productivity with saving of 28.5 % applied irrigation water and 20% nutrients than 
+control.
+33. Zero  till  direct  seeded  rice-Wheat: Place drip line having inline emitter with discharge 
+rate of 2 litre per hour having 30 cm spacing at 15 cm depth with lateral to lateral spacing of 
+67.5 cm. Sow rice in dry soil without rauni but just after sowing apply irrigation on alternate 
+days up to 21 days for proper establishment of the crop. Fertigate with 80 % recommended 
+dose of nitrogen in five equal splits starting from 15 days of sowing at 12 days interval. 
+Sow the wheat crop without pre sowing irrigation. Fertigate with 80 % recommended 
+dose of nitrogen in five equal splits starting from 21 days of sowing at 10 days interval. The 
+following schedule should be adopted for rice and wheat crops:

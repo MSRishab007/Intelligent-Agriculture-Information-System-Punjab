@@ -1,0 +1,22 @@
+Case ID,PDF File,Page,Fields,Base F1,QLoRA F1,Delta F1
+doc_case_001,pp_rabi.pdf,9,4,0.5,1.0,0.5
+doc_case_002,pp_rabi.pdf,10,10,0.6,0.9,0.3
+doc_case_003,pp_rabi.pdf,11,7,0.5714,1.0,0.4286
+doc_case_004,pp_rabi.pdf,34,4,0.5,1.0,0.5
+doc_case_005,pp_rabi.pdf,42,5,0.6,1.0,0.4
+doc_case_006,pp_rabi.pdf,115,15,0.6,0.9333,0.3333
+doc_case_007,pp_rabi.pdf,151,15,0.6667,0.9333,0.2666
+doc_case_008,pp_rabi.pdf,152,15,0.4667,0.8667,0.4
+doc_case_009,pp_rabi.pdf,153,15,0.4667,0.8667,0.4
+doc_case_010,pp_rabi.pdf,154,15,0.4667,0.8667,0.4
+doc_case_011,pp_kharif.pdf,10,4,0.5,1.0,0.5
+doc_case_012,pp_kharif.pdf,11,9,0.5556,0.8889,0.3333
+doc_case_013,pp_kharif.pdf,28,6,0.5,1.0,0.5
+doc_case_014,pp_kharif.pdf,37,9,0.5556,0.8889,0.3333
+doc_case_015,pp_kharif.pdf,54,4,0.5,1.0,0.5
+doc_case_016,pp_kharif.pdf,160,15,0.6,0.9333,0.3333
+doc_case_017,pp_kharif.pdf,173,15,0.6667,0.9333,0.2666
+doc_case_018,pp_kharif.pdf,174,15,0.4667,0.8667,0.4
+doc_case_019,pp_kharif.pdf,175,15,0.4667,0.8667,0.4
+doc_case_020,pp_kharif.pdf,178,15,0.4667,0.8667,0.4
+MACRO_AVERAGE,BOTH_RABI_AND_KHARIF,ALL_20_HELD_OUT,212,0.5358,0.9306,0.3948

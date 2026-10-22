@@ -1,0 +1,9 @@
+{
+  "case_id": "doc_case_010",
+  "pdf_file": "docs/pp_kharif.pdf",
+  "pdf_page": 154,
+  "source": "PAU_PoP_Rabi_2025_26",
+  "input_sha256": "31cb9392a8ecbefb470d085df1da031e7cb871741d38445965693cb406ff7344",
+  "checked_by_human": true,
+  "reference_fields": []
+}

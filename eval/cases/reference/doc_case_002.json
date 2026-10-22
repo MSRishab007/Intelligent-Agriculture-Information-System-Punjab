@@ -1,0 +1,62 @@
+{
+  "case_id": "doc_case_002",
+  "pdf_file": "docs/pp_kharif.pdf",
+  "pdf_page": 10,
+  "source": "PAU_PoP_Rabi_2025_26",
+  "input_sha256": "2c9f8e31a981e9d93feacb7fa5f26877b682023349c839e4965da97ded35c4a4",
+  "checked_by_human": true,
+  "reference_fields": [
+    {
+      "crop": "Rice (Paddy)",
+      "variety_or_context": "PR 133 (2026)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2026",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "30.5",
+      "raw_unit": "quintal/acre",
+      "value": 7536.7,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=10;book_page=2;section=Improved_Varieties;variety=PR 133"
+    },
+    {
+      "crop": "Rice (Paddy)",
+      "variety_or_context": "PR 132 (2025)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2026",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "31.5",
+      "raw_unit": "quintal/acre",
+      "value": 7783.81,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=10;book_page=2;section=Improved_Varieties;variety=PR 132"
+    },
+    {
+      "crop": "Rice (Paddy)",
+      "variety_or_context": "PR 131 (2022)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2026",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "31.0",
+      "raw_unit": "quintal/acre",
+      "value": 7660.26,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=10;book_page=2;section=Improved_Varieties;variety=PR 131"
+    },
+    {
+      "crop": "Rice (Paddy)",
+      "variety_or_context": "PR 130 (2022)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2026",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "30.0",
+      "raw_unit": "quintal/acre",
+      "value": 7413.15,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=10;book_page=2;section=Improved_Varieties;variety=PR 130"
+    }
+  ]
+}

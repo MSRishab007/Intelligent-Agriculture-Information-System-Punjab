@@ -1,0 +1,38 @@
+SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 154
+
+146
+Wheat November 40 21
+December 40 10
+January 40 10
+February 40 10
+March 40 7
+April 40 5
+If the discharge rate is different, then time of irrigation may be adjusted proportionally by the formula
+  = (1.6 x time of irrigation (min)*) ÷  Discharge of dripper (litre per hour)   
+ This system improves system productivity about 9% with saving of 53% applied 
+irrigation water and 20% nitrogen over conventional maize-wheat system.
+35. Cotton-Wheat: Place drip inline having emitter spacing of 20 cm at 20 cm depth 
+keeping lateral to lateral spacing of 67.5 cm. Sow one row of cotton at 67.5 cm spacing 
+and three rows of wheat at 22.5 cm spacing on each drip inline during respective season. 
+In cotton, apply irrigation at 5 days interval starting from 30-35 days after sowing (DAS). 
+Fertigate100 kg urea (45 kg N) per acre in 10 equal splits at 10 days interval starting from 
+30-35 DAS. 
+In wheat, apply irrigation at 7 days interval up to mid-February and thereafter at 5 
+days interval with fertigation of 80% recommended dose of NPK. Apply 1/5 dose of NPK 
+at sowing and fertigate the remaining NPK in eight equal splits at 7 days interval starting 
+from crown root initiation stage. If emitter discharge is 2.2 litre per hour, the following 
+schedule should be adopted: 
+Crop Month Time of irrigation (Minutes)*
+Cotton May 40
+June 40
+July 35
+August 30
+September 25
+Wheat December 30
+January 65
+February 70
+March 50
+April 50
+ If the discharge rate is different, then time of irrigation may be adjusted proportionally by 
+the formula
+  = (2.2 x time of irrigation (min)*) ÷  Discharge of dripper (litre per hour)

@@ -1,0 +1,35 @@
+SOURCE: PAU_PoP_Kharif_2026 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 178
+
+170
+District Sugarcane (Cane) Guara Seed
+A P Y A P Y
+Amritsar 5.2 414.4 79538 - - -
+Barnala 0.2 16.3 81367 - - -
+Bathinda 0.1 8.3 82524 2.9 1.2 427
+Faridkot 0.1 8.3 82524 - - -
+Fatehgarh Sahib 2.4 214.1 89209 - - -
+Fazilka 0.7 58.5 83505 4.2 3.6 850
+Ferozepur 0.1 8.3 82524 - - -
+Gurdaspur 20.8 1783.6 85749 - - -
+Hoshiarpur 26.6 2068.1 77749 - - -
+Jalandhar 10.5 875.7 83401 - - -
+Kapurthala 3.5 326.4 93266 - - -
+Ludhiana 2.5 218.8 87500 - - -
+Malerkotla 0.5 46.3 92580 - - -
+Mansa 0.1 8.3 82524 1.1 1.3 1150
+Moga - - - - - -
+Pathankot 4.0 316.9 79216 - - -
+Patiala 1.4 126.8 90577 - - -
+Rupnagar 2.3 144.9 62736 - - -
+SAS Nagar 1.5 131.6 87725 - - -
+Sangrur 0.5 45.6 91239 - - -
+SBS Nagar 5.1 409.0 80203 - - -
+Sri Muktsar 
+Sahib
+0.1 8.3 82524 0.3 0.3 950
+Tarn Taran 0.5 41.3 82524 - - -
+State 88.7 7279 82050 8.5 6.4 748
+A= Area in thousand ha, P= Production in thousand tonnes, Y= Average yield in kg/ha
+Source: Department of Agriculture and Farmers’ Welfare, Punjab
+District-wise Area, Production and Yield 
+of Various Kharif Crops in Punjab during 2024-25
