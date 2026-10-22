@@ -29,9 +29,9 @@ AGENTS_DIR = os.path.join(PROJECT_ROOT, "agents")
 if os.path.exists(AGENTS_DIR) and AGENTS_DIR not in sys.path:
     sys.path.insert(0, AGENTS_DIR)
 
-from document_rag_agent import PAUDocumentRAGAgent
-from web_scraper_agent import PunjabWebScraperAgent
-from structured_api_agent import build_punjab_agri_db
+from agents.document_rag_agent import PAUDocumentRAGAgent
+from agents.web_scraper_agent import PunjabWebScraperAgent
+from agents.structured_api_agent import build_punjab_agri_db
 
 
 def find_existing_path(*candidates: str) -> Optional[str]:
@@ -151,7 +151,7 @@ def run_all_agents(
     if gurmukhi_pdf and os.path.exists(gurmukhi_pdf):
         print(f"  * Translating Gurmukhi PDF '{gurmukhi_pdf}' -> '{translated_txt}' via IndicTrans2 (`pdf_to_text.py`)...")
         try:
-            from pdf_to_text import translate_pdf_to_txt
+            from agents.pdf_to_text import translate_pdf_to_txt
             translate_pdf_to_txt(gurmukhi_pdf, translated_txt)
         except Exception as exc:
             print(f"  [WARNING] Live IndicTrans2 model translation encountered error ({exc}); using existing translated text file '{translated_txt}'.")

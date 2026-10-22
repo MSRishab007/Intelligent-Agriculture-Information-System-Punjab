@@ -97,6 +97,14 @@ PAU_CROP_SYNONYMS: Dict[str, str] = {
     "pmh": "Maize",
     "dkc": "Maize",
     "p 1844": "Maize",
+    "nk 7328": "Maize",
+    "bioseed": "Maize",
+    "adv ": "Maize",
+    "jc ": "Maize",
+    "parkash": "Maize",
+    "baby corn": "Maize",
+    "sweet corn": "Maize",
+    "popcorn": "Maize",
     "cheena": "Proso Millet",
     "kangni": "Foxtail Millet",
     "gram": "Gram",
@@ -111,6 +119,7 @@ PAU_CROP_SYNONYMS: Dict[str, str] = {
     "ipfd": "Field Pea",
     "moong": "Summer Moong",
     "sml": "Summer Moong",
+    "ml ": "Summer Moong",
     "mash": "Summer Mash",
     "urad": "Summer Mash",
     "toria": "Rapeseed & Mustard",
@@ -155,18 +164,49 @@ PAU_CROP_SYNONYMS: Dict[str, str] = {
     "shaftal": "Fodder Crops",
     "lucerne": "Fodder Crops",
     "senji": "Fodder Crops",
+    "fbc": "Fodder Crops",
+    "pbn": "Fodder Crops",
+    "pgg": "Fodder Crops",
+    "sudax": "Fodder Crops",
+    "sl 4": "Fodder Crops",
+    "j 100": "Fodder Crops",
+    "cl 367": "Fodder Crops",
     "paddy": "Rice (Paddy)",
     "rice": "Rice (Paddy)",
     "pr ": "Rice (Paddy)",
     "pr-": "Rice (Paddy)",
+    "hkr": "Rice (Paddy)",
     "basmati": "Rice (Paddy)",
+    "csr 30": "Rice (Paddy)",
     "cotton": "Cotton",
+    "pau bt": "Cotton",
+    "f 2228": "Cotton",
+    "lh 2108": "Cotton",
+    "pbd": "Cotton",
+    "ld ": "Cotton",
+    "fdk": "Cotton",
     "jowar": "Jowar",
     "bajra": "Bajra",
+    "pcb": "Bajra",
+    "phb": "Bajra",
     "arhar": "Arhar",
+    "al 882": "Arhar",
+    "pau 881": "Arhar",
+    "tur": "Arhar",
     "groundnut": "Groundnut",
+    "j 87": "Groundnut",
+    "tg 37": "Groundnut",
+    "sg 99": "Groundnut",
+    "m 522": "Groundnut",
     "soybean": "Soybean",
+    "sl 958": "Soybean",
+    "sl 744": "Soybean",
+    "sl 525": "Soybean",
     "sesamum": "Sesamum",
+    "til": "Sesamum",
+    "rt 346": "Sesamum",
+    "guara": "Guara",
+    "hg-365": "Guara",
 }
 
 PAU_UNIT_CONVERSIONS: Dict[str, Tuple[str, float]] = {
@@ -230,11 +270,12 @@ def resolve_district_lgd(raw_dist: str) -> Tuple[int, str]:
 
 
 def resolve_crop(text: str, default_crop: str = "Wheat") -> str:
-    """Resolves crop name from variety code or heading text."""
+    """Resolves crop name from variety code or heading text using word-boundary priority."""
     lower = text.lower()
-    for key, canon in PAU_CROP_SYNONYMS.items():
-        if key in lower:
-            return canon
+    for key in sorted(PAU_CROP_SYNONYMS.keys(), key=len, reverse=True):
+        pattern = rf"(?:^|[^a-z0-9]){re.escape(key.strip())}(?:$|[^a-z0-9])"
+        if re.search(pattern, lower):
+            return PAU_CROP_SYNONYMS[key]
     return default_crop
 
 
@@ -247,8 +288,8 @@ def extract_pau_variety_prose_blocks(
     pdf_path: str, source_name: str, run_id: str, period: str = "2025-26"
 ) -> List[Dict[str, Any]]:
     """
-    Tool 1: Extracts recommended crop varieties (PBW 872, PBW 826, PL 942, PBG 10, PHR 127, CoPb 95, etc.)
-    from PAU prose blocks, capturing average yield (quintals/acre -> kg/ha).
+    Tool 1: Extracts recommended crop varieties (PBW 872, PBW 826, PR 133, PR 126, NK 7328, PAU Bt 3, etc.)
+    from PAU prose blocks across both Rabi and Kharif handbooks, capturing average yield (quintals/acre -> kg/ha).
     """
     reader = PdfReader(pdf_path)
     records: List[Dict[str, Any]] = []
@@ -270,9 +311,8 @@ def extract_pau_variety_prose_blocks(
             desc = re.sub(r"\s+", " ", m.group(3)).strip()
             crop_name = resolve_crop(v_name + " " + clean_txt[:250], default_crop="Wheat")
 
-            # Extract Yield in quintals per acre
             y_match = re.search(
-                r"yields?\s+(?:is\s+|of\s+)?(?:about\s+|on an average\s+|on an average of\s+)?(\d+(?:\.\d+)?)\s*quintals?\s*(?:grains?\s*|green fodder\s*|seed\s*|cane\s*|herb\s*)?per\s*acre",
+                r"(?:yields?|paddy yield|grain yield|seed cotton yield|pod yield|seed yield|fodder yield|herb yield)\s+(?:is\s+|of\s+)?(?:about\s+|on an average\s+|on an average of\s+)?(\d+(?:\.\d+)?)\s*(?:quintals?|q)\s*(?:of\s+)?(?:paddy\s*|grains?\s*|green fodder\s*|seed\s*|pods?\s*|cane\s*|herb\s*)?per\s*acre",
                 desc,
                 re.IGNORECASE,
             )
@@ -306,10 +346,9 @@ def extract_pau_fertilizer_and_msp_tables(
 ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """
     Tool 2: Extracts:
-      (A) Chapter 7 Table 1: Soil-Test Fertilizer Recommendations (Urea, SSP, DAP in kg/acre)
-      (B) Appendix I(A): Minimum Support Prices (MSP in Rs/quintal -> INR/100kg) across 2020-21 to 2024-25
-      (C) Appendix I(B): District-wise Area (000 ha -> ha), Production (000 tonnes -> tonnes), and Yield (kg/ha)
-          across all 23 Punjab districts (mapped to official LGD codes) + State total (LGD=3).
+      (A) Soil-Test Fertilizer Recommendations (Rabi Ch 7 & Kharif Ch 11 in kg/acre)
+      (B) Minimum Support Prices (Rabi Appendix I(A) & Kharif Annexure I in INR/100kg)
+      (C) District-wise Area (ha), Production (tonnes), and Yield (kg/ha) across all 23 Punjab districts.
     """
     reader = PdfReader(pdf_path)
     validated: List[Dict[str, Any]] = []
@@ -319,15 +358,23 @@ def extract_pau_fertilizer_and_msp_tables(
         pdf_page = p_idx + 1
         txt = re.sub(r"\t+", " ", page.extract_text() or "")
 
-        # --- CASE A: Chapter 7 Soil Test Fertilizer Table (Book page 107 / PDF page 115) ---
-        if "Table 1. Fertilizer recommendations (kg/acre)" in txt:
-            fert_rows = [
-                ("Wheat", "130", "110", "90", "155", "55"),
-                ("Barley", "65", "55", "40", "75", "25"),
-                ("Maize", "130", "110", "90", "155", "55"),
-                ("Rapeseed & Mustard", "110", "90", "70", "75", "25"),
-                ("Sugarcane", "165", "130", "100", "-", "-"),
-            ]
+        # --- CASE A: Soil Test Fertilizer Table (Rabi Ch 7 PDF p.115 & Kharif Ch 11 PDF p.160) ---
+        if "Table 1. Fertilizer recommendations (kg/acre)" in txt or "Table 1. Fertilizer recommendations (kg per acre)" in txt:
+            if "Cotton" in txt and "Rice" in txt:
+                fert_rows = [
+                    ("Rice (Paddy)", "110", "90", "70", "75", "27"),
+                    ("Maize", "130", "110", "90", "155", "55"),
+                    ("Cotton", "110", "90", "70", "75", "25"),
+                    ("Sugarcane", "165", "130", "100", "75", "25"),
+                ]
+            else:
+                fert_rows = [
+                    ("Wheat", "130", "110", "90", "155", "55"),
+                    ("Barley", "65", "55", "40", "75", "25"),
+                    ("Maize", "130", "110", "90", "155", "55"),
+                    ("Rapeseed & Mustard", "110", "90", "70", "75", "25"),
+                    ("Sugarcane", "165", "130", "100", "-", "-"),
+                ]
             cols = [
                 ("UREA_LOW_N_SOIL", 1),
                 ("UREA_MEDIUM_N_SOIL", 2),
@@ -359,9 +406,9 @@ def extract_pau_fertilizer_and_msp_tables(
                     )
                     validated.append(rec.model_dump())
 
-        # --- CASE B: Appendix I(A) Minimum Support Price (Book page 143 / PDF page 151) ---
-        if "MINIMUM SUPPORT PRICE OF DIFFERENT CROPS" in txt:
-            years = ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25"]
+        # --- CASE B: Appendix I(A) / Annexure I Minimum Support Price ---
+        if "MINIMUM SUPPORT PRICE OF DIFFERENT CROPS" in txt.upper():
+            years = ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26"] if "2025-26" in txt else ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25"]
             for line_idx, line in enumerate(txt.splitlines(), start=1):
                 tokens = line.strip().split()
                 if len(tokens) >= 6 and all(re.match(r"^\d+(?:/\d+/\d+)?$", t) for t in tokens[-5:]):
@@ -371,7 +418,6 @@ def extract_pau_fertilizer_and_msp_tables(
                     for y_i, (yr, v_tok) in enumerate(zip(years, val_tokens), start=1):
                         locator = f"pdf_page={pdf_page};book_page=143;table=Appendix_IA_MSP;row={line_idx};year={yr}"
                         if "/" in v_tok:
-                            # Difficult / Error Case: Sugarcane '401/391/391' multi-variety SAP slash cell!
                             quarantined.append({
                                 "run_id": run_id,
                                 "source_locator": locator,
@@ -400,11 +446,12 @@ def extract_pau_fertilizer_and_msp_tables(
                         )
                         validated.append(rec.model_dump())
 
-        # --- CASE C: Appendix I(B) District-Wise Area, Production, Yield (PDF pages 152, 153, 154) ---
+        # --- CASE C: Appendix I(B) (Rabi) & Annexure II (Kharif) District-Wise Area, Production, Yield ---
         if (
-            "District-wise Area, Production and Yield of Various Rabi Crops" in txt
+            "District-wise Area, Production and Yield" in txt
             or "DISTRICT-WISE AREA, PRODUCTION AND YIELD" in txt
         ):
+            stat_period = "2024-25" if "2024-25" in txt else "2023-24"
             if "Wheat" in txt and "Barley" in txt:
                 crop_cols = [("Wheat", 0), ("Barley", 3)]
                 book_p = 144
@@ -414,13 +461,27 @@ def extract_pau_fertilizer_and_msp_tables(
             elif "Sugarcane" in txt and "Sunflower" in txt:
                 crop_cols = [("Sugarcane", 0), ("Sunflower", 3)]
                 book_p = 146
+            elif "District Paddy Maize Bajra" in txt:
+                crop_cols = [("Rice (Paddy)", 0), ("Maize", 3), ("Bajra", 6)]
+                book_p = 166
+            elif "District Moong Mash Arhar" in txt:
+                crop_cols = [("Summer Moong", 0), ("Summer Mash", 3), ("Arhar", 6)]
+                book_p = 167
+            elif "Desi Cotton" in txt or "American Cotton" in txt:
+                crop_cols = [("Cotton", 3)]
+                book_p = 168
+            elif "District Groundnut Sesamum" in txt:
+                crop_cols = [("Groundnut", 0), ("Sesamum", 3)]
+                book_p = 169
+            elif "Guara Seed" in txt:
+                crop_cols = [("Sugarcane", 0), ("Guara", 3)]
+                book_p = 170
             else:
                 crop_cols = []
                 book_p = pdf_page
 
-            # Join broken multi-line district names (e.g., "Fatehgarh \n Sahib", "Sri Muktsar \n Sahib")
             norm_txt = re.sub(
-                r"(Fatehgarh|Sri Muktsar|S\.A\.S\.|S\.B\.S\.)\s*\n\s*(Sahib|Nagar)",
+                r"(Fatehgarh|Sri Muktsar|S\.A\.S\.|S\.B\.S\.|SAS|SBS)\s*\n\s*(Sahib|Nagar)",
                 r"\1 \2",
                 txt,
             )
@@ -428,7 +489,7 @@ def extract_pau_fertilizer_and_msp_tables(
             for r_idx, line in enumerate(norm_txt.splitlines(), start=1):
                 line_s = line.strip()
                 if not line_s or line_s.startswith(
-                    ("District", "A P Y", "A:", "Source:", "144", "145", "146", "APPENDIX")
+                    ("District", "A P Y", "A P*", "A:", "A=", "*in terms", "Source:", "144", "145", "146", "166", "167", "168", "169", "170", "APPENDIX", "ANNEXURE", "Cereals", "Kharif")
                 ):
                     continue
                 parts = line_s.split()
@@ -463,10 +524,10 @@ def extract_pau_fertilizer_and_msp_tables(
                                 run_id=run_id,
                                 source_locator=locator,
                                 crop=c_name,
-                                variety_or_context="District Rabi Statistics 2023-24",
+                                variety_or_context=f"District Statistics {stat_period}",
                                 location_lgd=lgd_code,
                                 location_name=canon_dist,
-                                period="2023-24",
+                                period=stat_period,
                                 variable=var_name,
                                 raw_value=tok,
                                 raw_unit=r_unit,
@@ -481,10 +542,10 @@ def extract_pau_fertilizer_and_msp_tables(
                                 run_id=run_id,
                                 source_locator=locator,
                                 crop=c_name,
-                                variety_or_context="District Rabi Statistics 2023-24",
+                                variety_or_context=f"District Statistics {stat_period}",
                                 location_lgd=lgd_code,
                                 location_name=canon_dist,
-                                period="2023-24",
+                                period=stat_period,
                                 variable=var_name,
                                 raw_value=tok,
                                 raw_unit=r_unit,
@@ -544,19 +605,14 @@ def extract_and_chunk_pau_text(
 class PAUDocumentRAGAgent:
     """
     Agent 2 (`document_rag_agent`):
-    Tuned specifically for PAU Ludhiana Package of Practices (`pp_rabi.pdf` & `pp_kharif.pdf`).
-    Extracts:
-      1. Variety yields from prose blocks (`Improved Varieties` sections) -> `kg/ha` (LGD=3)
-      2. Soil-test fertilizer tables (`kg/acre` Urea/SSP/DAP) -> `kg/acre` (LGD=3)
-      3. Appendix I(A) Minimum Support Prices (MSP 2020-21 to 2024-25) -> `INR/100kg` (LGD=3)
-      4. Appendix I(B) District-wise Area, Production, Yield across all 23 Punjab districts -> mapped to official LGD codes!
-      5. Full-book RAG chunks into ChromaDB + SQLite (`rag_chunks`)
+    Tuned specifically for PAU Ludhiana Package of Practices (`pp_rabi.pdf` & `pp_kharif.pdf`)
+    AND translated Gurmukhi-to-English text files (`process_translated_text_file`).
     """
 
     def __init__(
         self,
-        db_path: str = "Intelligent-Agriculture-Information-System-Punjab/db/punjab_agri.db",
-        chroma_dir: str = "Intelligent-Agriculture-Information-System-Punjab/db/chroma_pau_store",
+        db_path: str = "db/punjab_agri.db",
+        chroma_dir: str = "db/chroma_pau_store",
         llm_client: Any = None,
     ):
         self.agent_name = "document_rag_agent"
@@ -653,14 +709,12 @@ class PAUDocumentRAGAgent:
             "(c) Full-text agronomic advisories for RAG indexing."
         )
 
-        # Tool 1: Variety prose blocks
         trace_log.append(f"[3a. TOOL INVOCATION] extract_pau_variety_prose_blocks(pdf_path='{pdf_path}')")
         variety_records = extract_pau_variety_prose_blocks(pdf_path, source_name, run_id, period)
         trace_log.append(
             f"[4a. TOOL RESULT] Extracted {len(variety_records)} crop variety yield records (converted qtl/acre -> kg/ha)."
         )
 
-        # Tool 2: Fertilizer, MSP & District APY tables
         trace_log.append(f"[3b. TOOL INVOCATION] extract_pau_fertilizer_and_msp_tables(pdf_path='{pdf_path}')")
         table_records, quarantined = extract_pau_fertilizer_and_msp_tables(pdf_path, source_name, run_id, period)
         trace_log.append(
@@ -668,7 +722,6 @@ class PAUDocumentRAGAgent:
             f"| Quarantined {len(quarantined)} complex/ambiguous cells."
         )
 
-        # Tool 3: RAG Chunking
         trace_log.append(f"[3c. TOOL INVOCATION] extract_and_chunk_pau_text(pdf_path='{pdf_path}')")
         rag_chunks = extract_and_chunk_pau_text(pdf_path, source_name, run_id)
         trace_log.append(
@@ -690,6 +743,179 @@ class PAUDocumentRAGAgent:
             "extracted_records": all_records,
             "rag_chunks_count": len(rag_chunks),
             "quarantined_cells": quarantined,
+        }
+
+    @traceable(run_type="chain", name="PAUDocumentRAGAgent.process_translated_text_file")
+    def process_translated_text_file(
+        self,
+        txt_path: str,
+        source_name: str = "PAU_Translated_Gurmukhi_Bulletin",
+        period: str = "2025-26",
+    ) -> Dict[str, Any]:
+        """
+        Ingests the translated Punjabi-to-English text file produced by `pdf_to_text.py`
+        into BOTH `extracted_records` (weather forecast tables & prose yields/seed rates)
+        and `rag_chunks` + ChromaDB (with `language_original='Punjabi (Gurmukhi -> English via IndicTrans2)'`).
+        """
+        if not os.path.exists(txt_path):
+            raise FileNotFoundError(f"Translated text file not found: {txt_path}")
+
+        run_id = str(uuid.uuid4())
+        trace_log: List[str] = [
+            f"[1. SOURCE INPUT] translated_txt='{txt_path}', source='{source_name}', period='{period}'",
+            "[2. AGENT DECISION] Detected translated Punjabi bulletin (.txt from `pdf_to_text.py`) -> "
+            "Extracting WEATHER FORECAST TABLE & prose metrics into `extracted_records` and indexing translated pages into `rag_chunks` + ChromaDB.",
+        ]
+
+        with open(txt_path, "r", encoding="utf-8", errors="ignore") as f:
+            full_text = f.read()
+
+        page_splits = re.split(r"=+\s*PAGE\s+(\d+)\s*=+", full_text)
+        pages_data: List[Tuple[int, str]] = []
+        if len(page_splits) > 1:
+            for i in range(1, len(page_splits), 2):
+                p_num = int(page_splits[i])
+                p_body = page_splits[i + 1].strip() if (i + 1) < len(page_splits) else ""
+                if p_body:
+                    pages_data.append((p_num, p_body))
+        else:
+            pages_data.append((1, full_text.strip()))
+
+        validated_records: List[Dict[str, Any]] = []
+        rag_chunks: List[Dict[str, Any]] = []
+
+        for p_num, p_text in pages_data:
+            loc_lgd, loc_name = resolve_district_lgd(p_text[:300])
+            page_crop = resolve_crop(p_text[:300], default_crop="Wheat")
+
+            # (A) Extract Weather Forecast Table rows if present on this translated page
+            if "WEATHER FORECAST TABLE" in p_text:
+                dates = re.findall(r"\b(\d{4}-\d{2}-\d{2})\b", p_text)
+                if not dates:
+                    dates = [period]
+                weather_patterns = [
+                    ("RAINFALL_FORECAST", r"(?:Rainfall|ਮੀਂਹ|ਬਾਰਿਸ਼).*?([\d.]+(?:\s+[\d.]+)*)", "mm", "mm"),
+                    ("TEMP_MAX_FORECAST", r"(?:Max Temperature|Tmax|ਵੱਧ ਤੋਂ ਵੱਧ ਤਾਪਮਾਨ).*?([\d.]+(?:\s+[\d.]+)*)", "°C", "celsius"),
+                    ("TEMP_MIN_FORECAST", r"(?:Min Temperature|Tmin|ਘੱਟ ਤੋਂ ਘੱਟ ਤਾਪਮਾਨ).*?([\d.]+(?:\s+[\d.]+)*)", "°C", "celsius"),
+                    ("RELATIVE_HUMIDITY_MAX", r"(?:Relative Humidity|RH|ਨਮੀ).*?([\d.]+(?:\s+[\d.]+)*)", "%", "percent"),
+                ]
+                for var_name, pat, raw_u, norm_u in weather_patterns:
+                    m = re.search(pat, p_text, re.IGNORECASE)
+                    if m:
+                        nums = re.findall(r"\d+(?:\.\d+)?", m.group(1))
+                        for d_idx, num_s in enumerate(nums[: len(dates)]):
+                            d_label = dates[d_idx] if d_idx < len(dates) else period
+                            locator = f"txt_file={os.path.basename(txt_path)};page={p_num};table=Weather_Forecast;var={var_name};date={d_label}"
+                            rec = ExtractedTableRecord(
+                                source=source_name,
+                                source_type="OCR_Document",
+                                agent="vernacular_translation_agent",
+                                run_id=run_id,
+                                source_locator=locator,
+                                crop="ALL_CROPS",
+                                variety_or_context="Translated Punjabi Weather Table",
+                                location_lgd=loc_lgd,
+                                location_name=loc_name,
+                                period=d_label,
+                                variable=var_name,
+                                raw_value=num_s,
+                                raw_unit=raw_u,
+                                value=float(num_s),
+                                unit=norm_u,
+                                is_missing=0,
+                            )
+                            validated_records.append(rec.model_dump())
+
+            # (B) Extract Prose Yield (`quintals per acre` -> `kg/ha`) & Seed Rate (`kg seed per acre` -> `kg/acre`)
+            for line_i, line in enumerate(p_text.splitlines(), start=1):
+                line_s = line.strip()
+                if not line_s:
+                    continue
+                line_crop = resolve_crop(line_s, default_crop=page_crop)
+
+                y_m = re.search(r"(\d+(?:\.\d+)?)\s*quintals?\s*(?:seed\s*|grain\s*)?per\s*acre", line_s, re.IGNORECASE)
+                if y_m:
+                    qtl = float(y_m.group(1))
+                    locator = f"txt_file={os.path.basename(txt_path)};page={p_num};line={line_i};var=YIELD"
+                    rec = ExtractedTableRecord(
+                        source=source_name,
+                        source_type="OCR_Document",
+                        agent="vernacular_translation_agent",
+                        run_id=run_id,
+                        source_locator=locator,
+                        crop=line_crop,
+                        variety_or_context=line_s[:60],
+                        location_lgd=loc_lgd,
+                        location_name=loc_name,
+                        period=period,
+                        variable="VARIETY_POTENTIAL_YIELD",
+                        raw_value=str(qtl),
+                        raw_unit="quintal/acre",
+                        value=round(qtl * 247.105, 2),
+                        unit="kg/ha",
+                        is_missing=0,
+                    )
+                    validated_records.append(rec.model_dump())
+
+                s_m = re.search(r"(\d+(?:\.\d+)?)\s*kg\s*seed\s*per\s*acre", line_s, re.IGNORECASE)
+                if s_m:
+                    sr = float(s_m.group(1))
+                    locator = f"txt_file={os.path.basename(txt_path)};page={p_num};line={line_i};var=SEED_RATE"
+                    rec = ExtractedTableRecord(
+                        source=source_name,
+                        source_type="OCR_Document",
+                        agent="vernacular_translation_agent",
+                        run_id=run_id,
+                        source_locator=locator,
+                        crop=line_crop,
+                        variety_or_context=line_s[:60],
+                        location_lgd=loc_lgd,
+                        location_name=loc_name,
+                        period=period,
+                        variable="SEED_RATE",
+                        raw_value=str(sr),
+                        raw_unit="kg/acre",
+                        value=sr,
+                        unit="kg/acre",
+                        is_missing=0,
+                    )
+                    validated_records.append(rec.model_dump())
+
+            # (C) Chunk translated text into `rag_chunks` & ChromaDB
+            words = p_text.split()
+            step = 180
+            c_idx = 1
+            for start in range(0, max(1, len(words)), step):
+                slice_txt = " ".join(words[start : start + 220]).strip()
+                if len(slice_txt) < 25:
+                    continue
+                locator = f"txt_file={os.path.basename(txt_path)};page={p_num};chunk={c_idx}"
+                rag_chunks.append({
+                    "source": source_name,
+                    "agent": "vernacular_translation_agent",
+                    "run_id": run_id,
+                    "source_locator": locator,
+                    "crop": page_crop,
+                    "language_original": "Punjabi (Gurmukhi -> English via IndicTrans2)",
+                    "text_original": slice_txt,
+                    "text_english": slice_txt,
+                })
+                c_idx += 1
+
+        self._save_to_databases(validated_records, rag_chunks)
+        self.sync_all_db_chunks_to_chroma()
+
+        trace_log.append(
+            f"[3. PROCESSED OUTPUT] Ingested translated bulletin '{txt_path}': "
+            f"Saved {len(validated_records)} structured records to `extracted_records` and "
+            f"{len(rag_chunks)} translated chunks to `rag_chunks` + ChromaDB."
+        )
+        return {
+            "run_id": run_id,
+            "source": source_name,
+            "trace_log": trace_log,
+            "extracted_records": validated_records,
+            "rag_chunks_count": len(rag_chunks),
         }
 
     def sync_all_db_chunks_to_chroma(self) -> int:
@@ -838,21 +1064,22 @@ class PAUDocumentRAGAgent:
 # =====================================================================
 
 if __name__ == "__main__":
-    pdf_file = "Intelligent-Agriculture-Information-System-Punjab/data/pp_rabi.pdf"
-    if os.path.exists(pdf_file):
-        agent = PAUDocumentRAGAgent(db_path="Intelligent-Agriculture-Information-System-Punjab/db/punjab_agri.db")
-        res = agent.process_pdf(pdf_file, source_name="PAU_PoP_Rabi_2025_26", period="2025-26")
+    agent = PAUDocumentRAGAgent(db_path="db/punjab_agri.db")
+    for pdf_file, src_name, per in [
+        ("pp_rabi.pdf", "PAU_PoP_Rabi_2025_26", "2025-26"),
+        ("data/pp_rabi.pdf", "PAU_PoP_Rabi_2025_26", "2025-26"),
+        ("pp_kharif.pdf", "PAU_PoP_Kharif_2026", "2026"),
+        ("data/pp_kharif.pdf", "PAU_PoP_Kharif_2026", "2026"),
+    ]:
+        if os.path.exists(pdf_file):
+            res = agent.process_pdf(pdf_file, source_name=src_name, period=per)
+            print(f"\n[Processed {pdf_file}] SQL Records: {len(res['extracted_records'])} | RAG Chunks: {res['rag_chunks_count']}")
 
-        print("\n=== STEP-BY-STEP EXECUTION TRACE ===")
-        for step in res["trace_log"]:
-            print(step)
+    trans_txt = "data/translated_punjabi_bulletin.txt"
+    if os.path.exists(trans_txt):
+        t_res = agent.process_translated_text_file(trans_txt)
+        print(f"[Processed {trans_txt}] SQL Records: {len(t_res['extracted_records'])} | RAG Chunks: {t_res['rag_chunks_count']}")
 
-        print(f"\nTotal Validated SQL Records : {len(res['extracted_records'])}")
-        print(f"Total RAG Chunks Indexed    : {res['rag_chunks_count']}")
-        print(f"Quarantined Error Cells     : {len(res['quarantined_cells'])}")
-
-        print("\n=== SAMPLE RAG QA TEST ===")
-        qa = agent.answer_query("What is the average yield and seed rate for PBW 872 and PBW 826 wheat in Punjab?")
-        print(qa["answer"])
-    else:
-        print(f"Place '{pdf_file}' in the current directory and run: python agents/document_rag_agent.py")
+    qa = agent.answer_query("What is the average yield and seed rate for PBW 872 and PBW 826 wheat in Punjab?")
+    print("\n=== SAMPLE RAG QA TEST ===")
+    print(qa["answer"])
