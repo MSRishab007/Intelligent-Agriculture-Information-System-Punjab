@@ -34,8 +34,8 @@ from agents.document_rag_agent import (
     extract_pau_fertilizer_and_msp_tables,
 )
 
-RABI_PDF = "docs/pp_kharif.pdf"
-KHARIF_PDF = "docs/pp_kharif.pdf"
+RABI_PDF = "data/pp_rabi.pdf"
+KHARIF_PDF = "data/pp_kharif.pdf"
 CASES_DIR = "eval/cases"
 REF_DIR = "eval/cases/references"
 TRAIN_DIR = "eval/cases/train"

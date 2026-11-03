@@ -1,4 +1,4 @@
-SOURCE: PAU_PoP_Kharif_2026 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 54
+SOURCE: PAU_PoP_Kharif_2026 | PDF_FILE: data/pp_kharif.pdf | PDF_PAGE: 54
 
 46
 Improved Varieties

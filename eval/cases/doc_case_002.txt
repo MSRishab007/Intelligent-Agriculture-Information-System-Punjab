@@ -1,41 +1,56 @@
-SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 10
+SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: data/pp_rabi.pdf | PDF_PAGE: 10
 
 2
-Climatic Requirements
-Rice is best suited to regions of high temperature, high humidity, prolonged sunshine 
-and assured water-supply. In Punjab, high productivity of rice can be expected if the  
-maximum temperature remains within 34-40, 33-35 and 32-35°C, minimum temperature 
-within 23-28, 25-27 and 20-25°C and the  bright sunshine ranges between 7-11, 6-10 and 
-7-10 hours/day during vegetative, flowering and grain development stages, respectively. 
-Soil Type
-Rice can grow well on soils with low permeability and over a wide range of soil reaction 
-viz. pH 5 to 9. Generally, the loamy soils are the best for rice cultivation.
-Rotations
-Rice-Wheat / Berseem/Linseed / Gram / Barley, Rice-Wheat / Summer Moong/Green 
-manuring, Rice-Celery, Rice-Potato/Peas-Celery, Rice-Potato-Potato/Summer Moong/
-Sunflower/Celery/Wheat/Cucurbits, Rice- Toria-Sunflower, Rice-Gram-Summer Moong, 
-Rice-Gobhi Sarson -Summer Moong, DSR-Potato-Mentha/Onion, DSR-Wheat-Summer 
-Moong/Green manuring. 
-Improved Varieties
-PR 133 (2026): It is a high yielding, medium duration variety which matures in about 
-111 days after transplanting. Its average plant height is 109 cm. It is resistant to all the ten 
-pathotypes of bacterial blight pathogen presently prevalent in the Punjab state. It possesses 
-long slender, clear, translucent grains with high total and head rice recoveries. Its average 
-paddy yield is 30.5 quintals per acre.
-PR 132 (2025): It is a high yielding, medium duration, nitrogen use efficient variety. 
-It performs best at 75% (25% lower) of the recommended nitrogen dose. Higher nitrogen 
-dose pose the risk of lodging in this variety. Its average plant height is 113 cm and 
-matures in about 111 days after transplanting. It possesses long slender, clear, translucent 
-grains with high total and head rice recoveries. It is resistant to six of the ten presently 
-prevalent pathotypes of bacterial blight pathogen in the Punjab state. Its average paddy 
-yield is 31.5 quintals per acre.
-PR 131 (2022):  It is a high yielding, medium maturing and lodging tolerant variety. 
-Its average plant height is 111 cm and matures in about 110 days after transplanting. It 
-possesses long slender translucent grains with high total and head rice recoveries. It is 
-resistant to all the ten pathotypes of bacterial blight pathogen prevalent in the Punjab state. 
-Its average yield is 31.0 quintals per acre.
-PR 130 (2022): It is a high yielding, mid early and lodging tolerant variety. Its average 
-plant height is 108 cm and it matures in about 105 days after transplanting. It possesses 
-long slender translucent and lustrous grains with high total and head rice recoveries. It is 
-resistant to all the ten pathotypes of bacterial blight pathogen prevalent in the Punjab state. 
-Its average yield is 30.0 quintals per acre.
+PBW 803 (2021):  This variety has been 
+recommended for cultivation in South-Western 
+region of Punjab (Bathinda, Faridkot, Fazilka, 
+Ferozepur, Mansa and Sri Muktsar Sahib). Its 
+average plant height is 100 cm and matures in 
+about 151 days. It is resistant to brown rust and 
+moderately resistant to yellow rust. Its average 
+yield is 22.7 quintals per acre. 
+Sunehri (PBW 766) (2020):  Its average 
+plant height is 106 cm and matures in about 155 
+days. It is moderately resistant to yellow rust and 
+resistant to brown rust. Its average grain yield is 
+23.1 quintals per acre.
+DBW 222 (2020): This bread wheat variety has been recommended for cultivation 
+in the Punjab state except sub-mountainous regions. Its average plant height is 103 
+cm and matures in about 152 days. It is moderately susceptible to yellow rust and 
+resistant to brown rust. Its average grain yield is 22.3 quintals per acre.
+DBW 187 (2020): Its average plant height is 104 cm and matures in about 153 
+days. It is moderately resistant to yellow rust and resistant to brown rust. Its average 
+grain yield is 22.6 quintals per acre.
+HD 3226 (2020): Its average plant height is 106 cm and matures in about 155 days. 
+It is resistant to yellow and brown rust. It possesses good grain quality characteristics. 
+Its average grain yield is 21.9 quintals per acre.
+Unnat PBW 343 (2017): It is an improved version of PBW 343 and has an average 
+plant height of 100 cm. It is resistant to brown rust and moderately resistant to yellow 
+rust. It matures in about 155 days. Its average grain yield is 23.2 quintals per acre. 
+Unnat  PBW 550 (2017):  It is an improved version of PBW 550, has average plant 
+height of 86 cm. It is resistant to yellow and brown rust. It matures in about 145 days. 
+It has bold grains and its average grain yield is 23.0 quintals per acre. Use 45 kg seed 
+per acre and sow this variety during 2nd to 4th week of November.
+PBW 725 (2015): Its average plant height is 105 cm and matures in about 154 
+days. It is resistant to yellow and brown rust. Its average grain yield is 22.9 quintals per 
+acre. This variety is suitable for growing under poplar plantation.
+PBW 677 (2015):  Average plant height of this variety is 107 cm and matures 
+in about 157 days. It is moderately resistant to yellow and brown rust. Its average 
+grain yield is 22.4 quintals per acre. This variety is suitable for growing under poplar 
+plantation.
+HD 3086 (2015): The average plant height of this variety is 96 cm and matures in 
+about 148 days. It is susceptible to new races of yellow rust and moderately susceptible 
+to brown rust. Its average grain yield is 23.0 quintals per acre. 
+B. Timely Sown irrigated condition (special purpose varieties) 
+PBW Biscuit 1 (2024): This is a premium special quality wheat variety suitable 
+for making cookies and biscuits as its spread factor is 9.8/10 and has medium soft 
+• Grow recommended varieties 
+and do not depend upon a 
+single variety. 
+• Select varieties according to 
+the time of sowing.
+• Prefer PBW 872, PBW 725 and 
+PBW 677 for cultivation under 
+poplar plantation.
+• Avoid cultivation of DBW 222 
+in sub-mountaneous area.

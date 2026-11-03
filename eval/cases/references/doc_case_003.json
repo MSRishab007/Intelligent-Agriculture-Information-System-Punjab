@@ -1,0 +1,101 @@
+{
+  "case_id": "doc_case_003",
+  "pdf_file": "data/pp_rabi.pdf",
+  "pdf_page": 11,
+  "source": "PAU_PoP_Rabi_2025_26",
+  "input_sha256": "cdd47f153a5cc41e18d4cc1a4ae0d3b9b8f476c7db9d4b231a7aed0f4e483223",
+  "checked_by_human": true,
+  "reference_fields": [
+    {
+      "crop": "Wheat",
+      "variety_or_context": "PBW Zinc 2 (2023)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2025-26",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "23.0",
+      "raw_unit": "quintal/acre",
+      "value": 5683.41,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=11;book_page=3;section=Improved_Varieties;variety=PBW Zinc 2"
+    },
+    {
+      "crop": "Wheat",
+      "variety_or_context": "PBW RS1 (2023)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2025-26",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "17.1",
+      "raw_unit": "quintal/acre",
+      "value": 4225.5,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=11;book_page=3;section=Improved_Varieties;variety=PBW RS1"
+    },
+    {
+      "crop": "Wheat",
+      "variety_or_context": "PBW 1 Chapati (2020)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2025-26",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "17.2",
+      "raw_unit": "quintal/acre",
+      "value": 4250.21,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=11;book_page=3;section=Improved_Varieties;variety=PBW 1 Chapati"
+    },
+    {
+      "crop": "Wheat",
+      "variety_or_context": "PBW 1 Zn (2017)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2025-26",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "22.5",
+      "raw_unit": "quintal/acre",
+      "value": 5559.86,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=11;book_page=3;section=Improved_Varieties;variety=PBW 1 Zn"
+    },
+    {
+      "crop": "Wheat",
+      "variety_or_context": "WHD 943 (2011)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2025-26",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "19.8",
+      "raw_unit": "quintal/acre",
+      "value": 4892.68,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=11;book_page=3;section=Improved_Varieties;variety=WHD 943"
+    },
+    {
+      "crop": "Wheat",
+      "variety_or_context": "PDW 291 (2005)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2025-26",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "19.4",
+      "raw_unit": "quintal/acre",
+      "value": 4793.84,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=11;book_page=3;section=Improved_Varieties;variety=PDW 291"
+    },
+    {
+      "crop": "Wheat",
+      "variety_or_context": "PBW 771 (2020)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2025-26",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "19.0",
+      "raw_unit": "quintal/acre",
+      "value": 4694.99,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=11;book_page=3;section=Improved_Varieties;variety=PBW 771"
+    }
+  ]
+}

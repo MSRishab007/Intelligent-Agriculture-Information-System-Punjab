@@ -1,40 +1,35 @@
-SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 152
+SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: data/pp_rabi.pdf | PDF_PAGE: 152
 
 144
-and fertigate remaining P and K in 5 splits and N in 7 splits at 9 days interval starting 
-from 15 DAS. Apply sub surface drip irrigation at 7 days interval up to mid February and 
-thereafter at 5 days interval to wheat with fertigation of 80 % recommended dose of NPK. 
-In wheat, apply 1/5th dose of NPK at sowing and fertigated the remaining NPK in 
-8 splits at seven days interval starting from crown root initiation. In summer moong 
-fertigated NPK dose in 5 equal splits at 6 days interval starting from 10 DAS. Use urea, 
-mono ammonium phosphate and muraite of potash as source of N, P and K, respectively. 
-If dripper discharge is 2.2 litre per hour, the following schedule should be adopted for sub 
-surface drip irrigation in maize-wheat-summer moong cropping system:
-Crop Month Time of irrigation (Minutes)*
-Maize
-July 35
-Aug 35
-Sept 50
-Oct 30
-Wheat
-Dec 30
-Jan 65
-Feb 70
-March 50
-Summer Moong
-May 60
-June 45
-If discharge rate is different then t ime of irrigation may be adjusted proportionally by 
-the formula
-       = (2.2 x time of irrigation (min)*) ÷  Discharge of dripper (litre per hour)   
-In field experiments, sub surface drip irrigation and fertigation resulted in 18.4% higher 
-system productivity with saving of 28.5 % applied irrigation water and 20% nutrients than 
-control.
-33. Zero  till  direct  seeded  rice-Wheat: Place drip line having inline emitter with discharge 
-rate of 2 litre per hour having 30 cm spacing at 15 cm depth with lateral to lateral spacing of 
-67.5 cm. Sow rice in dry soil without rauni but just after sowing apply irrigation on alternate 
-days up to 21 days for proper establishment of the crop. Fertigate with 80 % recommended 
-dose of nitrogen in five equal splits starting from 15 days of sowing at 12 days interval. 
-Sow the wheat crop without pre sowing irrigation. Fertigate with 80 % recommended 
-dose of nitrogen in five equal splits starting from 21 days of sowing at 10 days interval. The 
-following schedule should be adopted for rice and wheat crops:
+APPENDIX- I(B)
+DISTRICT-WISE AREA, PRODUCTION AND YIELD OF VARIOUS RABI CROPS, 2023-24
+District Wheat Barley Total Rabi Cereals
+A P Y A P Y A P
+Amritsar 188.6 956.4 5071 - - - 188.6 956.4
+Barnala 113.2 643.1 5681 0.3 1.3 4209 113.5 644.4
+Bathinda 254.4 1299.7 5109 0.6 2.3 3684 255 1302
+Faridkot 114.9 619.1 5388 0.1 0.5 4598 115 619.6
+Fatehgarh 
+Sahib 84.5 427.6 5060 0.2 0.7 3642 84.7 428.3
+Fazilka 198 1022.9 5166 0.8 3.1 3857 198.8 1026
+Ferozepur 188.5 989.1 5247 - - - 188.5 989.1
+Gurdaspur 185 900.6 4868 - - - 185 900.6
+Hoshiarpur 144 611.7 4248 - - - 144 611.7
+Jalandhar 173.5 840.6 4845 - - - 173.5 840.6
+Kapurthala 106.2 535.8 5045 - - - 106.2 535.8
+Ludhiana 243.6 1247.7 5122 1 3.5 3455 244.6 1251.2
+Malerkotla 52 292.3 5621 0.4 1.6 4014 52.4 293.9
+Mansa 172.8 980.5 5674 0.3 0.9 2877 173.1 981.4
+Moga 177.6 977.3 5503 0.2 0.7 3651 177.8 978
+Pathankot 40.5 165.7 4092 - - - 40.5 165.7
+Patiala 232.8 1182.4 5079 0.2 0.7 3499 233 1183.1
+Rupnagar 67.2 327.7 4877 0.1 0.4 3588 67.3 328.1
+S.A.S. Nagar 52.2 226.9 4347 0.1 0.3 2725 52.3 227.2
+S.B.S. Nagar 77.8 379.2 4874 - - - 77.8 379.2
+Sangrur 239.2 1355.3 5666 0.6 2.6 4279 239.8 1357.9
+Sri Muktsar 
+Sahib 216.7 1208.8 5578 0.2 0.8 3804 216.9 1209.6
+Tarn Taran 192.6 985.1 5115 - - - 192.6 985.1
+State 3515.8 18176 5170 5.1 19.1 3737 3520.9 18195.2
+A: Area in 000 hectares, P: Production in 000 metric tonnes, Y: Average yield in kg/ha
+Source: Department of Agriculture & Farmers’ Welfare, Punjab

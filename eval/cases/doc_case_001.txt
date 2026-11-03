@@ -1,38 +1,43 @@
-SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 9
+SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: data/pp_rabi.pdf | PDF_PAGE: 9
 
 1
-1. CEREALS
-RICE
-Rice crop occupied 32.43 lakh hectares in Punjab with total paddy production of 216.31 
-lakh tonnes (144.19 lakh tonnes of rice) during 2024-25. The average yield of paddy was 
-66.70 quintals per hectare (27.0 quintals per acre). 
-Important Hints
-• To save water and for ease in management of paddy straw, grow PAU recommended 
-short duration varieties.
-• Avoid cultivation of Pusa 44, Peeli Pusa, Dogar Pusa as these require 15-20 per cent 
-more water and demand atleast two extra sprays of pesticides, thereby lowering the net 
-profit. 
-• Restrict to timely sowing of nursery (20 May-20 June) and timely transplanting (20 
-June-10 July) schedule for better grain quality, water saving and low build-up of stem 
-borers. 
-• For higher yield and better grain quality from PR 126, transplant 25-30 days old 
-nursery.
-• Adopt direct seeding of rice in tar-wattar field from 1 June onwards for higher savings 
-in irrigation water.  
-• Apply fertilizers as per soil test. Omit phosphorus application in rice following wheat 
-that received recommended dose of phosphatic fertilizer. Use nitrogen judiciously 
-based on Leaf Colour Chart (LCC). Excessive use of nitrogen fertilizer encourages 
-multiplication  of  insect  pests and diseases.
-• Avoid planting of PR 131 variety in sub-mountainous areas.
-• To obtain higher yield of PR 132, apply 25% less nitrogenous fertilizers than 
-other varieties
-• To control false smut disease, initiate the spray of recommended fungicides at boot 
-stage of the crop. 
-• Plant hoppers feed at the base of rice plants and are often overlooked. Their damage 
-is noticed only when the crop is hopper burnt. Hence, regular monitoring of the insect 
-population is necessary. 
-• Use of synthetic pyrethroids leads to increase in the population of rice planthoppers. 
-Hence, these insecticides should not be used for the control of rice insect-pests. 
-• Stop irrigation about a fortnight before maturity. 
-• Harvesting should be done at proper maturity and variety-wise. Avoid harvesting 
-during night.
+1. CEREAL CROPS
+WHEAT
+Wheat is a major cereal crop of Punjab. It was grown on an area of 35.16 lakh 
+hectares during 2023-24 with production of 181.76 lakh tonnes and average yield of 
+51.70 quintals per hectare (20.92 quintals per acre). 
+Climatic Requirements: Wheat  is  a  cool  season  crop.  In  Punjab,  higher 
+productivity can be expected if maximum temperature remains within 15-22 & 21-28°C 
+and minimum temperature remains within 4-11 & 7-13°C during vegetative & grain 
+development stages, respectively. The higher temperature during vegetative stage 
+results in poor tillering and early heading. The higher temperature during grain filling 
+stage leads to premature ripening and reduction in grain weight. 
+Soil Type: Wheat can be grown on all kind of soils, except the highly deteriorated 
+alkaline and water-logged soils. Durum wheat should preferably be sown on medium 
+to fine textured soils.
+Rotations:  Rice-Wheat,  Rice-Wheat-Summer  Moong/Mash,  Cotton-Wheat, 
+Maize-Wheat,  Maize/Rice-Potato-Wheat,  Moong/Arhar/Mash-Wheat,  Groundnut-
+Wheat,  Early  Fodder-Toria-Wheat,  Green  Manure-Rice-Wheat,  Rice-Pea-Wheat, 
+Soybean-Wheat,  Summer  Groundnut-Potato/Toria/Pea/Late  Kharif  Fodder-Wheat, 
+Summer moong/Green manure-Direct Seeded Rice (DSR)/Direct Seeded Basmati 
+Rice (DSBR)-Wheat.
+Improved Varieties
+A. Timely Sown Irrigated Conditions 
+PBW 872 (2025)*: This variety has been recommended for cultivation under timely 
+sown irrigated conditions. Its average plant height is 100 cm and matures in about 
+152 days. It is moderately resistant to yellow and brown rust. It possesses bold and 
+lustrous grains with an average grain yield of 24.4 quintals per acre. This variety is 
+suitable for growing under poplar plantation.
+PBW 826 (2022): This variety has been recommended for cultivation under timely 
+sown irrigated conditions. Its average plant height is 100 cm and matures in about 148 
+days. It is moderately resistant to yellow rust and brown rust. It possesses lustrous 
+bold grains. Its average grain yield is 24.0 quintals per acre. 
+PBW 869 (2021): This variety has been recommended for sowing with Happy 
+Seeder/Super Seeder in in-situ rice residue managed fields. Its average plant height 
+is 101 cm and matures in about 158 days. It is resistant to brown rust and moderately 
+resistant to yellow rust. Its average yield is 23.2 quintals per acre. It possesses bold 
+grains and longer coleoptile. Use 45 kg seed per acre.
+PBW 824 (2021): Its average plant height is 104 cm and matures in about 156 
+days. It is resistant to brown rust and moderately resistant to yellow rust. Its average 
+yield is 23.3 quintals per acre. 
+* year of release

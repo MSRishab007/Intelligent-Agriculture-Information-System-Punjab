@@ -104,8 +104,13 @@ Run the entire 4-agent pipeline (Structured Registries + Rabi & Kharif Handbooks
 python run.py
 
 # Run on any specific unseen / surprise input file (PDF, Gurmukhi PDF, .txt, or URL)
-python run.py --input data/pp_rabi.pdf
-python run.py --input data/translated_punjabi_bulletin.txt
+# 1. Pure Retrieval Mode (Fast Read-Only Query across Structured + Unstructured DBs)
+python run.py --query "Give me information on what weather and soil to grow Wheat in?"
+
+# 2. Targeted Single-Agent Execution via Natural Language, File Path, or Any URL
+python run.py --input "Could you parse data/pp_kharif.pdf?"
+python run.py --input "Translate data/5_p.pdf"
+python run.py --input "Scrape [https://farmerportal.pau.edu/](https://farmerportal.pau.edu/) and summarize wheat advisories"
 
 # Run live fault-injection demonstration (Block 4 — Metric M11)
 python run.py --simulate-fault

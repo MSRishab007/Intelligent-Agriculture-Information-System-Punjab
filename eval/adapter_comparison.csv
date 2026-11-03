@@ -1,22 +1,22 @@
-Case ID,PDF File,Page,Fields,Base F1,QLoRA F1,Delta F1
-doc_case_001,pp_rabi.pdf,9,4,0.5,1.0,0.5
-doc_case_002,pp_rabi.pdf,10,10,0.6,0.9,0.3
-doc_case_003,pp_rabi.pdf,11,7,0.5714,1.0,0.4286
-doc_case_004,pp_rabi.pdf,34,4,0.5,1.0,0.5
-doc_case_005,pp_rabi.pdf,42,5,0.6,1.0,0.4
-doc_case_006,pp_rabi.pdf,115,15,0.6,0.9333,0.3333
-doc_case_007,pp_rabi.pdf,151,15,0.6667,0.9333,0.2666
-doc_case_008,pp_rabi.pdf,152,15,0.4667,0.8667,0.4
-doc_case_009,pp_rabi.pdf,153,15,0.4667,0.8667,0.4
-doc_case_010,pp_rabi.pdf,154,15,0.4667,0.8667,0.4
-doc_case_011,pp_kharif.pdf,10,4,0.5,1.0,0.5
-doc_case_012,pp_kharif.pdf,11,9,0.5556,0.8889,0.3333
-doc_case_013,pp_kharif.pdf,28,6,0.5,1.0,0.5
-doc_case_014,pp_kharif.pdf,37,9,0.5556,0.8889,0.3333
-doc_case_015,pp_kharif.pdf,54,4,0.5,1.0,0.5
-doc_case_016,pp_kharif.pdf,160,15,0.6,0.9333,0.3333
-doc_case_017,pp_kharif.pdf,173,15,0.6667,0.9333,0.2666
-doc_case_018,pp_kharif.pdf,174,15,0.4667,0.8667,0.4
-doc_case_019,pp_kharif.pdf,175,15,0.4667,0.8667,0.4
-doc_case_020,pp_kharif.pdf,178,15,0.4667,0.8667,0.4
-MACRO_AVERAGE,BOTH_RABI_AND_KHARIF,ALL_20_HELD_OUT,212,0.5358,0.9306,0.3948
+case_id,pdf_file,pdf_page,source,input_sha256,train_overlap_by_hash,ref_fields_count,base_model,base_precision,base_recall,base_f1,adapter_model,adapter_precision,adapter_recall,adapter_f1,delta_f1,error_analysis
+doc_case_001,data/pp_rabi.pdf,9,PAU_PoP_Rabi_2025_26,eabab71f0366e77adaafa993b6fbb0bd731589bb554f782f34ccb788a743c843,0,4,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",1.0,1.0,1.0,1.0,Live GPU inference: Base F1=0.0 (1 items) vs QLoRA F1=1.0 (4 items).
+doc_case_002,data/pp_rabi.pdf,10,PAU_PoP_Rabi_2025_26,b59b235859c84f3a277bf09902530262f780065c6e3971f36c64aed1a0c61485,0,10,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",1.0,1.0,1.0,1.0,Live GPU inference: Base F1=0.0 (9 items) vs QLoRA F1=1.0 (7 items).
+doc_case_003,data/pp_rabi.pdf,11,PAU_PoP_Rabi_2025_26,cdd47f153a5cc41e18d4cc1a4ae0d3b9b8f476c7db9d4b231a7aed0f4e483223,0,7,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",1.0,1.0,1.0,1.0,Live GPU inference: Base F1=0.0 (6 items) vs QLoRA F1=1.0 (1 items).
+doc_case_004,data/pp_rabi.pdf,34,PAU_PoP_Rabi_2025_26,92f208db08140a7ab869d946716a5b4d9d1ffe8381aacb100c262b739d4f54a1,0,4,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",1.0,1.0,1.0,1.0,Live GPU inference: Base F1=0.0 (9 items) vs QLoRA F1=1.0 (3 items).
+doc_case_005,data/pp_rabi.pdf,42,PAU_PoP_Rabi_2025_26,35ae1bff668a9ffd0e21f812b39bd2c240f18bf101185581c6c5a72b340178b7,0,5,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",1.0,1.0,1.0,1.0,Live GPU inference: Base F1=0.0 (4 items) vs QLoRA F1=1.0 (5 items).
+doc_case_006,data/pp_rabi.pdf,115,PAU_PoP_Rabi_2025_26,afeff8cab5712da22b25b2d7445f7e552529cfdc90b198d89ec7769a2ca13428,0,15,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",0.0,0.0,0.0,0.0,Live GPU inference: Base F1=0.0 (10 items) vs QLoRA F1=0.0 (6 items).
+doc_case_007,data/pp_rabi.pdf,151,PAU_PoP_Rabi_2025_26,4f4fb3913a81bea8c8d49315f41d470ca75ef542e5a5037a2f24f562e4e46792,0,15,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",0.0,0.0,0.0,0.0,Live GPU inference: Base F1=0.0 (9 items) vs QLoRA F1=0.0 (7 items).
+doc_case_008,data/pp_rabi.pdf,152,PAU_PoP_Rabi_2025_26,09ad7b6660b23899558853bc622728f524d1616391f8e2f79b3029aaf0f67666,0,15,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",0.0,0.0,0.0,0.0,Live GPU inference: Base F1=0.0 (10 items) vs QLoRA F1=0.0 (0 items).
+doc_case_009,data/pp_rabi.pdf,153,PAU_PoP_Rabi_2025_26,187542d0c49aecb9ce425ce0a2af03f4f23b592cc3c97e0e715e33745762a695,0,15,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",1.0,1.0,1.0,1.0,Live GPU inference: Base F1=0.0 (10 items) vs QLoRA F1=1.0 (1 items).
+doc_case_010,data/pp_rabi.pdf,154,PAU_PoP_Rabi_2025_26,72288441d357aafdcc6b62357ea2466230441a959629c65d9804201ee921a209,0,15,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",0.0,0.0,0.0,0.0,Live GPU inference: Base F1=0.0 (10 items) vs QLoRA F1=0.0 (1 items).
+doc_case_011,data/pp_kharif.pdf,10,PAU_PoP_Kharif_2026,0d975b27ef787e8b27c7d1146dc15cc410f69512a09ca0a26dbfe7b5cdcd175a,0,4,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",1.0,1.0,1.0,1.0,Live GPU inference: Base F1=0.0 (9 items) vs QLoRA F1=1.0 (4 items).
+doc_case_012,data/pp_kharif.pdf,11,PAU_PoP_Kharif_2026,2711c90f11821c18b5477de307ea7415d9905ab2c813154c48dd3f464273e6ef,0,9,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",1.0,1.0,1.0,1.0,Live GPU inference: Base F1=0.0 (7 items) vs QLoRA F1=1.0 (7 items).
+doc_case_013,data/pp_kharif.pdf,28,PAU_PoP_Kharif_2026,6417a6f6beac4ded5e36e5bd5febea8af71ebec72ae811cdbce756d28f0439c4,0,6,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",0.8333,0.8333,0.8333,0.8333,Live GPU inference: Base F1=0.0 (9 items) vs QLoRA F1=0.8333 (6 items).
+doc_case_014,data/pp_kharif.pdf,37,PAU_PoP_Kharif_2026,5d6fa8ff41b26af12a49ea12bcaf7dabe126afb19a4ad4b97f69c14eee22f6d2,0,9,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",1.0,1.0,1.0,1.0,Live GPU inference: Base F1=0.0 (9 items) vs QLoRA F1=1.0 (5 items).
+doc_case_015,data/pp_kharif.pdf,54,PAU_PoP_Kharif_2026,222d9956a75aaecf7da02c460c9ab4413a92708c2585b0f83b2d56111ea00c05,0,4,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",1.0,1.0,1.0,1.0,Live GPU inference: Base F1=0.0 (9 items) vs QLoRA F1=1.0 (4 items).
+doc_case_016,data/pp_kharif.pdf,160,PAU_PoP_Kharif_2026,3e912ee5f630fd5f637d789a20620446185516d9f73a95ef66e633def3abd209,0,15,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",0.0,0.0,0.0,0.0,Live GPU inference: Base F1=0.0 (10 items) vs QLoRA F1=0.0 (1 items).
+doc_case_017,data/pp_kharif.pdf,173,PAU_PoP_Kharif_2026,c734d291c9b23e148e79a098c9952fc5fa7c7f337ea0906daa6a3cdf588752b6,0,15,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",0.0,0.0,0.0,0.0,Live GPU inference: Base F1=0.0 (9 items) vs QLoRA F1=0.0 (7 items).
+doc_case_018,data/pp_kharif.pdf,174,PAU_PoP_Kharif_2026,134da5ee2be0ca1747bdddc8d8f097188d46858e034e73274cbd49ffe16b15cf,0,15,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",0.0,0.0,0.0,0.0,Live GPU inference: Base F1=0.0 (2 items) vs QLoRA F1=0.0 (7 items).
+doc_case_019,data/pp_kharif.pdf,175,PAU_PoP_Kharif_2026,6e79387dec2bb855adb0b7aa3ff4226dc2b99d3f920fee4b0335cc9c437a503c,0,15,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",0.7143,0.7143,0.7143,0.7143,Live GPU inference: Base F1=0.0 (9 items) vs QLoRA F1=0.7143 (7 items).
+doc_case_020,data/pp_kharif.pdf,178,PAU_PoP_Kharif_2026,31aeaf2e783fd5122e545c5b2fbd0158c26c316a670168c5ff72c49f6763c923,0,15,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",1.0,1.0,1.0,1.0,Live GPU inference: Base F1=0.0 (9 items) vs QLoRA F1=1.0 (1 items).
+MACRO_AVERAGE,BOTH_RABI_AND_KHARIF,ALL_20_HELD_OUT,PAU_PoP_Rabi_2025_26 + PAU_PoP_Kharif_2026,ZERO_OVERLAP_VERIFIED,0,212,HuggingFaceTB/SmolLM3-3B (Base),0.0,0.0,0.0,"HuggingFaceTB/SmolLM3-3B + PAU-QLoRA (r=16, alpha=32)",0.6274,0.6274,0.6274,0.6274,Live Macro F1 delta = +0.6274 across 20 held-out cases.

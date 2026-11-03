@@ -1,2 +1,4 @@
 /models/
 /agents/__pycache__
+/data/
+/db/

@@ -1,43 +1,31 @@
-SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 151
+SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: data/pp_rabi.pdf | PDF_PAGE: 151
 
 143
-26. Summer moong-DSBR-Wheat cropping system: This system gives more yield 
-and economic returns than the DSBR-wheat cropping system. Summer moong can be sown 
-upto 20th April, followed by DSBR in the second fortnight of June and wheat in second 
-fortnight of November. Incorporation of summer moong residue after picking of pods 
-helps to increase the basmati yield and also saves nitrogen. This system also improves soil 
-fertility and soil micro flora and fauna over DSBR-wheat.
-27. Maize-Gobhi sarson+ Toria- Mentha (relay crop): After maize crop, sow gobhi 
-sarson+ toria in 1:1 row ratio with one row of toria in between two rows of gobhi sarson 
-sown at 45 cm row spacing in first fortnight of October. After harvesting toria, relay 
-cropping of mentha can be done in standing gobhi sarson in the 2nd fortnight of January. 
-Take only one cutting of mentha. This intensive cropping system can be adopted for higher 
-productivity and profitability as compared to maize-gobhi sarson cropping system.
-28. Maize-Toria-Mentha: This cropping system is more productive and profitable as 
-compared to maize-gobhi sarson system. Maize can be sown in the month of June, toria in 
-the 1st fortnight of October and mentha in 2nd fortnight of January.
-Fodder cropping system
-29. Maize-Berseem-Bajra: In this cropping system, sow maize in 2nd week of August 
-and harvest it after 50-60 days after sowing when the crop is between milkripe and dough 
-stage of grain development. Sow berseem in the first or second week of October and take 
-4-5 cuttings. Then sow bajra in second week of June and harvest it after 45 to 55 days after 
-sowing at the start of ear initiation stage.
-30. Maize-Berseem-Maize+Cowpea: In this cropping system, sow maize  in second 
-week of August and harvest it after 50-60 days  after  sowing when  the  crop is between 
-milkripe and dough stage of grain development. Sow berseem in the first or second week 
-of October and take 4-5 cuttings. Then sow maize+cowpea mixture in second week of June 
-and harvest it after 50 to 60 days after sowing when the maize crop is between milkripe and 
-dough stage of grain development.
-31. Sorghum multicut-Berseem cropping system:  In this cropping system, sow 
-multicut forage sorghum hybrid (Punjab Sudax Chari 4) in first week of May in rows 30 
-cm apart. The first cutting is ready in 55-65 days after sowing. Subsequently, cuttings can 
-be taken after an interval of about 35-40 days. Sow berseem in the first or second week of 
-October and take 4-5 cuttings.
-SUB SURFACE DRIP IRRIGATION AND FERTIGATION  
-32. Maize-Wheat-Summer moong: Place drip inline having dripper having 20 cm 
-spacing at 20 cm depth with lateral to lateral spacing of 67.5 cm spacing for sub surface 
-drip fertigation in maize-wheat-summer moong cropping system. Sow one row of maize, 
-two rows of wheat and two rows of summer moong on each drip inline during respective 
-season. 
-Apply sub surface drip irrigation at 3 days interval for maize and summer moong with 
-fertigation of 80 % recommended dose of NPK. In maize, apply 1/5 dose of NPK at sowing
+APPENDIX- I(A)
+MINIMUM SUPPORT PRICE OF DIFFERENT CROPS  
+                     (₹ per quintal)
+Crop Crop year
+2020-21 2021-22 2022-23 2023-24 2024-25
+Paddy (Common) 1868 1940 2040 2183 2300
+Paddy (Grade ‘A’) 1888 1960 2060 2203 2320
+Jowar (Hybrid) 2620 2738 2970 3180 3371
+Bajra 2150 2250 2350 2500 2625
+Maize 1850 1870 1962 2090 2225
+Arhar (Tur) 6000 6300 6600 7000 7550
+Moong 7196 7275 7755 8558 8682
+Mash (Urad) 6000 6300 6600 6950 7400
+Groundnut 5275 5550 5850 6377 6783
+Sunflower Seed 5885 6015 6400 6760 7280
+Soybean 3880 3950 4300 4600 4892
+Sesamum 6855 7307 7830 8635 9267
+Cotton 
+(Medium staple)
+5515 5726 6080 6620 7121
+Cotton (Long staple) 5825 6025 6380 7020 7521
+Wheat 1975 2015 2125 2275 2425
+Barley 1600 1635 1735 1850 1980
+Gram 5100 5230 5335 5440 5650
+Lentil (Massar) 5100 5500 6000 6425 6700
+Rapeseed/ Mustard 4650 5050 5450 5650 5950
+Sugarcane# 310/300/295 360/350/345 380/370/365 391/381/381 401/391/391
+# State Advisory Price for early/mid/late sugarcane varieties
