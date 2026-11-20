@@ -13,9 +13,6 @@ Execution Modes:
      Downloads any missing handbooks/bulletins, builds all databases, syncs ChromaDB, and runs QA.
 """
 import os
-os.environ["LANGCHAIN_API_KEY"] = os.environ.get(
-    "LANGCHAIN_API_KEY", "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"
-)
 
 import re
 import sys
@@ -33,6 +30,10 @@ from dataclasses import dataclass, field
 from typing import Dict, Any, Optional, List, Tuple
 
 import pandas as pd
+
+from agents.settings import load_env
+
+load_env()
 
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 warnings.filterwarnings("ignore", category=UserWarning)
@@ -75,6 +76,8 @@ from agents.smart_router_agent import SmolLM3InputRouter, QLoRAOutputSummarizer
 from agents.document_rag_agent import PAUDocumentRAGAgent
 from agents.web_scraper_agent import PunjabWebScraperAgent
 from agents.structured_api_agent import build_punjab_agri_db
+from agents import unified_store
+from agents import ocr_vocabulary_agent
 
 DEFAULT_RAG_QUERY = (
     "What is the recommended seed rate, average yield, soil & groundwater profile, "
@@ -96,6 +99,7 @@ class AutomationLogger:
         "status",
         "live_run_failed",
         "fallback_or_manual_intervention",
+        "manual_intervention",
         "records_output",
         "latency_sec",
         "notes",
@@ -105,6 +109,7 @@ class AutomationLogger:
         self.csv_path = csv_path
         os.makedirs(os.path.dirname(self.csv_path), exist_ok=True)
         self.run_id = run_id or f"run-{uuid.uuid4().hex[:8]}"
+        self.events: List[Dict[str, Any]] = []
         self._ensure_header()
 
     def _ensure_header(self) -> None:
@@ -122,6 +127,7 @@ class AutomationLogger:
         status: str,
         live_run_failed: bool = False,
         fallback_or_manual_intervention: str = "NONE (Fully Automated)",
+        manual_intervention: bool = False,
         records_output: int = 0,
         latency_sec: float = 0.0,
         notes: str = "",
@@ -136,6 +142,8 @@ class AutomationLogger:
             "status": status,
             "live_run_failed": int(bool(live_run_failed)),
             "fallback_or_manual_intervention": fallback_or_manual_intervention,
+            # 1 only when a person had to step in; automatic fallbacks (cache, snapshot) stay 0
+            "manual_intervention": int(bool(manual_intervention)),
             "records_output": records_output,
             "latency_sec": round(latency_sec, 3),
             "notes": notes,
@@ -143,6 +151,31 @@ class AutomationLogger:
         with open(self.csv_path, "a", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=self.FIELDNAMES)
             writer.writerow(row)
+        self.events.append(row)
+
+
+TOOL_LINE_RE = re.compile(r"TOOL (?:INVOCATION|CALL)\]\s*([A-Za-z_][\w.]*)\((.*?)\)(?:\s|$|->)")
+
+
+def tool_calls_from_trace(agent: str, trace_log: List[str]) -> List[Dict[str, Any]]:
+    """Turn an agent's `[n. TOOL INVOCATION] name(args)` trace lines into trajectory steps."""
+    steps: List[Dict[str, Any]] = []
+    for line in trace_log or []:
+        match = TOOL_LINE_RE.search(line)
+        if not match:
+            continue
+        step = {"agent": agent, "tool": match.group(1), "args": match.group(2).strip()}
+        if steps and steps[-1]["tool"] == step["tool"] and steps[-1]["agent"] == agent:
+            steps[-1]["calls"] = steps[-1].get("calls", 1) + 1  # same tool repeated over pages
+            continue
+        steps.append(step)
+    return steps
+
+
+def write_trajectory(path: str, entry: Dict[str, Any]) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a", encoding="utf-8") as handle:
+        handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 # ==============================================================================
 # 2. STRUCTURED SQLITE DB -> LANGCHAIN DOCS & RAG CHUNKS BRIDGE
@@ -592,16 +625,17 @@ def ensure_and_translate_pau_punjabi_pdfs(
     run_all_1_to_12: bool = True,
 ) -> Tuple[int, int, List[Dict[str, Any]]]:
     os.makedirs(data_dir, exist_ok=True)
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
+    ctx = ssl.create_default_context()  # certificates are verified
 
     punjabi_pdfs_to_process: List[Tuple[str, str, str]] = []
+    total_records = 0
+    total_chunks = 0
+    traces: List[Dict[str, Any]] = []
 
     if specific_gurmukhi_pdf and os.path.exists(specific_gurmukhi_pdf):
         base_stem = os.path.splitext(os.path.basename(specific_gurmukhi_pdf))[0]
         custom_txt = os.path.join(data_dir, f"translated_{base_stem}.txt")
-        punjabi_pdfs_to_process.append((specific_gurmukhi_pdf, custom_txt, f"PAU_Gurmukhi_{base_stem}"))
+        punjabi_pdfs_to_process.append((specific_gurmukhi_pdf, custom_txt, f"PAU_Punjabi_Bulletin_{base_stem}"))
 
     if run_all_1_to_12:
         for i in range(1, 13):
@@ -667,11 +701,38 @@ def ensure_and_translate_pau_punjabi_pdfs(
     except Exception as exc:
         print(f"  [WARNING] Could not initialize `pdf_to_text.py` ({exc}); will ingest existing translated .txt files.")
 
-    total_records = 0
-    total_chunks = 0
-    traces: List[Dict[str, Any]] = []
-
     for pdf_path, txt_path, src_label in punjabi_pdfs_to_process:
+        # 4a. OCR vocabulary agent: recover Unicode Gurmukhi, extract per-acre facts, index the pages
+        t_ocr = time.perf_counter()
+        try:
+            ocr_res = ocr_vocabulary_agent.process_document(pdf_path)
+            stored = ocr_vocabulary_agent.ingest_to_store(ocr_res, doc_agent.db_path, src_label)
+            total_records += stored["records_written"]
+            total_chunks += stored["chunks_written"]
+            traces.append({
+                "run_id": ocr_res["run_id"], "agent": "ocr_vocabulary_agent", "source": pdf_path,
+                "trace_log": ocr_res["trace_log"], "strategies": ocr_res["strategies"],
+                "records": stored["records_written"], "chunks": stored["chunks_written"],
+            })
+            auto_logger.log_event(
+                stage="4a_ocr_vocabulary",
+                agent="ocr_vocabulary_agent",
+                input_attempted=pdf_path,
+                detected_type="gurmukhi_punjabi_pdf",
+                status=ocr_res["status"],
+                records_output=stored["records_written"] + stored["chunks_written"],
+                latency_sec=time.perf_counter() - t_ocr,
+                notes=f"strategies={ocr_res['strategies']}; {stored['records_written']} facts, "
+                      f"{ocr_res['summary']['unique_terms']} terms, {stored['chunks_written']} Gurmukhi page chunks.",
+            )
+        except Exception as exc:
+            auto_logger.log_event(
+                stage="4a_ocr_vocabulary", agent="ocr_vocabulary_agent", input_attempted=pdf_path,
+                detected_type="gurmukhi_punjabi_pdf", status="FAILED", live_run_failed=True,
+                fallback_or_manual_intervention=f"OCR step failed ({exc}); continuing with translation only",
+                latency_sec=time.perf_counter() - t_ocr,
+            )
+
         t_tr = time.perf_counter()
         translation_failed = False
         intervention_msg = "NONE (Automated Translation Pipeline)"
@@ -686,9 +747,9 @@ def ensure_and_translate_pau_punjabi_pdfs(
                     print(f"  [WARNING] {intervention_msg}")
             else:
                 translation_failed = True
-                intervention_msg = "Translator unavailable; using verified translated bulletin snapshot"
+                intervention_msg = "Translator unavailable; no English translation produced (Gurmukhi text and facts are indexed)"
         else:
-            intervention_msg = f"Used cached translated file '{txt_path}'"
+            intervention_msg = f"Automatic reuse of cached translation '{txt_path}'"
 
         target_txt = txt_path if (os.path.exists(txt_path) and os.path.getsize(txt_path) >= 50) else None
         if target_txt:
@@ -706,7 +767,7 @@ def ensure_and_translate_pau_punjabi_pdfs(
                 "agent": "vernacular_translation_agent",
                 "source": pdf_path,
                 "translated_txt": target_txt,
-                "trace_log": res["trace_log"],
+                "trace_log": res["trace_log"], "records": n_r, "chunks": n_c,
             })
             auto_logger.log_event(
                 stage="4_vernacular_translation_to_rag",
@@ -852,6 +913,14 @@ def run_all_agents(
                 shared_rag_db=shared_db,
                 write_to_rag_db=True,
             )
+            unified_res = unified_store.load_structured_records(struct_res["db_path"], shared_db)
+            print_agent_trace_and_errors("structured_api_agent (unified records)", unified_res, error_key="quarantined_cells")
+            langsmith_local_traces.append({
+                "run_id": unified_res["run_id"], "agent": "structured_api_agent",
+                "source": ext_path or "data/*.xlsx", "trace_log": unified_res["trace_log"],
+                "records": unified_res["records_written"], "chunks": len(structured_langchain_docs),
+                "quarantined_cells": unified_res["quarantined_cells"][:20],
+            })
             stage_status["1_structured_api_agent"] = "COMPLETE"
             auto_logger.log_event(
                 stage="1_structured_api_agent",
@@ -907,6 +976,7 @@ def run_all_agents(
                 "agent": "document_rag_agent",
                 "source": pdf_p,
                 "trace_log": res_pdf["trace_log"],
+                "records": len(res_pdf["extracted_records"]), "chunks": res_pdf["rag_chunks_count"],
                 "quarantined_cells": res_pdf["quarantined_cells"],
             })
             auto_logger.log_event(
@@ -945,6 +1015,13 @@ def run_all_agents(
         pau_web_res = web_agent_dedicated.scrape_and_extract(portal_url)
         web_agent_shared.scrape_and_extract(portal_url)
         print_agent_trace_and_errors(f"web_scraper_agent ({portal_url})", pau_web_res, error_key="quarantined_records")
+        web_fetch_mode = next((l for l in pau_web_res.get("trace_log", []) if "Fetched" in l), "")
+        web_used_snapshot = "offline_snapshot_fallback" in web_fetch_mode
+        langsmith_local_traces.append({
+            "run_id": pau_web_res.get("run_id", ""), "agent": "web_scraper_agent", "source": portal_url,
+            "trace_log": pau_web_res.get("trace_log", []), "used_snapshot": web_used_snapshot,
+            "records": len(pau_web_res.get("validated_records", [])), "chunks": len(pau_web_res.get("advisory_chunks", [])),
+        })
 
         if is_full_run or not custom_web_target:
             imd_web_res = web_agent_dedicated.scrape_all_imd_punjab_districts()
@@ -959,8 +1036,12 @@ def run_all_agents(
             agent="web_scraper_agent",
             input_attempted=portal_url,
             detected_type=route_plan["detected_type"] if custom_web_target else "url_html_portal",
-            status="RECOVERED_VIA_SNAPSHOT" if simulate_fault else "COMPLETE",
-            live_run_failed=simulate_fault,
+            status="RECOVERED_VIA_SNAPSHOT" if (simulate_fault or web_used_snapshot) else "COMPLETE",
+            live_run_failed=simulate_fault or web_used_snapshot,
+            fallback_or_manual_intervention=(
+                "Automatic fallback to cached HTML snapshot" if (simulate_fault or web_used_snapshot)
+                else "NONE (Fully Automated)"
+            ),
             records_output=len(pau_web_res["validated_records"]),
             latency_sec=time.perf_counter() - t3,
         )
@@ -987,9 +1068,9 @@ def run_all_agents(
         stage_status["4_vernacular_translation_to_rag"] = "SKIPPED (Read-Only / Targeted Mode)"
 
     if langsmith_local_traces:
-        with open("logs/langsmith_traces.jsonl", "w", encoding="utf-8") as tf:
+        with open("logs/langsmith_traces.jsonl", "a", encoding="utf-8") as tf:
             for t_entry in langsmith_local_traces:
-                tf.write(json.dumps(t_entry) + "\n")
+                tf.write(json.dumps({"orchestrator_run_id": auto_logger.run_id, **t_entry}, ensure_ascii=False) + "\n")
 
     # -------------------------------------------------------------------------
     # STAGE 5: MULTI-DB RETRIEVAL & READABLE QLoRA SUMMARY
@@ -1041,6 +1122,34 @@ def run_all_agents(
     )
 
     elapsed = round(time.perf_counter() - start_ts, 2)
+    steps = [{"agent": "router", "tool": "route",
+              "args": f"target_agent='{target_agent}', detected_type='{route_plan['detected_type']}'"}]
+    for t_entry in langsmith_local_traces:
+        steps.extend(tool_calls_from_trace(t_entry["agent"], t_entry.get("trace_log", [])))
+    steps.append({"agent": "document_rag_agent", "tool": "answer_query", "args": f"top_k=5"})
+    fallbacks = [e for e in auto_logger.events if not str(e["fallback_or_manual_intervention"]).upper().startswith("NONE")]
+    write_trajectory("logs/trajectories.jsonl", {
+        "run_id": auto_logger.run_id,
+        "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
+        "input": route_plan["raw_input"],
+        "mode": "full" if is_full_run else ("retrieval" if is_retrieval_only else "targeted"),
+        "target_agent": target_agent,
+        "detected_type": route_plan["detected_type"],
+        "simulate_fault": simulate_fault,
+        "agent_runs": [{"agent": t["agent"], "run_id": t.get("run_id", ""), "source": t.get("source", ""),
+                        "records": t.get("records", 0), "chunks": t.get("chunks", 0)}
+                       for t in langsmith_local_traces],
+        "steps": steps,
+        "tool_calls": sum(s.get("calls", 1) for s in steps),
+        "llm_calls": int(bool(getattr(router, "_model", None))) * 2,
+        "retries": len(fallbacks),
+        "manual_interventions": sum(int(e["manual_intervention"]) for e in auto_logger.events),
+        "citations": len(qa_res.get("citations", [])),
+        "answer_chars": len(qa_res.get("answer", "")),
+        "stage_status": stage_status,
+        "status": "COMPLETE",
+        "elapsed_sec": elapsed,
+    })
     print("\n" + "=" * 88)
     print(f"EXECUTION COMPLETE IN {elapsed}s — STAGE STATUS: {json.dumps(stage_status)}")
     print(f"AUTOMATION LOG UPDATED AT: logs/automation_log.csv (Run ID: {auto_logger.run_id})")

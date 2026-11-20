@@ -1,0 +1,174 @@
+{
+  "case_id": "struct_case_002",
+  "agent": "structured_api_agent",
+  "source_group": "Database",
+  "checked_by": "independent openpyxl read of the workbook cells",
+  "checked_by_human": false,
+  "reference_fields": [
+    {
+      "crop": "Rice (Paddy)",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "AREA",
+      "value": 181000.0,
+      "unit": "ha",
+      "raw_value": 181,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=RICE_TA"
+    },
+    {
+      "crop": "Rice (Paddy)",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "PRODUCTION",
+      "value": 513000.0,
+      "unit": "tonnes",
+      "raw_value": 513,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=RICE_TQ"
+    },
+    {
+      "crop": "Rice (Paddy)",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "YIELD",
+      "value": 2834.2541,
+      "unit": "kg/ha",
+      "raw_value": 2834.254143646409,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=RICE_TY"
+    },
+    {
+      "crop": "Wheat",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "AREA",
+      "value": 188000.0,
+      "unit": "ha",
+      "raw_value": 188,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=WHT_TA"
+    },
+    {
+      "crop": "Wheat",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "PRODUCTION",
+      "value": 842000.0,
+      "unit": "tonnes",
+      "raw_value": 842,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=WHT_TQ"
+    },
+    {
+      "crop": "Wheat",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "YIELD",
+      "value": 4478.7234,
+      "unit": "kg/ha",
+      "raw_value": 4478.723404255319,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=WHT_TY"
+    },
+    {
+      "crop": "Rapeseed & Mustard",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "AREA",
+      "value": 2000.0,
+      "unit": "ha",
+      "raw_value": 2,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=RM_TA"
+    },
+    {
+      "crop": "Rapeseed & Mustard",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "PRODUCTION",
+      "value": 3400.0,
+      "unit": "tonnes",
+      "raw_value": 3.4,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=RM_TQ"
+    },
+    {
+      "crop": "Rapeseed & Mustard",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "YIELD",
+      "value": 1700.0,
+      "unit": "kg/ha",
+      "raw_value": 1700,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=RM_TY"
+    },
+    {
+      "crop": "Arhar",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "AREA",
+      "value": 200.0,
+      "unit": "ha",
+      "raw_value": 0.2,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=PPEA_TA"
+    },
+    {
+      "crop": "Arhar",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "PRODUCTION",
+      "value": 200.0,
+      "unit": "tonnes",
+      "raw_value": 0.2,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=PPEA_TQ"
+    },
+    {
+      "crop": "Arhar",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "YIELD",
+      "value": 1000.0,
+      "unit": "kg/ha",
+      "raw_value": 1000,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=PPEA_TY"
+    },
+    {
+      "crop": "Sesamum",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "AREA",
+      "value": 1400.0,
+      "unit": "ha",
+      "raw_value": 1.4,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=SESA_TA"
+    },
+    {
+      "crop": "Sesamum",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "PRODUCTION",
+      "value": 370.0,
+      "unit": "tonnes",
+      "raw_value": 0.37,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=SESA_TQ"
+    },
+    {
+      "crop": "Sesamum",
+      "location_lgd": 27,
+      "location_name": "Amritsar",
+      "period": "2015",
+      "variable": "YIELD",
+      "value": 264.2857,
+      "unit": "kg/ha",
+      "raw_value": 264.2857142857143,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5713;column=SESA_TY"
+    }
+  ]
+}

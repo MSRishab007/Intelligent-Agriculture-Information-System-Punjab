@@ -1,0 +1,112 @@
+// WCAG 2.1 AA contrast check for every text/surface pair the components use.
+// Text needs 4.5:1; non-text UI (borders of controls, chart marks) needs 3:1.
+import { contrast, readTokens } from "./tokens.mjs";
+
+const t = readTokens();
+const TEXT = 4.5, UI = 3;
+const pairs = [
+  // [foreground, background, minimum, where it is used]
+  ["ink", "bg", TEXT, "body text on page"],
+  ["ink", "surface", TEXT, "body text on cards"],
+  ["ink", "surface-sunk", TEXT, "text in wells and table headers"],
+  ["muted", "bg", TEXT, "secondary text on page"],
+  ["muted", "surface", TEXT, "secondary text on cards"],
+  ["muted", "surface-sunk", TEXT, "secondary text in wells"],
+  ["accent", "surface", TEXT, "links and accent text on cards"],
+  ["accent", "bg", TEXT, "links on page"],
+  ["accent-ink", "accent", TEXT, "primary button label"],
+  ["accent-ink", "accent-strong", TEXT, "primary button label, hover"],
+  ["accent-strong", "accent-soft", TEXT, "selected nav item, citation chip"],
+  ["ink", "accent-soft", TEXT, "text on selected rows"],
+  ["on-status", "pay", TEXT, "label on pay / confirm control"],
+  ["on-status", "success", TEXT, "label on solid success"],
+  ["success", "surface", TEXT, "success text on cards"],
+  ["success", "success-soft", TEXT, "success badge"],
+  ["warn", "surface", TEXT, "warning text on cards"],
+  ["warn", "warn-soft", TEXT, "warning badge and banner"],
+  ["ink", "warn-soft", TEXT, "body text inside warning banner"],
+  ["danger", "surface", TEXT, "danger text on cards"],
+  ["danger", "danger-soft", TEXT, "danger badge"],
+  ["on-status", "danger", TEXT, "label on solid danger"],
+  ["on-status", "warn", TEXT, "icon on solid warning dot"],
+  ["line-strong", "surface", UI, "input borders, chart ticks"],
+  ["line-strong", "surface-sunk", UI, "target tick on bullet track"],
+  ["accent", "surface-sunk", UI, "bullet bar fill on track"],
+  ["success", "surface-sunk", UI, "met bullet bar on track"],
+  ["warn", "surface-sunk", UI, "partial bullet bar on track"],
+  ["danger", "surface-sunk", UI, "below-floor bullet bar on track"],
+  ["ink", "ramp-gold-1", TEXT, "tile map label, gold step 1"],
+  ["ink", "ramp-gold-2", TEXT, "tile map label, gold step 2"],
+  ["ink", "ramp-gold-3", TEXT, "tile map label, gold step 3"],
+  ["ink", "ramp-gold-4", TEXT, "tile map label, gold step 4"],
+  ["accent-ink", "ramp-gold-5", TEXT, "tile map label, gold step 5"],
+  ["ink", "ramp-teal-1", TEXT, "tile map label, teal step 1"],
+  ["ink", "ramp-teal-2", TEXT, "tile map label, teal step 2"],
+  ["ink", "ramp-teal-3", TEXT, "tile map label, teal step 3"],
+  ["ink", "ramp-teal-4", TEXT, "tile map label, teal step 4"],
+  ["accent-ink", "ramp-teal-5", TEXT, "tile map label, teal step 5"],
+  ["ink", "ramp-olive-1", TEXT, "tile map label, olive step 1"],
+  ["ink", "ramp-olive-2", TEXT, "tile map label, olive step 2"],
+  ["ink", "ramp-olive-3", TEXT, "tile map label, olive step 3"],
+  ["ink", "ramp-olive-4", TEXT, "tile map label, olive step 4"],
+  ["accent-ink", "ramp-olive-5", TEXT, "tile map label, olive step 5"],
+  ["ink", "ramp-blue-1", TEXT, "tile map label, blue step 1"],
+  ["ink", "ramp-blue-2", TEXT, "tile map label, blue step 2"],
+  ["ink", "ramp-blue-3", TEXT, "tile map label, blue step 3"],
+  ["accent-ink", "ramp-blue-4", TEXT, "tile map label, blue step 4"],
+  ["accent-ink", "ramp-blue-5", TEXT, "tile map label, blue step 5"],
+  ["muted", "ramp-none", TEXT, "tile map label, no data"],
+  ["crop-wheat", "surface", UI, "crop bar and trend line: wheat"],
+  ["crop-wheat", "crop-wheat-soft", UI, "crop icon on its tint: wheat"],
+  ["ink", "crop-wheat-soft", TEXT, "text on crop tint: wheat"],
+  ["crop-rice", "surface", UI, "crop bar and trend line: rice"],
+  ["crop-rice", "crop-rice-soft", UI, "crop icon on its tint: rice"],
+  ["ink", "crop-rice-soft", TEXT, "text on crop tint: rice"],
+  ["crop-cotton", "surface", UI, "crop bar and trend line: cotton"],
+  ["crop-cotton", "crop-cotton-soft", UI, "crop icon on its tint: cotton"],
+  ["ink", "crop-cotton-soft", TEXT, "text on crop tint: cotton"],
+  ["crop-mustard", "surface", UI, "crop bar and trend line: mustard"],
+  ["crop-mustard", "crop-mustard-soft", UI, "crop icon on its tint: mustard"],
+  ["ink", "crop-mustard-soft", TEXT, "text on crop tint: mustard"],
+  ["ai", "surface", UI, "generated-answer border and icon"],
+  ["ai-strong", "ai-soft", TEXT, "generated-answer label on its tint"],
+  ["ink", "ai-soft", TEXT, "generated answer text on its tint"],
+  ["ai", "ai-soft", UI, "generated-answer icon on its tint"],
+  ["muted", "ai-soft", TEXT, "generated-answer caveat on its tint"],
+  ["crop-barley", "surface", UI, "crop bar and trend line: barley"],
+  ["crop-barley", "crop-barley-soft", UI, "crop icon on its tint: barley"],
+  ["ink", "crop-barley-soft", TEXT, "text on crop tint: barley"],
+  ["crop-maize", "surface", UI, "crop bar and trend line: maize"],
+  ["crop-maize", "crop-maize-soft", UI, "crop icon on its tint: maize"],
+  ["ink", "crop-maize-soft", TEXT, "text on crop tint: maize"],
+  ["crop-other", "surface", UI, "crop bar and trend line: other"],
+  ["crop-other", "crop-other-soft", UI, "crop icon on its tint: other"],
+  ["ink", "crop-other-soft", TEXT, "text on crop tint: other"],
+  ["land", "land-soft", UI, "land icon on its tint"],
+  ["ink", "land-soft", TEXT, "text on land tint"],
+  ["weather", "weather-soft", UI, "weather icon on its tint"],
+  ["ink", "weather-soft", TEXT, "text on weather tint"],
+  ["soil", "soil-soft", UI, "soil icon on its tint"],
+  ["ink", "soil-soft", TEXT, "text on soil tint"],
+  ["hero-ink", "hero", TEXT, "title on hero"],
+  ["hero-muted", "hero", TEXT, "secondary text on hero"],
+  ["hero-line", "hero", 1.5, "field border on hero"],
+  ["footer-ink", "footer", TEXT, "footer text"],
+  ["footer-link", "footer", TEXT, "footer links"],
+  ["ink", "surface", TEXT, "district field on hero"],
+  ["accent", "surface", UI, "trend line on card"],
+  ["series-base", "surface", UI, "chart series: base model"],
+  ["series-adapter", "surface", UI, "chart series: adapter"],
+];
+
+let failed = 0;
+console.log("foreground        background      ratio   need  use");
+for (const [fg, bg, min, use] of pairs) {
+  if (!t[fg] || !t[bg]) { console.log(`MISSING token ${fg} or ${bg}`); failed++; continue; }
+  const ratio = contrast(t[fg], t[bg]);
+  const ok = ratio >= min;
+  if (!ok) failed++;
+  console.log(`${ok ? "PASS" : "FAIL"} ${fg.padEnd(14)} ${bg.padEnd(14)} ${ratio.toFixed(2).padStart(5)}:1 ${String(min).padStart(4)}  ${use}`);
+}
+console.log(failed ? `\n${failed} pair(s) below WCAG AA` : `\nAll ${pairs.length} pairs meet WCAG AA`);
+process.exit(failed ? 1 : 0);

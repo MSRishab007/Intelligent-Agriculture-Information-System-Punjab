@@ -1,0 +1,7 @@
+{
+  "case_id": "web_case_005",
+  "agent": "web_scraper_agent",
+  "source_group": "Web",
+  "input": "data/html_snapshots/imd_districts/imd_fatehgarh_sahib.html",
+  "sha256": "2d466bd1dc663e9a256b9c990a3b9bf845eced11d85db0cd5a15c5fd16caf8fe"
+}

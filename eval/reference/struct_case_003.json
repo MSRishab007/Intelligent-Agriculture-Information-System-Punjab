@@ -1,0 +1,240 @@
+{
+  "case_id": "struct_case_003",
+  "agent": "structured_api_agent",
+  "source_group": "Database",
+  "checked_by": "independent openpyxl read of the workbook cells",
+  "checked_by_human": false,
+  "reference_fields": [
+    {
+      "crop": "Rice (Paddy)",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "AREA",
+      "value": 272000.0,
+      "unit": "ha",
+      "raw_value": 272,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=RICE_TA"
+    },
+    {
+      "crop": "Rice (Paddy)",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "PRODUCTION",
+      "value": 1185000.0,
+      "unit": "tonnes",
+      "raw_value": 1185,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=RICE_TQ"
+    },
+    {
+      "crop": "Rice (Paddy)",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "YIELD",
+      "value": 4356.6176,
+      "unit": "kg/ha",
+      "raw_value": 4356.617647058823,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=RICE_TY"
+    },
+    {
+      "crop": "Wheat",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "AREA",
+      "value": 287000.0,
+      "unit": "ha",
+      "raw_value": 287,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=WHT_TA"
+    },
+    {
+      "crop": "Wheat",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "PRODUCTION",
+      "value": 1472000.0,
+      "unit": "tonnes",
+      "raw_value": 1472,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=WHT_TQ"
+    },
+    {
+      "crop": "Wheat",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "YIELD",
+      "value": 5128.9199,
+      "unit": "kg/ha",
+      "raw_value": 5128.9198606271775,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=WHT_TY"
+    },
+    {
+      "crop": "Barley",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "AREA",
+      "value": 2000.0,
+      "unit": "ha",
+      "raw_value": 2,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=BRLY_TA"
+    },
+    {
+      "crop": "Barley",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "PRODUCTION",
+      "value": 8000.0,
+      "unit": "tonnes",
+      "raw_value": 8,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=BRLY_TQ"
+    },
+    {
+      "crop": "Barley",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "YIELD",
+      "value": 4000.0,
+      "unit": "kg/ha",
+      "raw_value": 4000,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=BRLY_TY"
+    },
+    {
+      "crop": "Rapeseed & Mustard",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "AREA",
+      "value": 1000.0,
+      "unit": "ha",
+      "raw_value": 1,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=RM_TA"
+    },
+    {
+      "crop": "Rapeseed & Mustard",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "PRODUCTION",
+      "value": 1000.0,
+      "unit": "tonnes",
+      "raw_value": 1,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=RM_TQ"
+    },
+    {
+      "crop": "Rapeseed & Mustard",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "YIELD",
+      "value": 1000.0,
+      "unit": "kg/ha",
+      "raw_value": 1000,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=RM_TY"
+    },
+    {
+      "crop": "Cotton",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "AREA",
+      "value": 11000.0,
+      "unit": "ha",
+      "raw_value": 11,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=COTN_TA"
+    },
+    {
+      "crop": "Cotton",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "PRODUCTION",
+      "value": 6480.0,
+      "unit": "tonnes",
+      "raw_value": 6.48,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=COTN_TQ"
+    },
+    {
+      "crop": "Cotton",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "YIELD",
+      "value": 589.0909,
+      "unit": "kg/ha",
+      "raw_value": 589.0909090909091,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=COTN_TY"
+    },
+    {
+      "crop": "Bajra",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "AREA",
+      "value": 1000.0,
+      "unit": "ha",
+      "raw_value": 1,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=PMLT_TA"
+    },
+    {
+      "crop": "Bajra",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "PRODUCTION",
+      "value": 1000.0,
+      "unit": "tonnes",
+      "raw_value": 1,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=PMLT_TQ"
+    },
+    {
+      "crop": "Bajra",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "YIELD",
+      "value": 1000.0,
+      "unit": "kg/ha",
+      "raw_value": 1000,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=PMLT_TY"
+    },
+    {
+      "crop": "Arhar",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "AREA",
+      "value": 400.0,
+      "unit": "ha",
+      "raw_value": 0.4,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=PPEA_TA"
+    },
+    {
+      "crop": "Arhar",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "PRODUCTION",
+      "value": 300.0,
+      "unit": "tonnes",
+      "raw_value": 0.3,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=PPEA_TQ"
+    },
+    {
+      "crop": "Arhar",
+      "location_lgd": 43,
+      "location_name": "Sangrur",
+      "period": "2010",
+      "variable": "YIELD",
+      "value": 750.0,
+      "unit": "kg/ha",
+      "raw_value": 749.9999999999999,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5915;column=PPEA_TY"
+    }
+  ]
+}

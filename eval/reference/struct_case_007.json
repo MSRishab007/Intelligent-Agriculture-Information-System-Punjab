@@ -1,0 +1,207 @@
+{
+  "case_id": "struct_case_007",
+  "agent": "structured_api_agent",
+  "source_group": "Database",
+  "checked_by": "independent openpyxl read of the workbook cells",
+  "checked_by_human": false,
+  "reference_fields": [
+    {
+      "crop": "Rice (Paddy)",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "AREA",
+      "value": 174000.0,
+      "unit": "ha",
+      "raw_value": 174,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=RICE_TA"
+    },
+    {
+      "crop": "Rice (Paddy)",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "PRODUCTION",
+      "value": 542000.0,
+      "unit": "tonnes",
+      "raw_value": 542,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=RICE_TQ"
+    },
+    {
+      "crop": "Rice (Paddy)",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "YIELD",
+      "value": 3114.9425,
+      "unit": "kg/ha",
+      "raw_value": 3114.942528735632,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=RICE_TY"
+    },
+    {
+      "crop": "Wheat",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "AREA",
+      "value": 184000.0,
+      "unit": "ha",
+      "raw_value": 184,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=WHT_TA"
+    },
+    {
+      "crop": "Wheat",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "PRODUCTION",
+      "value": 825000.0,
+      "unit": "tonnes",
+      "raw_value": 825,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=WHT_TQ"
+    },
+    {
+      "crop": "Wheat",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "YIELD",
+      "value": 4483.6957,
+      "unit": "kg/ha",
+      "raw_value": 4483.695652173913,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=WHT_TY"
+    },
+    {
+      "crop": "Maize",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "AREA",
+      "value": 2000.0,
+      "unit": "ha",
+      "raw_value": 2,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=MAIZ_TA"
+    },
+    {
+      "crop": "Maize",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "PRODUCTION",
+      "value": 5000.0,
+      "unit": "tonnes",
+      "raw_value": 5,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=MAIZ_TQ"
+    },
+    {
+      "crop": "Maize",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "YIELD",
+      "value": 2500.0,
+      "unit": "kg/ha",
+      "raw_value": 2500,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=MAIZ_TY"
+    },
+    {
+      "crop": "Rapeseed & Mustard",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "AREA",
+      "value": 2000.0,
+      "unit": "ha",
+      "raw_value": 2,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=RM_TA"
+    },
+    {
+      "crop": "Rapeseed & Mustard",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "PRODUCTION",
+      "value": 2500.0,
+      "unit": "tonnes",
+      "raw_value": 2.5,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=RM_TQ"
+    },
+    {
+      "crop": "Rapeseed & Mustard",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "YIELD",
+      "value": 1250.0,
+      "unit": "kg/ha",
+      "raw_value": 1250,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=RM_TY"
+    },
+    {
+      "crop": "Lentil",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "AREA",
+      "value": 100.0,
+      "unit": "ha",
+      "raw_value": 0.1,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=LENT_TA"
+    },
+    {
+      "crop": "Lentil",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "PRODUCTION",
+      "value": 100.0,
+      "unit": "tonnes",
+      "raw_value": 0.1,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=LENT_TQ"
+    },
+    {
+      "crop": "Lentil",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "YIELD",
+      "value": 1000.0,
+      "unit": "kg/ha",
+      "raw_value": 1000,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=LENT_TY"
+    },
+    {
+      "crop": "Sesamum",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "AREA",
+      "value": 400.0,
+      "unit": "ha",
+      "raw_value": 0.4,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=SESA_TA"
+    },
+    {
+      "crop": "Sesamum",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "PRODUCTION",
+      "value": 100.0,
+      "unit": "tonnes",
+      "raw_value": 0.1,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=SESA_TQ"
+    },
+    {
+      "crop": "Sesamum",
+      "location_lgd": 32,
+      "location_name": "Gurdaspur",
+      "period": "2012",
+      "variable": "YIELD",
+      "value": 250.0,
+      "unit": "kg/ha",
+      "raw_value": 250,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5687;column=SESA_TY"
+    }
+  ]
+}

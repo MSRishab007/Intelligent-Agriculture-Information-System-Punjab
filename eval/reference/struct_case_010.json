@@ -1,0 +1,141 @@
+{
+  "case_id": "struct_case_010",
+  "agent": "structured_api_agent",
+  "source_group": "Database",
+  "checked_by": "independent openpyxl read of the workbook cells",
+  "checked_by_human": false,
+  "reference_fields": [
+    {
+      "crop": "Rice (Paddy)",
+      "location_lgd": 31,
+      "location_name": "Firozpur",
+      "period": "2014",
+      "variable": "AREA",
+      "value": 189000.0,
+      "unit": "ha",
+      "raw_value": 189,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5850;column=RICE_TA"
+    },
+    {
+      "crop": "Rice (Paddy)",
+      "location_lgd": 31,
+      "location_name": "Firozpur",
+      "period": "2014",
+      "variable": "PRODUCTION",
+      "value": 733000.0,
+      "unit": "tonnes",
+      "raw_value": 733,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5850;column=RICE_TQ"
+    },
+    {
+      "crop": "Rice (Paddy)",
+      "location_lgd": 31,
+      "location_name": "Firozpur",
+      "period": "2014",
+      "variable": "YIELD",
+      "value": 3878.3069,
+      "unit": "kg/ha",
+      "raw_value": 3878.306878306878,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5850;column=RICE_TY"
+    },
+    {
+      "crop": "Wheat",
+      "location_lgd": 31,
+      "location_name": "Firozpur",
+      "period": "2014",
+      "variable": "AREA",
+      "value": 188000.0,
+      "unit": "ha",
+      "raw_value": 188,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5850;column=WHT_TA"
+    },
+    {
+      "crop": "Wheat",
+      "location_lgd": 31,
+      "location_name": "Firozpur",
+      "period": "2014",
+      "variable": "PRODUCTION",
+      "value": 877000.0,
+      "unit": "tonnes",
+      "raw_value": 877,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5850;column=WHT_TQ"
+    },
+    {
+      "crop": "Wheat",
+      "location_lgd": 31,
+      "location_name": "Firozpur",
+      "period": "2014",
+      "variable": "YIELD",
+      "value": 4664.8936,
+      "unit": "kg/ha",
+      "raw_value": 4664.893617021277,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5850;column=WHT_TY"
+    },
+    {
+      "crop": "Cotton",
+      "location_lgd": 31,
+      "location_name": "Firozpur",
+      "period": "2014",
+      "variable": "AREA",
+      "value": 1000.0,
+      "unit": "ha",
+      "raw_value": 1,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5850;column=COTN_TA"
+    },
+    {
+      "crop": "Cotton",
+      "location_lgd": 31,
+      "location_name": "Firozpur",
+      "period": "2014",
+      "variable": "PRODUCTION",
+      "value": 540.0,
+      "unit": "tonnes",
+      "raw_value": 0.54,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5850;column=COTN_TQ"
+    },
+    {
+      "crop": "Cotton",
+      "location_lgd": 31,
+      "location_name": "Firozpur",
+      "period": "2014",
+      "variable": "YIELD",
+      "value": 540.0,
+      "unit": "kg/ha",
+      "raw_value": 540,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5850;column=COTN_TY"
+    },
+    {
+      "crop": "Sesamum",
+      "location_lgd": 31,
+      "location_name": "Firozpur",
+      "period": "2014",
+      "variable": "AREA",
+      "value": 400.0,
+      "unit": "ha",
+      "raw_value": 0.4,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5850;column=SESA_TA"
+    },
+    {
+      "crop": "Sesamum",
+      "location_lgd": 31,
+      "location_name": "Firozpur",
+      "period": "2014",
+      "variable": "PRODUCTION",
+      "value": 100.0,
+      "unit": "tonnes",
+      "raw_value": 0.1,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5850;column=SESA_TQ"
+    },
+    {
+      "crop": "Sesamum",
+      "location_lgd": 31,
+      "location_name": "Firozpur",
+      "period": "2014",
+      "variable": "YIELD",
+      "value": 250.0,
+      "unit": "kg/ha",
+      "raw_value": 250,
+      "source_locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5850;column=SESA_TY"
+    }
+  ]
+}

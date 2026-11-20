@@ -1,0 +1,7 @@
+{
+  "case_id": "web_case_004",
+  "agent": "web_scraper_agent",
+  "source_group": "Web",
+  "input": "data/html_snapshots/imd_districts/imd_faridkot.html",
+  "sha256": "0e6b0476c4509d92ba2b905f67e2a2b1a846e1a86c845338a618969a34e595d9"
+}

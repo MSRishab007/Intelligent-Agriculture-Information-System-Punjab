@@ -229,14 +229,24 @@ def extract_pdf_pages(pdf_path) -> List[Tuple[int, str]]:
     and converts legacy AnmolLipi/DrChatrikWeb ASCII Punjabi fonts into Unicode Gurmukhi.
     """
     pages = []
-    with pymupdf.open(pdf_path) as document:
+    try:
+        from ocr_vocabulary_agent import read_pdf_page
+    except ImportError:
+        from agents.ocr_vocabulary_agent import read_pdf_page
+    import tempfile
+
+    with pymupdf.open(pdf_path) as document, tempfile.TemporaryDirectory(prefix="agri_ocr_") as workdir:
         total_pages = len(document)
         print(f"PDF '{Path(pdf_path).name}' contains {total_pages} page(s).")
-        for page_number, page in enumerate(document, start=1):
-            # sort=False preserves PyMuPDF's native column/block reading order on 2-column magazine pages
-            raw_text = page.get_text("text", sort=False).strip()
-            unicode_text = normalize_page_text_to_unicode_gurmukhi(raw_text)
-            pages.append((page_number, unicode_text))
+        for index in range(total_pages):
+            try:
+                # Unicode layer, legacy font map or raster OCR, decided per page
+                unicode_text = read_pdf_page(document, index, workdir)["text"]
+            except Exception as error:  # e.g. Tesseract missing: fall back to the text layer
+                print(f"  [OCR Note] page {index + 1}: {error}; using the PDF text layer.")
+                raw_text = document[index].get_text("text", sort=False).strip()
+                unicode_text = normalize_page_text_to_unicode_gurmukhi(raw_text)
+            pages.append((index + 1, unicode_text))
     return pages
 
 

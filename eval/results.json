@@ -1,0 +1,707 @@
+{
+  "contamination": {
+    "train_examples": 162,
+    "overlap_by_hash": [],
+    "overlap_by_page": []
+  },
+  "field_f1": {
+    "cases": [
+      {
+        "case_id": "doc_case_001",
+        "agent": "document_rag_agent",
+        "correct": 4,
+        "predicted": 4,
+        "reference": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_002",
+        "agent": "document_rag_agent",
+        "correct": 10,
+        "predicted": 10,
+        "reference": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_003",
+        "agent": "document_rag_agent",
+        "correct": 7,
+        "predicted": 7,
+        "reference": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_004",
+        "agent": "document_rag_agent",
+        "correct": 4,
+        "predicted": 4,
+        "reference": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_005",
+        "agent": "document_rag_agent",
+        "correct": 5,
+        "predicted": 5,
+        "reference": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_006",
+        "agent": "document_rag_agent",
+        "correct": 15,
+        "predicted": 15,
+        "reference": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_007",
+        "agent": "document_rag_agent",
+        "correct": 15,
+        "predicted": 15,
+        "reference": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_008",
+        "agent": "document_rag_agent",
+        "correct": 15,
+        "predicted": 15,
+        "reference": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_009",
+        "agent": "document_rag_agent",
+        "correct": 15,
+        "predicted": 15,
+        "reference": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_010",
+        "agent": "document_rag_agent",
+        "correct": 15,
+        "predicted": 15,
+        "reference": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_011",
+        "agent": "document_rag_agent",
+        "correct": 4,
+        "predicted": 4,
+        "reference": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_012",
+        "agent": "document_rag_agent",
+        "correct": 9,
+        "predicted": 9,
+        "reference": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_013",
+        "agent": "document_rag_agent",
+        "correct": 6,
+        "predicted": 6,
+        "reference": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_014",
+        "agent": "document_rag_agent",
+        "correct": 9,
+        "predicted": 9,
+        "reference": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_015",
+        "agent": "document_rag_agent",
+        "correct": 4,
+        "predicted": 4,
+        "reference": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_016",
+        "agent": "document_rag_agent",
+        "correct": 15,
+        "predicted": 15,
+        "reference": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_017",
+        "agent": "document_rag_agent",
+        "correct": 15,
+        "predicted": 15,
+        "reference": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_018",
+        "agent": "document_rag_agent",
+        "correct": 15,
+        "predicted": 15,
+        "reference": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_019",
+        "agent": "document_rag_agent",
+        "correct": 15,
+        "predicted": 15,
+        "reference": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "doc_case_020",
+        "agent": "document_rag_agent",
+        "correct": 15,
+        "predicted": 15,
+        "reference": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "struct_case_001",
+        "agent": "structured_api_agent",
+        "correct": 45,
+        "predicted": 45,
+        "reference": 45,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "struct_case_002",
+        "agent": "structured_api_agent",
+        "correct": 15,
+        "predicted": 15,
+        "reference": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "struct_case_003",
+        "agent": "structured_api_agent",
+        "correct": 21,
+        "predicted": 21,
+        "reference": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "struct_case_004",
+        "agent": "structured_api_agent",
+        "correct": 27,
+        "predicted": 27,
+        "reference": 27,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "struct_case_005",
+        "agent": "structured_api_agent",
+        "correct": 45,
+        "predicted": 45,
+        "reference": 45,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "struct_case_006",
+        "agent": "structured_api_agent",
+        "correct": 21,
+        "predicted": 21,
+        "reference": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "struct_case_007",
+        "agent": "structured_api_agent",
+        "correct": 18,
+        "predicted": 18,
+        "reference": 18,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "struct_case_008",
+        "agent": "structured_api_agent",
+        "correct": 45,
+        "predicted": 45,
+        "reference": 45,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "struct_case_009",
+        "agent": "structured_api_agent",
+        "correct": 27,
+        "predicted": 27,
+        "reference": 27,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "struct_case_010",
+        "agent": "structured_api_agent",
+        "correct": 12,
+        "predicted": 12,
+        "reference": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "web_case_001",
+        "agent": "web_scraper_agent",
+        "correct": 12,
+        "predicted": 12,
+        "reference": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "web_case_002",
+        "agent": "web_scraper_agent",
+        "correct": 12,
+        "predicted": 12,
+        "reference": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "web_case_003",
+        "agent": "web_scraper_agent",
+        "correct": 12,
+        "predicted": 12,
+        "reference": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "web_case_004",
+        "agent": "web_scraper_agent",
+        "correct": 12,
+        "predicted": 12,
+        "reference": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "web_case_005",
+        "agent": "web_scraper_agent",
+        "correct": 12,
+        "predicted": 12,
+        "reference": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "web_case_006",
+        "agent": "web_scraper_agent",
+        "correct": 12,
+        "predicted": 12,
+        "reference": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "web_case_007",
+        "agent": "web_scraper_agent",
+        "correct": 12,
+        "predicted": 12,
+        "reference": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "web_case_008",
+        "agent": "web_scraper_agent",
+        "correct": 12,
+        "predicted": 12,
+        "reference": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "web_case_009",
+        "agent": "web_scraper_agent",
+        "correct": 12,
+        "predicted": 12,
+        "reference": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "web_case_010",
+        "agent": "web_scraper_agent",
+        "correct": 12,
+        "predicted": 12,
+        "reference": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "ocr_case_001",
+        "agent": "ocr_vocabulary_agent",
+        "correct": 2,
+        "predicted": 2,
+        "reference": 3,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8
+      },
+      {
+        "case_id": "ocr_case_002",
+        "agent": "ocr_vocabulary_agent",
+        "correct": 1,
+        "predicted": 2,
+        "reference": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      {
+        "case_id": "ocr_case_003",
+        "agent": "ocr_vocabulary_agent",
+        "correct": 6,
+        "predicted": 6,
+        "reference": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "ocr_case_004",
+        "agent": "ocr_vocabulary_agent",
+        "correct": 4,
+        "predicted": 4,
+        "reference": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "ocr_case_005",
+        "agent": "ocr_vocabulary_agent",
+        "correct": 0,
+        "predicted": 0,
+        "reference": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "ocr_case_006",
+        "agent": "ocr_vocabulary_agent",
+        "correct": 0,
+        "predicted": 0,
+        "reference": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "ocr_case_007",
+        "agent": "ocr_vocabulary_agent",
+        "correct": 0,
+        "predicted": 0,
+        "reference": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "ocr_case_008",
+        "agent": "ocr_vocabulary_agent",
+        "correct": 0,
+        "predicted": 0,
+        "reference": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "ocr_case_009",
+        "agent": "ocr_vocabulary_agent",
+        "correct": 0,
+        "predicted": 0,
+        "reference": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "case_id": "ocr_case_010",
+        "agent": "ocr_vocabulary_agent",
+        "correct": 0,
+        "predicted": 0,
+        "reference": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ],
+    "by_agent": {
+      "document_rag_agent": 1.0,
+      "ocr_vocabulary_agent": 0.93,
+      "structured_api_agent": 1.0,
+      "web_scraper_agent": 1.0
+    },
+    "base_f1": 0.0,
+    "adapter_f1": 0.3377,
+    "reference_audit": {
+      "found": 211,
+      "total": 212
+    }
+  },
+  "provenance": {
+    "failures": [],
+    "rehearsal": [
+      {
+        "record_id": 1952,
+        "source_type": "Database",
+        "locator": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5755;column=WHT_TA",
+        "raw_value": "171.0",
+        "located": true,
+        "grounded": true,
+        "found": 171,
+        "where": "data/area-production.xlsx sheet 'all crops-season wise' row 5755 column WHT_TA"
+      },
+      {
+        "record_id": 14053,
+        "source_type": "Document",
+        "locator": "pdf_page=173;book_page=143;table=Appendix_IA_MSP;row=16;year=2024-25",
+        "raw_value": "6783",
+        "located": true,
+        "grounded": true,
+        "found": "6783",
+        "where": "data/pp_kharif.pdf page 173"
+      },
+      {
+        "record_id": 15229,
+        "source_type": "OCR_Document",
+        "locator": "file=3_p.pdf;page=29;char=2641",
+        "raw_value": "45",
+        "located": true,
+        "grounded": true,
+        "found": "45 ਕਿੱਲੋ ਯੂਰੀਆ",
+        "where": "data/3_p.pdf page 29 character 2641"
+      }
+    ]
+  },
+  "end_to_end": [
+    {
+      "id": "e2e_01",
+      "complete": true,
+      "valid_output": true,
+      "wall_sec": 12.62,
+      "strict_match": true,
+      "observed": [
+        "router.route",
+        "document_rag_agent.extract_pau_variety_prose_blocks",
+        "document_rag_agent.extract_pau_fertilizer_and_msp_tables",
+        "document_rag_agent.extract_and_chunk_pau_text",
+        "document_rag_agent.answer_query"
+      ]
+    },
+    {
+      "id": "e2e_02",
+      "complete": true,
+      "valid_output": true,
+      "wall_sec": 7.3,
+      "strict_match": true,
+      "observed": [
+        "router.route",
+        "document_rag_agent.extract_pau_variety_prose_blocks",
+        "document_rag_agent.extract_pau_fertilizer_and_msp_tables",
+        "document_rag_agent.extract_and_chunk_pau_text",
+        "document_rag_agent.answer_query"
+      ]
+    },
+    {
+      "id": "e2e_03",
+      "complete": true,
+      "valid_output": true,
+      "wall_sec": 4.81,
+      "strict_match": true,
+      "observed": [
+        "router.route",
+        "ocr_vocabulary_agent.read_page",
+        "ocr_vocabulary_agent.extract_facts",
+        "document_rag_agent.answer_query"
+      ]
+    },
+    {
+      "id": "e2e_04",
+      "complete": true,
+      "valid_output": true,
+      "wall_sec": 2.03,
+      "strict_match": true,
+      "observed": [
+        "router.route",
+        "ocr_vocabulary_agent.read_page",
+        "ocr_vocabulary_agent.extract_facts",
+        "document_rag_agent.answer_query"
+      ]
+    },
+    {
+      "id": "e2e_05",
+      "complete": true,
+      "valid_output": true,
+      "wall_sec": 1.7,
+      "strict_match": true,
+      "observed": [
+        "router.route",
+        "ocr_vocabulary_agent.read_page",
+        "ocr_vocabulary_agent.extract_facts",
+        "document_rag_agent.answer_query"
+      ]
+    },
+    {
+      "id": "e2e_06",
+      "complete": true,
+      "valid_output": true,
+      "wall_sec": 0.64,
+      "strict_match": false,
+      "observed": [
+        "router.route",
+        "web_scraper_agent.fetch_web_portal_html",
+        "web_scraper_agent.extract_html_dom_tables_and_advisories",
+        "web_scraper_agent.SmartWebLLMExtractor.extract_records_and_summary",
+        "document_rag_agent.answer_query"
+      ]
+    },
+    {
+      "id": "e2e_07",
+      "complete": true,
+      "valid_output": true,
+      "wall_sec": 1.59,
+      "strict_match": true,
+      "observed": [
+        "router.route",
+        "web_scraper_agent.fetch_web_portal_html",
+        "web_scraper_agent.extract_html_dom_tables_and_advisories",
+        "document_rag_agent.answer_query"
+      ]
+    },
+    {
+      "id": "e2e_08",
+      "complete": true,
+      "valid_output": true,
+      "wall_sec": 19.4,
+      "strict_match": true,
+      "observed": [
+        "router.route",
+        "structured_api_agent.normalise_icrisat_crops",
+        "structured_api_agent.normalise_icrisat_groundwater",
+        "structured_api_agent.normalise_agmarknet_prices",
+        "document_rag_agent.answer_query"
+      ]
+    },
+    {
+      "id": "e2e_09",
+      "complete": true,
+      "valid_output": true,
+      "wall_sec": 0.63,
+      "strict_match": true,
+      "observed": [
+        "router.route",
+        "document_rag_agent.answer_query"
+      ]
+    },
+    {
+      "id": "e2e_10",
+      "complete": true,
+      "valid_output": true,
+      "wall_sec": 0.58,
+      "strict_match": true,
+      "observed": [
+        "router.route",
+        "document_rag_agent.answer_query"
+      ]
+    },
+    {
+      "id": "e2e_11",
+      "complete": true,
+      "valid_output": true,
+      "wall_sec": 0.55,
+      "strict_match": true,
+      "observed": [
+        "router.route",
+        "document_rag_agent.answer_query"
+      ]
+    },
+    {
+      "id": "e2e_12_fault",
+      "complete": true,
+      "valid_output": true,
+      "wall_sec": 68.03
+    }
+  ]
+}

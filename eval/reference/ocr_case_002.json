@@ -1,0 +1,33 @@
+{
+  "case_id": "ocr_case_002",
+  "agent": "ocr_vocabulary_agent",
+  "source_group": "OCR_Document",
+  "checked_by": "transcribed by reading the recognised Punjabi text (LLM-assisted; human spot check pending)",
+  "checked_by_human": false,
+  "reference_fields": [
+    {
+      "crop": "Moong",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "UREA_DOSE",
+      "value": 11.0,
+      "unit": "kg/acre",
+      "raw_value": "11",
+      "evidence": "5 ਕਿਲੋ ਨਾਈਟ੍ਰੋਜਨ (11 ਕਿਲੋ ਯੂਰੀਆ), continued from the moong article on page 17",
+      "source_locator": "file=3_p.pdf;page=19"
+    },
+    {
+      "crop": "Mash",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "UREA_DOSE",
+      "value": 11.0,
+      "unit": "kg/acre",
+      "raw_value": "11",
+      "evidence": "ਮਾਂਹ ਨੂੰ 5 ਕਿਲੋ ਨਾਈਟ੍ਰੋਜਨ (11 ਕਿਲੋ ਯੂਰੀਆ)",
+      "source_locator": "file=3_p.pdf;page=19"
+    }
+  ]
+}

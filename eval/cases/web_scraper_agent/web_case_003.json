@@ -1,0 +1,7 @@
+{
+  "case_id": "web_case_003",
+  "agent": "web_scraper_agent",
+  "source_group": "Web",
+  "input": "data/html_snapshots/imd_districts/imd_bathinda.html",
+  "sha256": "366a48d49f7c3fc05daff409c22cc15fd2db5cc3aa1ea7625404b079550d1a4a"
+}

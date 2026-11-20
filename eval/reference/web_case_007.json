@@ -1,0 +1,129 @@
+{
+  "case_id": "web_case_007",
+  "agent": "web_scraper_agent",
+  "source_group": "Web",
+  "checked_by": "independent BeautifulSoup parse of the forecast table",
+  "checked_by_human": false,
+  "reference_fields": [
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 31,
+      "period": "2026-10-20",
+      "variable": "RAINFALL_FORECAST",
+      "value": 0.0,
+      "unit": "mm",
+      "raw_value": "0.0",
+      "source_locator": "table=imd-weather-forecast-firozpur;row=1;col=2"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 31,
+      "period": "2026-10-21",
+      "variable": "RAINFALL_FORECAST",
+      "value": 4.8,
+      "unit": "mm",
+      "raw_value": "4.8",
+      "source_locator": "table=imd-weather-forecast-firozpur;row=1;col=3"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 31,
+      "period": "2026-10-22",
+      "variable": "RAINFALL_FORECAST",
+      "value": 0.0,
+      "unit": "mm",
+      "raw_value": "0.0",
+      "source_locator": "table=imd-weather-forecast-firozpur;row=1;col=4"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 31,
+      "period": "2026-10-20",
+      "variable": "TEMP_MAX_FORECAST",
+      "value": 33.2,
+      "unit": "celsius",
+      "raw_value": "33.2",
+      "source_locator": "table=imd-weather-forecast-firozpur;row=2;col=2"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 31,
+      "period": "2026-10-21",
+      "variable": "TEMP_MAX_FORECAST",
+      "value": 32.7,
+      "unit": "celsius",
+      "raw_value": "32.7",
+      "source_locator": "table=imd-weather-forecast-firozpur;row=2;col=3"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 31,
+      "period": "2026-10-22",
+      "variable": "TEMP_MAX_FORECAST",
+      "value": 33.7,
+      "unit": "celsius",
+      "raw_value": "33.7",
+      "source_locator": "table=imd-weather-forecast-firozpur;row=2;col=4"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 31,
+      "period": "2026-10-20",
+      "variable": "TEMP_MIN_FORECAST",
+      "value": 16.4,
+      "unit": "celsius",
+      "raw_value": "16.4",
+      "source_locator": "table=imd-weather-forecast-firozpur;row=3;col=2"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 31,
+      "period": "2026-10-21",
+      "variable": "TEMP_MIN_FORECAST",
+      "value": 15.9,
+      "unit": "celsius",
+      "raw_value": "15.9",
+      "source_locator": "table=imd-weather-forecast-firozpur;row=3;col=3"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 31,
+      "period": "2026-10-22",
+      "variable": "TEMP_MIN_FORECAST",
+      "value": 16.4,
+      "unit": "celsius",
+      "raw_value": "16.4",
+      "source_locator": "table=imd-weather-forecast-firozpur;row=3;col=4"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 31,
+      "period": "2026-10-20",
+      "variable": "RELATIVE_HUMIDITY_MAX",
+      "value": 69.0,
+      "unit": "percent",
+      "raw_value": "69",
+      "source_locator": "table=imd-weather-forecast-firozpur;row=4;col=2"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 31,
+      "period": "2026-10-21",
+      "variable": "RELATIVE_HUMIDITY_MAX",
+      "value": 73.0,
+      "unit": "percent",
+      "raw_value": "73",
+      "source_locator": "table=imd-weather-forecast-firozpur;row=4;col=3"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 31,
+      "period": "2026-10-22",
+      "variable": "RELATIVE_HUMIDITY_MAX",
+      "value": 67.0,
+      "unit": "percent",
+      "raw_value": "67",
+      "source_locator": "table=imd-weather-forecast-firozpur;row=4;col=4"
+    }
+  ]
+}

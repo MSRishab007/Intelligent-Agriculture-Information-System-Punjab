@@ -490,16 +490,19 @@ def build_punjab_agri_db(db_name: str = "punjab_agricultural_data.db", data_dir:
     print("Processing Area Production (`http://data.icrisat.org/dld/src/crops.html`)...")
     area_path = os.path.join(data_folder, "area-production.xlsx")
     df_area = pd.read_excel(area_path, sheet_name="all crops-season wise", header=9)
+    df_area["source_row"] = df_area.index + 11  # header is Excel row 10
     df_area = clean_and_standardize_table(df_area, state_code_col="State Code", dist_name_col="DISTNAME")
 
     print("Processing Groundwater (`http://data.icrisat.org/dld/src/additional.html`)...")
     gw_path = os.path.join(data_folder, "groundwater.xlsx")
     df_gw = pd.read_excel(gw_path, sheet_name="ground-water", header=8)
+    df_gw["source_row"] = df_gw.index + 10  # header is Excel row 9
     df_gw = clean_and_standardize_table(df_gw, state_code_col="STCODE", dist_name_col="DTNAME")
 
     print("Processing Warehouse (`http://data.icrisat.org/dld/src/additional.html`)...")
     wh_path = os.path.join(data_folder, "warehouse.xlsx")
     df_wh = pd.read_excel(wh_path, sheet_name="Warehouse", header=9)
+    df_wh["source_row"] = df_wh.index + 11
     df_wh = clean_and_standardize_table(df_wh, state_code_col="STCODE", dist_name_col="DTNAME")
 
     # ---------------------------------------------------------

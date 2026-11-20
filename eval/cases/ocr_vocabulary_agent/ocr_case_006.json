@@ -1,0 +1,8 @@
+{
+  "case_id": "ocr_case_006",
+  "agent": "ocr_vocabulary_agent",
+  "source_group": "OCR_Document",
+  "input": "data/3_p.pdf",
+  "page": 3,
+  "language": "Punjabi (Gurmukhi)"
+}

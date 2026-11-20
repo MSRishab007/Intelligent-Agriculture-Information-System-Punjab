@@ -1,0 +1,8 @@
+{
+  "case_id": "ocr_case_010",
+  "agent": "ocr_vocabulary_agent",
+  "source_group": "OCR_Document",
+  "checked_by": "negative page: no '<number> kg ... per acre' statement found by a broad independent scan",
+  "checked_by_human": false,
+  "reference_fields": []
+}

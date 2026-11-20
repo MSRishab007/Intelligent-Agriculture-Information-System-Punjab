@@ -1,0 +1,10 @@
+{
+  "case_id": "struct_case_004",
+  "agent": "structured_api_agent",
+  "source_group": "Database",
+  "input": "data/area-production.xlsx",
+  "sheet": "all crops-season wise",
+  "excel_row": 5933,
+  "district": "Patiala",
+  "year": 2005
+}

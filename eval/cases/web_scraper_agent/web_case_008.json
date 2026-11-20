@@ -1,0 +1,7 @@
+{
+  "case_id": "web_case_008",
+  "agent": "web_scraper_agent",
+  "source_group": "Web",
+  "input": "data/html_snapshots/imd_districts/imd_gurdaspur.html",
+  "sha256": "fbf035dd03583979b86e0f300de611c2a0afbf232cc0e05bd995366aa16c79d6"
+}

@@ -1,8 +1,12 @@
 from pathlib import Path
 import os
 import re
-import torch
-from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+try:  # torch/transformers are optional: without them the glossary fallback is used
+    import torch
+    from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+except ImportError:
+    torch = None
+    AutoTokenizer = AutoModelForSeq2SeqLM = None
 
 # Silence LangSmith 401 errors if no API key is configured
 if not os.environ.get("LANGCHAIN_API_KEY") and not os.environ.get("LANGSMITH_API_KEY"):
@@ -92,12 +96,17 @@ class GurmukhiTranslator:
         model_path: str = "facebook/nllb-200-distilled-600M",
         batch_size: int = 8,
     ):
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.batch_size = batch_size
         self.backend = "nllb_200"
         self.tokenizer = None
         self.model = None
         self.eng_token_id = None
+        if torch is None:
+            print("  [Translator Fallback] torch is not installed; using the offline Gurmukhi-to-English glossary.")
+            self.device = "cpu"
+            self.backend = "glossary_fallback"
+            return
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
 
         # If caller passed the old IndicTrans2 default path, switch automatically to NLLB-200
         if "indictrans" in str(model_path).lower():

@@ -1,0 +1,7 @@
+{
+  "case_id": "web_case_010",
+  "agent": "web_scraper_agent",
+  "source_group": "Web",
+  "input": "data/html_snapshots/imd_districts/imd_jalandhar.html",
+  "sha256": "1aba90f56d23c98b2d6c1af0154a69224bbcd60a8a9f5304a314b623cf51d12d"
+}

@@ -1,4 +1,5 @@
 import os
+import time
 import sys
 import re
 import ssl
@@ -179,24 +180,33 @@ class WebExtractedRecord:
 
 
 def resolve_district_lgd(raw_dist: str) -> Tuple[int, str]:
+    """
+    Resolve free text to (LGD code, canonical name). A district always wins over the state:
+    "IMD bulletin - Amritsar, Punjab" is Amritsar, not Punjab.
+    """
     cleaned = re.sub(r"\s+", " ", str(raw_dist or "")).strip()
     if not cleaned:
         return PUNJAB_STATE_LGD, "Punjab"
-    lower = cleaned.lower()
+    lower = urllib.parse.unquote(cleaned).lower()
     if lower in DISTRICT_ALIASES:
         canon = DISTRICT_ALIASES[lower]
-        return PUNJAB_DISTRICT_LGD[canon], canon
-    for alias, canon in DISTRICT_ALIASES.items():
-        if alias in lower:
+        return PUNJAB_DISTRICT_LGD[canon], ("Punjab" if PUNJAB_DISTRICT_LGD[canon] == PUNJAB_STATE_LGD else canon)
+
+    def is_state(name: str) -> bool:
+        return PUNJAB_DISTRICT_LGD.get(name) == PUNJAB_STATE_LGD
+
+    for alias, canon in sorted(DISTRICT_ALIASES.items(), key=lambda kv: len(kv[0]), reverse=True):
+        if not is_state(canon) and re.search(r"(?<![a-z])" + re.escape(alias) + r"(?![a-z])", lower):
             return PUNJAB_DISTRICT_LGD[canon], canon
     for name in sorted(PUNJAB_DISTRICT_LGD.keys(), key=len, reverse=True):
-        if name.lower() in lower:
-            code = PUNJAB_DISTRICT_LGD[name]
-            return code, ("Punjab" if code == 3 else name)
-    matches = difflib.get_close_matches(cleaned, list(PUNJAB_DISTRICT_LGD.keys()), n=1, cutoff=0.75)
+        if not is_state(name) and re.search(r"(?<![a-z])" + re.escape(name.lower()) + r"(?![a-z])", lower):
+            return PUNJAB_DISTRICT_LGD[name], name
+    if "punjab" in lower or lower == "state":
+        return PUNJAB_STATE_LGD, "Punjab"
+    candidates = [n for n in PUNJAB_DISTRICT_LGD if not is_state(n)]
+    matches = difflib.get_close_matches(cleaned, candidates, n=1, cutoff=0.75)
     if matches:
-        m_name = matches[0]
-        return PUNJAB_DISTRICT_LGD[m_name], ("Punjab" if PUNJAB_DISTRICT_LGD[m_name] == 3 else m_name)
+        return PUNJAB_DISTRICT_LGD[matches[0]], matches[0]
     return PUNJAB_STATE_LGD, "Punjab"
 
 
@@ -798,6 +808,44 @@ def _resolve_snapshot_for_url(url: str) -> Optional[str]:
     return None
 
 
+USER_AGENT_NAME = "PunjabAgriSystem"
+POLITE_DELAY_SEC = float(os.environ.get("AGRI_SCRAPE_DELAY", "1.0"))
+_last_fetch: Dict[str, float] = {}
+_robots_cache: Dict[str, Any] = {}
+
+
+def robots_allows(url: str, timeout_sec: int = 5) -> bool:
+    """True unless the site's robots.txt disallows this URL for our user agent.
+    An unreachable robots.txt is treated as 'allowed' (the standard behaviour of crawlers)."""
+    import urllib.parse
+    import urllib.robotparser
+
+    parts = urllib.parse.urlsplit(url)
+    root = f"{parts.scheme}://{parts.netloc}"
+    if root not in _robots_cache:
+        parser = urllib.robotparser.RobotFileParser()
+        try:
+            req = urllib.request.Request(root + "/robots.txt", headers={"User-Agent": USER_AGENT_NAME})
+            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                parser.parse(resp.read().decode("utf-8", errors="ignore").splitlines())
+        except Exception:
+            parser = None
+        _robots_cache[root] = parser
+    parser = _robots_cache[root]
+    return True if parser is None else parser.can_fetch(USER_AGENT_NAME, url)
+
+
+def _wait_for_host(url: str) -> None:
+    """Keep at least POLITE_DELAY_SEC between two requests to the same host."""
+    import urllib.parse
+
+    host = urllib.parse.urlsplit(url).netloc
+    gap = time.time() - _last_fetch.get(host, 0.0)
+    if gap < POLITE_DELAY_SEC:
+        time.sleep(POLITE_DELAY_SEC - gap)
+    _last_fetch[host] = time.time()
+
+
 @traceable(run_type="tool", name="fetch_web_portal_html")
 def fetch_web_portal_html(url_or_path: str, timeout_sec: int = 8) -> Dict[str, Any]:
     """
@@ -821,6 +869,15 @@ def fetch_web_portal_html(url_or_path: str, timeout_sec: int = 8) -> Dict[str, A
                 "fetch_mode": f"offline_snapshot_fallback ({snap_path}) after FaultInjectionHTTPError",
                 "html": html_content,
             }
+
+        if not robots_allows(url_or_path):
+            snap = _resolve_snapshot_for_url(url_or_path)
+            if snap and os.path.exists(snap):
+                with open(snap, "r", encoding="utf-8", errors="ignore") as f:
+                    return {"source_url": url_or_path, "fetch_mode": f"robots.txt disallows live fetch; snapshot {snap}",
+                            "html": f.read()}
+            raise PermissionError(f"robots.txt disallows {url_or_path} and no snapshot exists")
+        _wait_for_host(url_or_path)
 
         ctx = ssl.create_default_context()
         ctx.check_hostname = False
@@ -956,7 +1013,7 @@ class PunjabWebScraperAgent:
             raw_value TEXT,
             raw_unit TEXT,
             value REAL,
-            unit TEXT NOT NULL CHECK (unit IN ('kg/ha', 'ha', 'tonnes', 'INR/100kg', 'kg/acre', 'pH', 'g/kg', 'celsius', 'mm', 'percent', 'MISSING')),
+            unit TEXT NOT NULL CHECK (unit IN ('kg/ha', 'ha', 'tonnes', 'INR/100kg', 'kg/acre', 'pH', 'g/kg', 'celsius', 'mm', 'percent', 'm', 'MISSING')),
             is_missing INTEGER NOT NULL DEFAULT 0 CHECK (is_missing IN (0, 1)),
             UNIQUE(source, source_locator, crop, location_lgd, period, variable),
             CHECK (is_missing = 1 OR (value IS NOT NULL AND value >= -10.0 AND value <= 100000000.0))

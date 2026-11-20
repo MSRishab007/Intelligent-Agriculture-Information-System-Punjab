@@ -662,7 +662,7 @@ class PAUDocumentRAGAgent:
             raw_value TEXT,
             raw_unit TEXT,
             value REAL,
-            unit TEXT NOT NULL CHECK (unit IN ('kg/ha', 'ha', 'tonnes', 'INR/100kg', 'kg/acre', 'pH', 'g/kg', 'celsius', 'mm', 'percent', 'MISSING')),
+            unit TEXT NOT NULL CHECK (unit IN ('kg/ha', 'ha', 'tonnes', 'INR/100kg', 'kg/acre', 'pH', 'g/kg', 'celsius', 'mm', 'percent', 'm', 'MISSING')),
             is_missing INTEGER NOT NULL DEFAULT 0 CHECK (is_missing IN (0, 1)),
             UNIQUE(source, source_locator, crop, location_lgd, period, variable),
             CHECK (is_missing = 1 OR (value IS NOT NULL AND value >= -10.0 AND value <= 100000000.0))
@@ -902,12 +902,7 @@ class PAUDocumentRAGAgent:
                 {"source": r[0], "agent": r[1], "locator": r[2], "crop": r[3]}
                 for r in all_rows
             ]
-            for i in range(0, len(ids), 200):
-                self.chroma_collection.upsert(
-                    ids=ids[i : i + 200],
-                    documents=docs[i : i + 200],
-                    metadatas=metas[i : i + 200],
-                )
+            self._chroma_upsert(ids, docs, metas)
         return len(all_rows)
 
     def _save_to_databases(
@@ -958,12 +953,22 @@ class PAUDocumentRAGAgent:
             ids = [f"{c['source']}::{c['source_locator']}" for c in chunks]
             docs = [c["text_english"] for c in chunks]
             metas = [{"source": c["source"], "locator": c["source_locator"], "crop": c["crop"]} for c in chunks]
+            self._chroma_upsert(ids, docs, metas)
+
+    def _chroma_upsert(self, ids: List[str], docs: List[str], metas: List[Dict[str, Any]]) -> None:
+        """Add chunks to the vector store. Chroma embeds with a model it downloads on first use; when that
+        download is impossible (offline machine, blocked proxy) the run continues on SQLite + keyword search."""
+        try:
             for i in range(0, len(ids), 200):
                 self.chroma_collection.upsert(
                     ids=ids[i : i + 200],
                     documents=docs[i : i + 200],
                     metadatas=metas[i : i + 200],
                 )
+        except Exception as error:  # noqa: BLE001
+            print(f"  [vector store] ChromaDB disabled for this run: {type(error).__name__}: {str(error)[:160]}. "
+                  "Records and chunks are saved in SQLite; answers use keyword retrieval.")
+            self.chroma_collection = None
 
     @traceable(run_type="retriever", name="PAUDocumentRAGAgent.answer_query")
     def answer_query(self, query: str, top_k: int = 5) -> Dict[str, Any]:

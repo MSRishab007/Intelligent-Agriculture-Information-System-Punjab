@@ -37,7 +37,7 @@ from agents.document_rag_agent import (
 RABI_PDF = "data/pp_rabi.pdf"
 KHARIF_PDF = "data/pp_kharif.pdf"
 CASES_DIR = "eval/cases"
-REF_DIR = "eval/cases/references"
+REF_DIR = "eval/reference"
 TRAIN_DIR = "eval/cases/train"
 TRAIN_200_JSONL = os.path.join(TRAIN_DIR, "qlora_train_200.jsonl")
 TRAIN_50_JSONL = os.path.join(TRAIN_DIR, "qlora_train_50.jsonl")  # Kept synced for backward compatibility

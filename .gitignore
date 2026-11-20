@@ -1,4 +1,13 @@
-/models/
-/agents/__pycache__
-/data/
-/db/
+__pycache__/
+*.pyc
+node_modules/
+web/dist/
+.cache/
+.venv/
+db/*.db
+db/chroma_pau_store/
+db/_eval_web.db
+uploads/
+
+.env
+data/*_p.pdf

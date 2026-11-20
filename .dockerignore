@@ -1,0 +1,7 @@
+web/node_modules
+web/dist
+.git
+__pycache__
+db/*.db
+db/chroma_pau_store
+uploads

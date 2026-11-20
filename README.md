@@ -119,7 +119,31 @@ python run.py --simulate-fault
 python run.py --query "What is the recommended seed rate, average yield, and weather advisory for Wheat PBW 872 in Ludhiana?"
 ```
 
-### 3. Reproduce Evaluation & Adapter Comparison (`M1`–`M18`)
+### Quick start on a fresh clone (website + cited answers)
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dashboard.txt        # ~1 min; full pipeline: pip install -r requirements.txt
+cp .env.example .env                              # settings live outside the code; never commit .env
+python -m pytest tests/ -q                        # 41 passed
+python query.py "Which district had the highest wheat yield in 2019?"   # restores db/ from the dump on first use
+python eval/run_queries.py                        # 14 sample queries, expected values recomputed from raw files
+cd web && npm ci && npm run build && cd .. && python dashboard.py      # http://127.0.0.1:8000
+python db/restore.py --force                      # rebuild db/punjab_agri.db from db/dump/punjab_agri_dump.sql
+```
+Full user manual, report, poster and slides: `docs/phase3/`.
+
+### 3. Reproduce Evaluation (`M1`–`M18`), Phase 3
+```bash
+# Measured, not typed: every number in eval/phase2_metrics.csv is written by these commands
+python eval/run_e2e.py --fresh      # 12 end-to-end runs through run.py (M6-M9, M11-M13)
+python eval/run_eval.py             # all metrics -> eval/phase2_metrics.csv, eval/adapter_comparison.csv
+python eval/provenance.py --n 3     # live trace-back of 3 random database rows (M17)
+python db/make_dump.py              # refresh db/dump/punjab_agri_dump.sql
+```
+See `eval/README.md` for the evaluation set and the declared normalisation, and
+`docs/phase3_notes.md` for what changed in Phase 3 and what still has to be done on the team's machine.
+
+Older helpers (training data and adapter fine-tuning):
 ```bash
 # 1. Rebuild 20 held-out evaluation cases (10 Rabi + 10 Kharif), 200 disjoint training examples, and data/manifest.csv
 python eval/train/create_train_examples.py
@@ -133,19 +157,64 @@ python eval/train/train_qlora.py
 
 ---
 
+## 📊 Public website (`dashboard.py`, `server/`, `web/`)
+
+A public-facing site about farming in Punjab, with district filtering, question answering and uploads.
+
+```bash
+pip install -r requirements-dashboard.txt          # fastapi, uvicorn, pymupdf, openpyxl (no torch needed)
+cd web && npm install && npm run build && cd ..    # builds web/dist once
+python dashboard.py                                # http://localhost:8000
+```
+
+The site reads `db/punjab_agri.db`. If `python run.py` has not built it, the server restores it
+from `db/dump/punjab_agri_dump.sql` on first request, so a fresh clone works without the pipeline.
+
+| Page | What a visitor gets | Reads from |
+| :--- | :--- | :--- |
+| **Punjab** (home) | State figures, a district tile map, crop mix, crop trends 1997-2019, groundwater depth, IMD weather forecast, soil health, mandi prices and PAU varieties. One district filter changes the whole page and is kept in the address (`#/punjab?district=37`). | `extracted_records` (ICRISAT, Agmarknet, IMD, PAU handbooks), `data/soil_health_card_punjab.json` |
+| **Ask** | Chat. Answers stream in, quote the sources and cite them. Can be focused on a district and on the visitor's uploaded files. | `server/retrieval.py` |
+| **Your data** | Upload any file: CSV, Excel, JSON, PDF, Word, text, web pages, images. Tables get column summaries and totals by district; Punjabi scans go through the OCR vocabulary agent. | `server/uploads.py` |
+| **Evaluation** (small link) | M1-M18 scorecard, evidence checks, agents, automation log. | `eval/`, `logs/`, `docs/` |
+
+**Weather and soil.** The IMD Agromet forecasts, the PAU portal content and the Soil Health Card
+summary are shown on the home page and answered in the chat, from the files in `data/`. The weather
+card says it is a saved bulletin, not a live feed.
+
+**Uploads are saved to disk** under `uploads/<id>/` (the original file, `result.json` and
+`passages.json`). Set `AGRI_UPLOAD_DIR` to move the folder and `AGRI_UPLOAD_MAX_MB` (default 2048) to
+change the size at which the oldest uploads are pruned. Ids are random 32-character tokens; the
+browser remembers its own ids, and Remove deletes the folder. Mount this folder as a volume in Docker.
+
+**Deploying.** `Dockerfile` builds the web app and runs the server on port 8000 (it installs
+Tesseract for scans). Put it behind HTTPS. The server sets security headers and limits each client
+to 30 questions and 10 uploads a minute. For front-end development run `python dashboard.py --reload` and `npm run dev` in `web/`.
+
+**Query engines.** The default engine (`server/retrieval.py`) is BM25 retrieval with quoted, cited
+answers and no model, so it runs anywhere. `AGRI_QUERY_ENGINE=pipeline python dashboard.py` passes
+questions to `python run.py --query ...` instead (needs the model stack).
+
+**Design tokens.** Every colour, radius, shadow, type size and motion timing is defined once in
+`web/src/index.css` (`@theme`). `npm run check` in `web/` runs the type check, a raw-colour scan and
+the WCAG AA contrast check.
+
+**Tests:** `python -m pytest tests -q`
+
+---
+
 ## 📁 Repository Structure & Phase 2 Submission Checklist Map
 
 | # | Required Deliverable | Path in Repository |
 | :---: | :--- | :--- |
 | **1** | Source-to-Agent Mapping (`done` / `partial` / `pending`) | `docs/source_agent_map.csv` |
-| **2** | Agent Cards (1 per agent) | `docs/agents/structured_api_agent.md`<br/>`docs/agents/document_rag_agent.md`<br/>`docs/agents/web_scraper_agent.md`<br/>`docs/agents/vernacular_translation_agent.md` |
+| **2** | Agent Cards (1 per agent) | `docs/agents/structured_api_agent.md`<br/>`docs/agents/document_rag_agent.md`<br/>`docs/agents/web_scraper_agent.md`<br/>`docs/agents/vernacular_ocr_agent.md`<br/>`docs/agents/ocr_vocabulary_agent.md`<br/>`docs/agents/smart_router_agent.md` |
 | **3** | Technical Challenge & Benchmark Report | `docs/challenge.md` |
 | **4** | Orchestration Diagram & One-Command Entry Point | `README.md` & `run.py` |
 | **5** | Checked Evaluation Set & References (0% train overlap) | `eval/cases/` & `eval/reference/` |
-| **6** | Evaluation & Contamination Verification Scripts | `eval/run_adapter_comparison.py` & `eval/build_adapter_datasets.py` |
+| **6** | Evaluation & Contamination Verification Scripts | `eval/run_eval.py`, `eval/scoring.py`, `eval/run_e2e.py`, `eval/provenance.py`, `eval/build_cases.py` |
 | **7** | Standard Phase 2 Metrics Report | `eval/phase2_metrics.csv` |
 | **8** | Automation Log (1 row per input attempted) | `logs/automation_log.csv` |
-| **9** | Database Schema DDL, Data Dictionary & SQLite DBs | `db/schema.sql`, `db/dictionary.md`, `db/punjab_agri.db`, `db/web_scraper.db`, `db/punjab_agricultural_data.db` |
+| **9** | Database Schema DDL, Data Dictionary, Validation Rules & Dump | `db/schema.sql`, `db/dictionary.md`, `db/validation.sql`, `db/dump/punjab_agri_dump.sql` (the `.db` files are rebuilt by `python run.py`) |
 | **10** | Base vs. QLoRA Adapter Comparison on Held-Out Set | `eval/adapter_comparison.csv` & `eval/train/train_qlora.py` |
 | **11** | Full Dataset & Corpus Manifest (with SHA-256 Hashes) | `data/manifest.csv` |
 
