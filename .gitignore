@@ -8,6 +8,5 @@ db/*.db
 db/chroma_pau_store/
 db/_eval_web.db
 uploads/
-models/
 .env
 data/*_p.pdf
