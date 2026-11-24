@@ -31,7 +31,7 @@ what when where which who why will with should can do does give me tell about in
 your our their there than then them these those into per if not any all also""".split())
 
 INTENTS = [
-    ("statistics", "structured_api_agent", "district crop statistics (ICRISAT)",
+    ("statistics", "structured_api_agent", "district crop statistics (ICRISAT to 2019, DES 2020-21 to 2022-23)",
      {"area", "production", "yield", "hectare", "hectares", "tonnes", "statistics", "groundwater", "depth", "acreage"}),
     ("prices", "structured_api_agent", "mandi prices (Agmarknet)",
      {"price", "prices", "mandi", "modal", "arrival", "arrivals", "apmc"}),
@@ -186,7 +186,7 @@ def _load_snapshots() -> List[Passage]:
             district = path.stem.replace("imd_", "").replace("_", " ").title()
             source, group, prefix = f"IMD Agromet forecast, {district}", "weather", f"{district} district weather forecast: "
         else:
-            source, group, prefix = "PAU Farmer Portal snapshot", "portal", ""
+            source, group, prefix = "PAU Farmer Portal", "portal", ""
         for chunk_no, chunk in enumerate(_windows(text, size=150, overlap=30), start=1):
             passages.append(Passage(source, group, "web_scraper_agent", f"{relative};chunk={chunk_no}", prefix + chunk))
     return passages
@@ -202,10 +202,13 @@ def _load_statistics() -> List[Passage]:
         return []
     passages: List[Passage] = []
     cells: Dict[Tuple[str, str, str], Dict[str, float]] = {}
-    for name, crop, period, variable, value in conn.execute(
-            "SELECT location_name, crop, period, variable, value FROM extracted_records "
-            "WHERE source = 'ICRISAT_DLD_Crops' AND variable IN ('AREA', 'PRODUCTION') AND value > 0"):
+    labels = {punjab.CROPS_SOURCE: "ICRISAT District Level Database", punjab.DES_SOURCE: "DES crop production statistics"}
+    origin: Dict[str, str] = {}
+    for source, name, crop, period, variable, value in conn.execute(
+            "SELECT source, location_name, crop, period, variable, value FROM extracted_records "
+            f"WHERE {punjab.CROP_FILTER} AND variable IN ('AREA', 'PRODUCTION') AND value > 0"):
         cells.setdefault((name, crop, period), {})[variable] = value
+        origin[period] = source
     state: Dict[Tuple[str, str], Dict[str, float]] = {}
     for (name, crop, period), values in cells.items():
         area, production = values.get("AREA"), None if crop in punjab.NO_TONNAGE else values.get("PRODUCTION")
@@ -214,24 +217,41 @@ def _load_statistics() -> List[Passage]:
         total["PRODUCTION"] += production or 0.0
         if not area:
             continue
-        text = f"{name} district, {period}: {crop} was grown on {area:,.0f} hectares"
+        source = origin[period]
+        label = f"{period}-{str(int(period) + 1)[2:]}" if source == punjab.DES_SOURCE else period
+        text = f"{name} district, {label}: {crop} was grown on {area:,.0f} hectares"
         if production:
             text += f", producing {production:,.0f} tonnes at a yield of {production / area * 1000:,.0f} kg per hectare"
-        passages.append(Passage("ICRISAT District Level Database", "statistics", "structured_api_agent",
-                                f"db=extracted_records;source=ICRISAT_DLD_Crops;district={name};crop={crop};year={period}", text + "."))
+        passages.append(Passage(labels[source], "statistics", "structured_api_agent",
+                                f"db=extracted_records;source={source};district={name};crop={crop};year={period}", text + "."))
     for (crop, period), total in state.items():
         if total["AREA"] <= 0:
             continue
-        text = f"Punjab state total, {period}: {crop} was grown on {total['AREA']:,.0f} hectares"
+        source = origin[period]
+        label = f"{period}-{str(int(period) + 1)[2:]}" if source == punjab.DES_SOURCE else period
+        text = f"Punjab state total, {label}: {crop} was grown on {total['AREA']:,.0f} hectares"
         if total["PRODUCTION"]:
             text += f", producing {total['PRODUCTION']:,.0f} tonnes at a yield of {total['PRODUCTION'] / total['AREA'] * 1000:,.0f} kg per hectare"
-        passages.append(Passage("ICRISAT District Level Database", "statistics", "structured_api_agent",
-                                f"db=extracted_records;source=ICRISAT_DLD_Crops;state=Punjab;crop={crop};year={period}", text + "."))
+        passages.append(Passage(labels[source], "statistics", "structured_api_agent",
+                                f"db=extracted_records;source={source};state=Punjab;crop={crop};year={period}", text + "."))
     for name, period, value in conn.execute(
             "SELECT location_name, period, value FROM extracted_records WHERE variable = 'GROUNDWATER_DEPTH_DUG_WELL_PRE_MONSOON'"):
         passages.append(Passage("ICRISAT District Level Database", "statistics", "structured_api_agent",
                                 f"db=extracted_records;source=ICRISAT_DLD_Groundwater;district={name};year={period}",
                                 f"{name} district, {period}: depth to groundwater before the monsoon was {value:.1f} metres (dug wells)."))
+    for name, period, variable, value, context in conn.execute(
+            "SELECT location_name, period, variable, value, variety_or_context FROM extracted_records "
+            "WHERE source = ? AND variable IN ('GROUNDWATER_STAGE_OF_EXTRACTION', 'GROUNDWATER_WELLS_FALLING_PCT')",
+            (punjab.CGWB_SOURCE,)):
+        cited = (context or "").split("; ")
+        if variable == "GROUNDWATER_STAGE_OF_EXTRACTION":
+            text = (f"Punjab groundwater assessment {period}: the stage of groundwater extraction was {value:.2f}%, "
+                    f"meaning annual extraction was {value:.0f}% of the annual extractable resource. Source: {cited[0]}.")
+        else:
+            text = (f"{name}, {period}: the water level fell in {value:.1f}% of CGWB monitoring wells ({cited[0]}), "
+                    "post-monsoon 2023 compared with the 2013-2022 average.")
+        passages.append(Passage("Central Ground Water Board", "statistics", "structured_api_agent",
+                                f"db=extracted_records;source={punjab.CGWB_SOURCE};place={name};year={period};variable={variable}", text))
     conn.close()
     return passages
 

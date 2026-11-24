@@ -172,14 +172,19 @@ from `db/dump/punjab_agri_dump.sql` on first request, so a fresh clone works wit
 
 | Page | What a visitor gets | Reads from |
 | :--- | :--- | :--- |
-| **Punjab** (home) | State figures, a district tile map, crop mix, crop trends 1997-2019, groundwater depth, IMD weather forecast, soil health, mandi prices and PAU varieties. One district filter changes the whole page and is kept in the address (`#/punjab?district=37`). | `extracted_records` (ICRISAT, Agmarknet, IMD, PAU handbooks), `data/soil_health_card_punjab.json` |
+| **Punjab** (home) | State figures, a district tile map, crop mix and crop trends 1997 to 2022-23, groundwater depth, extraction and well levels, IMD weather forecast, soil health by district, mandi prices and PAU varieties. One district filter changes the whole page and is kept in the address (`#/punjab?district=37`). | `extracted_records` (ICRISAT, DES, CGWB, Agmarknet, IMD, PAU handbooks), `data/soil_health_card_punjab.json` |
 | **Ask** | Chat. Answers stream in, quote the sources and cite them. Can be focused on a district and on the visitor's uploaded files. | `server/retrieval.py` |
 | **Your data** | Upload any file: CSV, Excel, JSON, PDF, Word, text, web pages, images. Tables get column summaries and totals by district; Punjabi scans go through the OCR vocabulary agent. | `server/uploads.py` |
 | **Evaluation** (small link) | M1-M18 scorecard, evidence checks, agents, automation log. | `eval/`, `logs/`, `docs/` |
 
 **Weather and soil.** The IMD Agromet forecasts, the PAU portal content and the Soil Health Card
-summary are shown on the home page and answered in the chat, from the files in `data/`. The weather
-card says it is a saved bulletin, not a live feed.
+summary are shown on the home page and answered in the chat, from the files in `data/`.
+
+**Crop and groundwater sources.** Crop area, production and yield come from the ICRISAT district
+database up to 2019 and from the DES crop production statistics for 2020-21 to 2022-23
+(`data/des_apy_punjab_2020_2023.xls`). Groundwater adds the stage of extraction for 2023 to 2026 and
+the 2023 district water-level change in CGWB monitoring wells (`data/cgwb_punjab_groundwater.json`,
+each figure with its source link).
 
 **Uploads are saved to disk** under `uploads/<id>/` (the original file, `result.json` and
 `passages.json`). Set `AGRI_UPLOAD_DIR` to move the folder and `AGRI_UPLOAD_MAX_MB` (default 2048) to

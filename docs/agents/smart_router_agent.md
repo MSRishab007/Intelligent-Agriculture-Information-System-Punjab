@@ -1,50 +1,43 @@
-# Agent Card: `smart_router_agent`
+# Agent card: `smart_router_agent` and the orchestrator
 
-## 1. Sources & Source Group Handled
-- **Source Group**: `Orchestration, Intent Routing & Cross-Modal Synthesis`
-- **Assigned Scope**:
-  1. **Natural Language CLI Inputs (`--input` & `--query`)** — Status: `done`
-  2. **Live URL Content-Type Probing (`http://` / `https://` links to PDFs, Excel sheets, JSON APIs, or HTML portals)** — Status: `done`
-  3. **Local Document Script & Season Inspection (`.pdf`, `.txt`, `.xlsx`, `.json`)** — Status: `done`
-  4. **Multi-Database QLoRA Output Summarization (`QLoRAOutputSummarizer`)** — Status: `done`
+**Owner:** S Rishab · **Code:** `run.py`, `agents/smart_router_agent.py` · **Pipeline stages:** 0 and 5
 
----
+## 1. Scope
 
-## 2. Responsibility, Inputs, and Expected Outputs
-- **Responsibility**:
-  - Acts as the **Stage 0 Intelligent Input Inspector & Router (`SmolLM3InputRouter`)** and **Stage 5 Grounded Summarizer (`QLoRAOutputSummarizer`)** in `agents/smart_router_agent.py`.
-  - Inspects arbitrary user inputs to determine:
-    1. Whether the input is a **pure retrieval question (`rag_qa_only`)**, a **targeted single-agent ingestion task** (`document_rag_agent`, `vernacular_translation_agent`, `structured_api_agent`, `web_scraper_agent`), or a **full 5-stage pipeline run (`all_agents`)**.
-    2. If a URL is provided, probes its HTTP `Content-Type` header and extension to check if it downloads a PDF, Excel sheet, or JSON payload (auto-downloading it to `data/`) or is a live HTML webpage.
-    3. If a document is provided, reads the first 3 pages to check for **Gurmukhi Unicode characters (`\u0A00`–`\u0A7F`)** vs. English Kharif/Rabi content.
-  - Synthesizes retrieved evidence across all 4 databases (`db/punjab_agri.db`, `db/punjab_agricultural_data.db`, `db/web_scraper.db`, `db/translated_punjabi_rag.db`) using the fine-tuned **`HuggingFaceTB/SmolLM3-3B` + PAU-QLoRA adapter**.
-- **Inputs**:
-  - Natural-language commands, questions, file paths, or URLs passed via `--input` or `--query`.
-- **Expected Outputs**:
-  1. **Structured Routing Plan (`route_plan`)**:
-     - `mode` (`run_all` vs. `targeted`), `target_agent`, `detected_type`, `is_gurmukhi`, `extracted_path`, `extracted_url`, `extracted_question`, and `router_reasoning`.
-  2. **Readable Grounded Agronomic Summary (`qlora_summary`)**:
-     - Human-readable synthesis combining PAU handbook facts, IMD weather advisories, translated Punjabi bulletins, and SQLite soil/groundwater/warehouse profiles with bracketed citations.
+Every input to the pipeline: command-line questions and commands (`--input`, `--query`), URLs, and
+local files (`.pdf`, `.txt`, `.xlsx`, `.json`, images). With no input, `run.py` runs all five stages in order.
 
----
+## 2. Responsibility, inputs and outputs
 
-## 3. Models and Tools Used (with Justification)
+- **Routing (stage 0).** Decides whether an input is a question, a single-agent ingestion task or a full
+  run. URLs are probed by `Content-Type` and extension (PDF, workbook and JSON links are downloaded to
+  `data/`); PDFs are checked for Gurmukhi in their first pages; questions go to the query agent.
+- **Orchestration.** Runs the stages, records a status per stage (COMPLETE, PARTIAL, FAILED, RECOVERED)
+  and applies the fallbacks: price API to cache, live page to snapshot, font map to Tesseract, vector
+  store to keyword retrieval.
+- **Logging.** One row per input in `logs/automation_log.csv` (agent, status, fallback, manual
+  intervention, seconds) and one entry per tool call in `logs/trajectories.jsonl`; LangSmith traces
+  when `LANGSMITH_API_KEY` is set.
+- **Summary (stage 5).** Combines the cited facts retrieved from the store into a readable answer.
 
-| Component | Tool / Model Used | Justification |
-| :--- | :--- | :--- |
-| **Base LLM & Fine-Tuned Adapter** | `HuggingFaceTB/SmolLM3-3B` + `models/pau_agri_smollm3_3b_qlora` (4-bit NF4 via `bitsandbytes` + `peft`) | Sub-4B parameter footprint fits comfortably in consumer GPU VRAM; loaded strictly offline (`local_files_only=True`) with `/no_think` (`enable_thinking=False`) for fast, deterministic routing and summarization. |
-| **Live URL Payload Inspector** | `probe_and_download_url` (`urllib` + `Content-Type` header inspection) | Automatically distinguishes links that download `.pdf`, `.xlsx`, or `.json` files from standard `text/html` web portals before choosing a downstream agent. |
-| **Gurmukhi & Season Document Inspector** | `inspect_document_language_and_season` (`pypdf` + `[\u0A00-\u0A7F]` regex) | Inspects the text layer of local or downloaded PDFs to route Punjabi Gurmukhi documents to `vernacular_translation_agent` and English handbooks to `document_rag_agent`. |
+**Output:** a routing plan (`mode`, `target_agent`, `detected_type`, `is_gurmukhi`, reasoning), stage
+statuses and logs, and the stage-5 summary.
 
-### Explicit Separation of Fixed Code vs. Model Decisions
-- **Fixed Rules / Code**:
-  - URL regex extraction, HTTP `Content-Type` probing, Gurmukhi Unicode character counting (`>=5` chars in `\u0A00`–`\u0A7F`), command-verb stripping (`_extract_meaningful_question`), and stage-level execution isolation (`if is_full_run or target_agent == ...`).
-- **Model Decisions (`SmolLM3-3B` + QLoRA)**:
-  - Natural-language intent classification and Stage 5 multi-source agronomic summarization (`QLoRAOutputSummarizer.generate_readable_summary()`).
+## 3. Models and tools
 
----
+| Step | Tool | Decided by |
+|---|---|---|
+| File, URL and script detection | extension, magic bytes, `Content-Type`, Gurmukhi code-point count (≥ 5) | Code |
+| Stage selection and fallbacks | fixed rules in `run.py` | Code |
+| Ambiguous free-text commands | SmolLM3-3B, no-reasoning mode | Model |
+| Stage-5 summary | SmolLM3-3B + PAU QLoRA adapter (`QLoRAOutputSummarizer`) | Model |
 
-## 4. Current Implementation Status & Known Limitations
-- **Implementation Status**: `done` (Implemented in `agents/smart_router_agent.py` and integrated into `run.py`).
-- **Known Limitations**:
-  - On machines without a CUDA GPU or local `SmolLM3-3B` cache, `_lazy_load_llm()` automatically falls back to deterministic rule-based routing and structured evidence formatting so CLI execution remains fast and error-free.
+Fixed routing was chosen over an LLM planner because the source types are known in advance and a
+routing error costs a whole stage; rules are also auditable.
+
+## 4. Measured results
+
+- Tool selection 0.98 (41 of 42 calls) and task completion 1.00 (12 of 12 runs) on the end-to-end
+  trajectories in `eval/cases/e2e_cases.json`.
+- Automation rate 1.00: all 54 logged inputs completed without manual intervention, 30 of them through
+  an automatic fallback. A full CPU run takes about 71 s.

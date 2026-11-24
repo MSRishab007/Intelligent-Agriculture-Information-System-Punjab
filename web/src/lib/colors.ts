@@ -41,4 +41,12 @@ export const RAMPS: Record<MapMeasure, { steps: string[]; swatch: string[] }> = 
     steps: ["bg-ramp-blue-1 text-ink", "bg-ramp-blue-2 text-ink", "bg-ramp-blue-3 text-ink", "bg-ramp-blue-4 text-accent-ink", "bg-ramp-blue-5 text-accent-ink"],
     swatch: ["bg-ramp-blue-1", "bg-ramp-blue-2", "bg-ramp-blue-3", "bg-ramp-blue-4", "bg-ramp-blue-5"],
   },
+  wells_falling: {
+    steps: ["bg-ramp-rust-1 text-ink", "bg-ramp-rust-2 text-ink", "bg-ramp-rust-3 text-ink", "bg-ramp-rust-4 text-accent-ink", "bg-ramp-rust-5 text-accent-ink"],
+    swatch: ["bg-ramp-rust-1", "bg-ramp-rust-2", "bg-ramp-rust-3", "bg-ramp-rust-4", "bg-ramp-rust-5"],
+  },
+  soil_oc: {
+    steps: ["bg-ramp-brown-1 text-ink", "bg-ramp-brown-2 text-ink", "bg-ramp-brown-3 text-ink", "bg-ramp-brown-4 text-accent-ink", "bg-ramp-brown-5 text-accent-ink"],
+    swatch: ["bg-ramp-brown-1", "bg-ramp-brown-2", "bg-ramp-brown-3", "bg-ramp-brown-4", "bg-ramp-brown-5"],
+  },
 };

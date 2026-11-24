@@ -118,11 +118,15 @@ export interface PunjabMeta {
   forecast_dates: string[];
   sources: { name: string; covers: string; url: string }[];
 }
-export interface Kpi { id: string; label: string; value: number | null; unit: string; change_pct: number | null; year: number; lower_is_better?: boolean }
+export interface Kpi { id: string; label: string; value: number | null; unit: string; change_pct: number | null; year: number; lower_is_better?: boolean; compare?: string; change_unit?: string }
 export interface CropRow { crop: string; area_ha: number; production_t: number | null; yield_kg_ha: number | null }
-export interface SeriesPoint { year: number; area_ha: number; production_t: number | null; yield_kg_ha: number | null }
+export interface SeriesPoint { year: number; source?: string; area_ha: number; production_t: number | null; yield_kg_ha: number | null }
 export interface PriceRow { commodity: string; market: string; district: string; date: string; modal: number | null; min: number | null; max: number | null }
-export type MapMeasure = "wheat_yield" | "rice_yield" | "cropped_area" | "groundwater";
+export type MapMeasure = "wheat_yield" | "rice_yield" | "cropped_area" | "groundwater" | "wells_falling" | "soil_oc";
+export interface SoilCard {
+  lgd?: number; district: string; year: string; districts?: number; ph: number; organic_carbon_pct: number;
+  nitrogen: string; phosphorus: string; potassium: string; zinc: string;
+}
 export interface PunjabOverview {
   selection: { lgd: number; name: string; is_state: boolean };
   year: number; compare_year: number; kpis: Kpi[]; crop_mix: CropRow[];
@@ -131,10 +135,10 @@ export interface PunjabOverview {
   prices: PriceRow[];
   map: Record<MapMeasure, Record<string, number>> | null;
   weather: { date: string; districts: number; tmax?: number; tmin?: number; rain_mm?: number; humidity?: number }[];
-  soil: {
-    district: string; year: string; districts?: number; ph: number; organic_carbon_pct: number;
-    nitrogen: string; phosphorus: string; potassium: string; zinc: string;
-  } | null;
+  soil: SoilCard | null;
+  soil_districts: SoilCard[];
+  extraction: { year: string; percent: number; source: string; url: string }[];
+  wells: { year: string; falling_pct: number; rising_pct: number; wells: string; url: string } | null;
 }
 export interface Recommendations {
   varieties: { crop: string; variety: string; yield_kg_ha: number; season: string; page: string }[];

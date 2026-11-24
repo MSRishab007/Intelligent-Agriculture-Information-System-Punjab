@@ -1,67 +1,54 @@
-# Agent Card: `structured_api_agent`
+# Agent card: `structured_api_agent`
 
-## 1. Sources & Source Group Handled
-- **Source Group**: `Database` / `Structured Registries & Live REST APIs` (Excel `.xlsx` Workbooks, JSON Payloads, CKAN APIs, and OGD REST APIs)
-- **Assigned Sources & Resolved Endpoints**:
-  1. **ICRISAT District Level Database (DLD) — Crops & Area/Production (`data/area-production.xlsx`)** — Status: `done` (`450` Punjab district-season rows)[cite: 22, 23].
-     - *Landing Portal*: `http://data.icrisat.org/district-level-data/`[cite: 22]
-     - *Resolved Data Endpoint*: `http://data.icrisat.org/dld/src/crops.html` (`http://data.icrisat.org/dld/src/files/area-production.xlsx` + repository mirror fallback).
-  2. **ICRISAT DLD / CGWB Additional Resources — Groundwater & Warehousing (`data/groundwater.xlsx`, `data/warehouse.xlsx`)** — Status: `done` (`418` groundwater rows & `7` warehouse rows)[cite: 22, 23].
-     - *Resolved Data Endpoint*: `http://data.icrisat.org/dld/src/additional.html`[cite: 22] (`groundwater.xlsx` tracking Monsoon `BWEL_M`, Post-Monsoon Kharif `BWEL_PMK`, and Post-Monsoon Rabi `BWEL_PMR` borewell depth in meters; `warehouse.xlsx` tracking `CWC_CAP`, `SWC_CAP`, and `CS_CAP` storage capacities in tons)[cite: 18, 23].
-  3. **ICRISAT Agro-Ecological & Soil Characterization Registry (`data/soilType.txt`)** — Status: `done` (`12` Punjab district soil composition and ICRISAT agro-ecological zone profiles)[cite: 18, 23].
-     - *Resolved Data Endpoint*: `http://data.icrisat.org/dld/src/files/soilType.txt` (with repository mirror and schema-exact bootstrap fallback).
-  4. **Agmarknet Daily Wholesale Prices & Mandi Arrivals API (`data/agmarknet_punjab_daily.json`)** — Status: `done`[cite: 22].
-     - *Landing Portal*: `https://agmarknet.gov.in/daily-price-and-arrival-report`[cite: 22]
-     - *Resolved REST API Endpoints*:
-       - Primary OGD India API: `https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&filters[state.keyword]=Punjab`
-       - Keyless Punjab Mandi API Mirror: `https://mandi-api.onrender.com/v1/prices?state=Punjab`
-       - Agmarknet 2.0 Endpoint: `https://agmarknet.gov.in/SearchCmmMkt.aspx?Tx_State=PB`
-  5. **India Data Portal — Soil Health Card (SHC) API (`data/soil_health_card_punjab.json`)** — Status: `done` (`12` Punjab district macro/micro-nutrient deficiency profiles)[cite: 22].
-     - *Landing Portal*: `https://indiadataportal.com/p/soil-health-card`[cite: 22]
-     - *Resolved CKAN REST API Endpoint*: `https://indiadataportal.com/api/3/action/package_show?id=soil-health-card`
+**Owner:** S Rishab · **Code:** `agents/structured_api_agent.py`, loaders in `agents/unified_store.py` · **Pipeline stage:** 1
 
----
+## 1. Sources
 
-## 2. Responsibility, Inputs, and Expected Outputs
-- **Responsibility**:
-  - **Auto-Download & Bootstrap Missing Files (`ensure_structured_data_files`)**: Checks whether `data/area-production.xlsx`, `data/groundwater.xlsx`, `data/warehouse.xlsx`, and `data/soilType.txt` exist locally[cite: 18, 23]. If any file is missing, automatically scrapes ICRISAT DLD endpoints (`crops.html`, `additional.html`) and repository mirrors to download it before database ingestion, falling back to a schema-exact generator (`startrow=9` / `startrow=8`) if offline[cite: 23].
-  - **Live REST/CKAN API Ingestion (`fetch_agmarknet_punjab_prices`, `fetch_india_data_portal_soil_health`)**: Actively calls the Agmarknet OGD/Mandi REST APIs and India Data Portal CKAN API, caching responses to `data/agmarknet_punjab_daily.json` and `data/soil_health_card_punjab.json`.
-  - **Relational Standardization (`build_punjab_agri_db`)**: Filters national datasets strictly to `state_name == 'Punjab'`, removes `Unnamed` columns, standardizes primary keys (`state_code`, `state_name`, `district_code`, `district_name`, `year`), coerces numeric columns safely in pandas 2.2+/3.0+, and commits **6 relational tables** into **`db/punjab_agricultural_data.db`**[cite: 23].
-  - **SQLite-to-LangChain RAG Bridge (`export_sqlite_to_langchain_docs`)**: Converts all 6 SQLite tables into **LangChain `Document` objects** and syncs them into `rag_chunks` / ChromaDB so `QLoRAOutputSummarizer` (`SmolLM3-3B + QLoRA`) can answer natural-language queries using structured soil, groundwater, warehouse, area-production, and mandi price data[cite: 18, 19].
-- **Inputs**:
-  - Local or auto-downloaded files (`data/area-production.xlsx`, `data/groundwater.xlsx`, `data/warehouse.xlsx`, `data/soilType.txt`) and live API responses from Agmarknet and India Data Portal[cite: 22, 23].
-- **Expected Outputs**:
-  1. **Dedicated Relational Database (`db/punjab_agricultural_data.db` — 6 Tables)**:
-     - `area_production` (`450` rows)[cite: 18]
-     - `groundwater` (`418` rows)[cite: 18]
-     - `warehouse` (`7` rows)[cite: 18]
-     - `soil_type` (`12` rows)[cite: 18]
-     - `agmarknet_daily_prices` (Station/Mandi-level `min_price_inr_qtl`, `max_price_inr_qtl`, `modal_price_inr_qtl` in `INR/100kg`)[cite: 22]
-     - `soil_health_card` (District `soil_ph`, `organic_carbon_pct`, `nitrogen_status`, `phosphorus_status`, `potassium_status`, `zinc_micronutrient_status`)
-  2. **LangChain `Document` Objects & RAG Chunks (`export_sqlite_to_langchain_docs` in `run.py`)**:
-     - Markdown-formatted district profiles indexed with exact table/row locators (`table=soil_type;district=...`, `table=agmarknet_daily_prices;market=...`) for hybrid retrieval[cite: 18].
+| # | Source | Format | File in `data/` | Coverage |
+|---|---|---|---|---|
+| S1 | ICRISAT District Level Database, crops | XLSX | `area-production.xlsx` | 22 districts, 1997 to 2019; 11,546 records |
+| S2 | ICRISAT District Level Database, groundwater | XLSX | `groundwater.xlsx` | 19 districts, 1996 to 2017; 1,054 records |
+| S3 | DES crop production statistics (Ministry of Agriculture) | HTML table export | `des_apy_punjab_2020_2023.xls` | 23 districts, 2020-21 to 2022-23, 20 crops; 1,633 records |
+| S4 | CGWB groundwater assessments (Ministry of Jal Shakti) | JSON with source links | `cgwb_punjab_groundwater.json` | stage of extraction 2023 to 2026; district well levels 2023; 50 records |
+| S5 | Agmarknet daily mandi prices | OGD REST API, JSON | `agmarknet_punjab_daily.json` | 200 market rows, 19 districts; 600 records |
+| S6 | Soil Health Card district summaries | JSON (India Data Portal CKAN) | `soil_health_card_punjab.json` | 12 districts, 2024-25 |
 
----
+## 2. Responsibility, inputs and outputs
 
-## 3. Models and Tools Used (with Justification)
+- Downloads the ICRISAT workbooks when they are missing, calls the Agmarknet OGD API and the India Data
+  Portal CKAN endpoint, and caches every response in `data/`.
+- Builds the relational registry `db/punjab_agricultural_data.db` (area-production, groundwater,
+  warehouse, soil type, mandi prices, soil health).
+- Normalises every value into `extracted_records` of `db/punjab_agri.db` with its canonical unit and LGD
+  code: workbook cells as `file=…;sheet=…;row=…;column=…`, DES cells as
+  `file=data/des_apy_punjab_2020_2023.xls;table=apyreport;row=…;column=…`, CGWB figures with the
+  parliamentary reply or report they come from.
+- DES crop years are stored under the first year (`2022` = 2022-23), the same convention as ICRISAT,
+  so the website and the query agent join both series without a gap. Cotton is stored as area only
+  because both sources report its output in bales.
+- Mandi rows are stored only when market, date and all three prices are present.
 
-| Component | Tool / Model Used | Justification |
-| :--- | :--- | :--- |
-| **Auto-Downloader & Endpoint Resolver** | `ensure_structured_data_files` (`urllib` + SSL Context + `openpyxl` Bootstrap) | Resolves landing URLs (`http://data.icrisat.org/district-level-data/`) to actual file endpoints (`crops.html`, `additional.html`) and downloads missing `.xlsx` / `soilType.txt` files automatically on a fresh clone. |
-| **Live REST & CKAN API Clients** | `fetch_agmarknet_punjab_prices` & `fetch_india_data_portal_soil_health` | Queries OGD/Agmarknet JSON APIs and India Data Portal CKAN (`package_show?id=soil-health-card`) with local JSON caching (`data/*.json`) for fault resilience (`M11`). |
-| **Multi-Header Spreadsheet Parser & Cleaner** | `pandas.read_excel` + `clean_and_standardize_table` | Handles 8–9 row title banners (`header=8`, `header=9`), filters `state_name == 'Punjab'`, replaces `'.'` tokens with `NA`, and converts numeric columns cleanly in pandas 2.2+/3.0+[cite: 23]. |
-| **SQLite-to-LangChain RAG Bridge** | `export_sqlite_to_langchain_docs` + `QLoRAOutputSummarizer` (`SmolLM3-3B + QLoRA`) | Converts relational SQLite rows into LangChain `Document` objects so `SmolLM3-3B + QLoRA` can synthesize structured registry metrics alongside PAU handbook passages[cite: 18, 19]. |
+**Input:** the files above, or the APIs when reachable. **Output:** rows in `extracted_records`,
+the registry tables, and LangChain `Document` profiles for retrieval.
 
-### Explicit Separation of Fixed Code vs. Model Decisions (Block 3 Requirement)
-- **Fixed Rules / Code**:
-  - Endpoint resolution, missing-file detection, HTTP downloading, header offset slicing (`header=8`, `header=9`), `state_name == 'Punjab'` filtering, primary-key standardization (`state_code`, `state_name`, `district_code`, `district_name`, `year`), SQLite table creation, and `Document` template formatting[cite: 18, 23].
-- **Model Decisions (`SmolLM3-3B` + PAU-QLoRA)**:
-  - Routing natural-language registry/price/soil queries in `SmolLM3InputRouter` and synthesizing the retrieved SQLite `Document` profiles into a cohesive agronomic advisory in `QLoRAOutputSummarizer`[cite: 19].
+## 3. Models and tools
 
----
+| Step | Tool | Decided by |
+|---|---|---|
+| Download and cache | `urllib` with an SSL context, dated JSON caches | Code |
+| Workbook parsing | `openpyxl`, `pandas` (8 to 9 banner rows skipped) | Code |
+| DES report parsing | `lxml.html` over the `apyreport` table (district cells span three rows) | Code |
+| District names to LGD codes | `resolve_district()` with aliases (Tarntaran, Ropar (Rupnagar), Nawanshahr …) | Code |
+| Units and ranges | canonical unit map; `validate_record()` range rules | Code |
 
-## 4. Current Implementation Status & Known Limitations
-- **Implementation Status**: `done` (Fully implemented in `agents/structured_api_agent.py` and bridged to RAG in `run.py`; populates 6 tables in `db/punjab_agricultural_data.db`).
-- **Known Limitations**:
-  1. **OGD API Rate Limits**: The public `api.data.gov.in` sample API key is rate-limited; if throttled (`HTTP 429`), `fetch_agmarknet_punjab_prices()` automatically falls back to the keyless Mandi REST API and `data/agmarknet_punjab_daily.json`.
-  2. **Parent District Boundaries in Historical ICRISAT Series**: Historical ICRISAT/CGWB time-series rows use 12–20 parent district codes prior to the administrative bifurcation of newer Punjab districts (such as Malerkotla LGD=754).
+No model is used: every decision in this agent is a fixed rule, which is why it reproduces the reference
+values exactly.
+
+## 4. Measured results
+
+- Held-out evaluation (10 slices, 276 reference fields, independent openpyxl and json readers):
+  precision 1.00, recall 1.00, F1 1.00; provenance 25 of 25 sampled rows.
+- DES state totals reproduce the report: wheat 3,517,500 ha and 16,567,400 t in 2022-23
+  (`tests/test_des_cgwb.py`).
+- Sample queries Q01 to Q08 and Q15 to Q16 are answered from this agent's records and recomputed from
+  the raw files by `eval/run_queries.py`.

@@ -14,7 +14,14 @@ const MEASURES: { id: MapMeasure; label: string; unit: string; format: (v: numbe
   { id: "rice_yield", label: "Rice yield", unit: "kg per hectare", format: (v) => v.toLocaleString("en-IN") },
   { id: "cropped_area", label: "Cropped area", unit: "hectares", format: indian },
   { id: "groundwater", label: "Groundwater depth", unit: "metres below ground", format: (v) => v.toFixed(1) },
+  { id: "wells_falling", label: "Wells with falling water", unit: "% of monitoring wells", format: (v) => `${Math.round(v)}%` },
+  { id: "soil_oc", label: "Soil organic carbon", unit: "per cent", format: (v) => v.toFixed(2) },
 ];
+const MAP_PERIOD: Partial<Record<MapMeasure, string>> = {
+  groundwater: "latest year reported",
+  wells_falling: "post-monsoon 2023 against the 2013 to 2022 average",
+  soil_oc: "Soil Health Card summary",
+};
 const TREND: { id: keyof SeriesPoint; label: string; unit: string }[] = [
   { id: "production_t", label: "Production", unit: "tonnes" },
   { id: "area_ha", label: "Area", unit: "hectares" },
@@ -27,6 +34,8 @@ const KPI_STYLE: Record<string, { icon: typeof Wheat; chip: string; bar: string 
   rice_production: { icon: Sprout, chip: cropTone("Rice (Paddy)").chip, bar: cropTone("Rice (Paddy)").bar },
   rice_yield: { icon: Sprout, chip: cropTone("Rice (Paddy)").chip, bar: cropTone("Rice (Paddy)").bar },
   groundwater: { icon: Droplets, chip: WATER.chip, bar: WATER.bar },
+  extraction: { icon: Droplets, chip: WATER.chip, bar: WATER.bar },
+  wells_falling: { icon: Droplets, chip: WATER.chip, bar: WATER.bar },
 };
 
 export function Punjab({ meta, district, onDistrict, onAsk }: {
@@ -61,7 +70,7 @@ export function Punjab({ meta, district, onDistrict, onAsk }: {
           <p className="mt-3 max-w-[60ch] text-hero-muted lg:text-lg">
             {selected
               ? `What ${selected.name} grows, how much it harvests, its weather, its soil and how its groundwater has moved.`
-              : "What the state grows, how much it harvests, what crops fetch in the mandi and how deep the water table has fallen. Pick a district to see its own numbers."}
+              : `What the state grows up to ${meta.latest_year}-${String(meta.latest_year + 1).slice(2)}, how much it harvests, what crops fetch in the mandi, the health of its soil and how hard its groundwater is drawn. Pick a district to see its own numbers.`}
           </p>
           <DistrictPicker districts={meta.districts} value={district} onChange={onDistrict} />
         </div>
@@ -73,8 +82,8 @@ export function Punjab({ meta, district, onDistrict, onAsk }: {
 
       {data && (
         <div className={cx("transition-opacity duration-(--dur-base)", data.selection.lgd !== (district ?? 3) && "opacity-60")}>
-          <dl className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
-            {data.kpis.map((kpi) => <KpiTile key={kpi.id} kpi={kpi} compareYear={kpi.year - 10} />)}
+          <dl className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {data.kpis.map((kpi) => <KpiTile key={kpi.id} kpi={kpi} compareYear={kpi.compare ?? String(kpi.year - 10)} />)}
           </dl>
 
           <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
@@ -91,20 +100,15 @@ export function Punjab({ meta, district, onDistrict, onAsk }: {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <TrendCard data={data} crops={meta.crops} crop={crop} onCrop={setCrop} place={place} />
-            <Card>
-              <CardHeader icon={<TopicIcon icon={Droplets} tone={WATER.chip} />} title="Depth to groundwater" hint={`Before the monsoon, in dug wells${selected ? "" : ", averaged over reporting districts"}. A rising line means the water table is falling.`} />
-              <div className="px-5 pb-5 pt-4 lg:px-6">
-                {data.groundwater.length > 1
-                  ? <TrendChart compact tone={WATER} points={data.groundwater.map((g) => ({ year: g.year, value: g.depth_m }))} unit="metres" label={`Depth to groundwater in ${place}`} format={(v) => v.toFixed(1)} />
-                  : <p className="py-10 text-sm text-muted">No groundwater observations are recorded for {place}.</p>}
-              </div>
-            </Card>
+            <div className="flex flex-col gap-6">
+              <TrendCard data={data} crops={meta.crops} crop={crop} onCrop={setCrop} place={place} />
+              <Weather data={data} place={place} />
+            </div>
+            <Groundwater data={data} place={place} />
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
-            <Weather data={data} place={place} />
-            <Soil data={data} place={place} />
+          <div className="mt-6">
+            <Soil data={data} place={place} onDistrict={onDistrict} />
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
@@ -147,7 +151,9 @@ function DistrictPicker({ districts, value, onChange }: { districts: District[];
   );
 }
 
-function KpiTile({ kpi, compareYear }: { kpi: Kpi; compareYear: number }) {
+const KPI_WORDS: Record<string, [string, string]> = { groundwater: ["deeper", "shallower"], extraction: ["higher", "lower"] };
+
+function KpiTile({ kpi, compareYear }: { kpi: Kpi; compareYear: string }) {
   const up = (kpi.change_pct ?? 0) > 0;
   const worse = kpi.lower_is_better && up;
   const Arrow = up ? ArrowUpRight : ArrowDownRight;
@@ -160,13 +166,13 @@ function KpiTile({ kpi, compareYear }: { kpi: Kpi; compareYear: number }) {
         {kpi.label}
       </dt>
       <dd className="tabular mt-3 font-display text-2xl font-semibold text-ink">
-        {kpi.value === null ? "n/a" : kpi.unit === "m" ? kpi.value.toFixed(1) : indian(kpi.value)}
+        {kpi.value === null ? "n/a" : kpi.unit === "m" ? kpi.value.toFixed(1) : kpi.unit === "%" ? `${kpi.value.toFixed(1)}%` : indian(kpi.value)}
       </dd>
-      <dd className="text-sm text-muted">{kpi.unit === "m" ? "metres" : kpi.unit === "ha" ? "hectares" : kpi.unit}</dd>
+      <dd className="text-sm text-muted">{kpi.unit === "m" ? "metres" : kpi.unit === "ha" ? "hectares" : kpi.id === "wells_falling" ? `November ${kpi.year}` : kpi.unit === "%" ? `assessment ${kpi.year}` : kpi.unit}</dd>
       <dd className={cx("tabular mt-2 flex items-center gap-1 text-xs", worse ? "font-medium text-warn" : "text-muted")}>
         {kpi.change_pct === null
-          ? `${kpi.year}`
-          : <><Arrow aria-hidden className="size-3.5" />{Math.abs(kpi.change_pct)}% {up ? (kpi.lower_is_better ? "deeper" : "more") : (kpi.lower_is_better ? "shallower" : "less")} than {compareYear}</>}
+          ? (kpi.unit === "%" ? "CGWB monitoring wells" : `${kpi.year}`)
+          : <><Arrow aria-hidden className="size-3.5" />{Math.abs(kpi.change_pct)}{kpi.change_unit === "points" ? " points" : "%"} {up ? (KPI_WORDS[kpi.id]?.[0] ?? "more") : (KPI_WORDS[kpi.id]?.[1] ?? "less")} than {compareYear}</>}
       </dd>
     </div>
   );
@@ -242,7 +248,7 @@ function TileMap({ meta, map, year, district, onDistrict }: {
           })}
         </ul>
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-          <span>{spec.label}, {spec.unit}{measure === "groundwater" ? ", latest year reported" : `, ${year}`}</span>
+          <span>{spec.label}, {spec.unit}, {MAP_PERIOD[measure] ?? year}</span>
           <span className="flex items-center gap-1.5">
             {sorted.length ? spec.format(sorted[0]) : ""}
             <span className="flex" aria-hidden>{RAMPS[measure].swatch.map((c) => <span key={c} className={cx("h-2.5 w-6 first:rounded-l-pill last:rounded-r-pill", c)} />)}</span>
@@ -254,6 +260,8 @@ function TileMap({ meta, map, year, district, onDistrict }: {
   );
 }
 
+const DES_FROM = 2020;
+
 function TrendCard({ data, crops, crop, onCrop, place }: { data: PunjabOverview; crops: string[]; crop: string; onCrop: (c: string) => void; place: string }) {
   const [measure, setMeasure] = useState<keyof SeriesPoint>("production_t");
   const spec = TREND.find((t) => t.id === measure)!;
@@ -264,7 +272,7 @@ function TrendCard({ data, crops, crop, onCrop, place }: { data: PunjabOverview;
       <CardHeader
         icon={<TopicIcon icon={TrendingUp} tone={cropTone(data.series.crop).chip} />}
         title={`${data.series.crop} over time`}
-        hint={`${spec.label} in ${place}, by year.`}
+        hint={`${spec.label} in ${place}, by crop year. ICRISAT to ${DES_FROM - 1}, DES crop statistics from ${DES_FROM}-${String(DES_FROM + 1).slice(2)}.`}
         action={
           <div>
             <label htmlFor="crop" className="sr-only">Crop</label>
@@ -317,7 +325,7 @@ function Prices({ data, date, place }: { data: PunjabOverview; date: string; pla
   const when = new Date(date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
   return (
     <Card>
-      <CardHeader icon={<TopicIcon icon={Store} tone={cropTone("Cotton").chip} />} title="Mandi prices" hint={`Price per quintal in ${place} markets as recorded on ${when}. This is a single day's record, not a live feed.`} />
+      <CardHeader icon={<TopicIcon icon={Store} tone={cropTone("Cotton").chip} />} title="Mandi prices" hint={`Price per quintal in ${place} markets as recorded on ${when}.`} />
       <div className="px-5 pb-5 pt-4 lg:px-6">
         {groups.length === 0
           ? <p className="py-6 text-sm text-muted">No market in {place} reported prices on that day.</p>
@@ -358,7 +366,7 @@ function Weather({ data, place }: { data: PunjabOverview; place: string }) {
         icon={<TopicIcon icon={CloudSun} tone={WEATHER_CHIP} />}
         title="Weather forecast"
         hint={days.length
-          ? `IMD Agromet forecast for ${place}${data.selection.is_state ? `, averaged over ${days[0].districts} districts` : ""}, ${year}. From the saved bulletin, not a live feed.`
+          ? `IMD Agromet forecast for ${place}${data.selection.is_state ? `, averaged over ${days[0].districts} districts` : ""}, ${year}.`
           : undefined}
       />
       <div className="px-5 pb-5 pt-4 lg:px-6">
@@ -382,40 +390,129 @@ function Weather({ data, place }: { data: PunjabOverview; place: string }) {
   );
 }
 
-function Soil({ data, place }: { data: PunjabOverview; place: string }) {
+const status = (text: string) => text.split("(")[0].trim();
+const ocLevel = (oc: number) => (oc < 0.5 ? "Low" : oc <= 0.75 ? "Medium" : "High");
+
+function Soil({ data, place, onDistrict }: { data: PunjabOverview; place: string; onDistrict: (lgd: number | null) => void }) {
   const soil = data.soil;
   const nutrients = soil ? [["Nitrogen", soil.nitrogen], ["Phosphorus", soil.phosphorus], ["Potassium", soil.potassium], ["Zinc", soil.zinc]] : [];
+  const districts = data.soil_districts;
   return (
     <Card>
       <CardHeader
         icon={<TopicIcon icon={Mountain} tone={SOIL_CHIP} />}
         title="Soil health"
-        hint={soil ? `Soil Health Card summary for ${place}, ${soil.year}${soil.districts ? `: averages and most common status across ${soil.districts} districts` : ""}.` : undefined}
+        hint={soil ? `Soil Health Card summary for ${place}, ${soil.year}${soil.districts ? `: the average and the most common status across ${soil.districts} districts` : ""}.` : undefined}
       />
-      <div className="px-5 pb-5 pt-4 lg:px-6">
+      <div className={cx("px-5 pb-5 pt-4 lg:px-6", data.selection.is_state && districts.length > 0 && "xl:grid xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] xl:gap-8")}>
+        <div>
         {!soil
           ? <p className="py-6 text-sm text-muted">No Soil Health Card summary is on file for {place}.</p>
           : <>
               <dl className="grid grid-cols-2 gap-3">
                 <div className="rounded-md bg-soil-soft p-3">
-                  <dt className="text-sm text-ink">Soil pH</dt>
+                  <dt className="text-sm text-ink">{soil.districts ? "Average soil pH" : "Soil pH"}</dt>
                   <dd className="tabular mt-1 font-display text-2xl font-semibold text-ink">{soil.ph}</dd>
                   <dd className="text-xs text-ink">{soil.ph > 7.3 ? "Alkaline" : soil.ph < 6.5 ? "Acidic" : "Neutral"}</dd>
                 </div>
                 <div className="rounded-md bg-soil-soft p-3">
-                  <dt className="text-sm text-ink">Organic carbon</dt>
+                  <dt className="text-sm text-ink">{soil.districts ? "Average organic carbon" : "Organic carbon"}</dt>
                   <dd className="tabular mt-1 font-display text-2xl font-semibold text-ink">{soil.organic_carbon_pct}%</dd>
-                  <dd className="text-xs text-ink">{soil.organic_carbon_pct < 0.5 ? "Low" : soil.organic_carbon_pct <= 0.75 ? "Medium" : "High"}</dd>
+                  <dd className="text-xs text-ink">{ocLevel(soil.organic_carbon_pct)}</dd>
                 </div>
               </dl>
               <ul className="mt-3 divide-y divide-line">
-                {nutrients.map(([name, status]) => (
+                {nutrients.map(([name, value]) => (
                   <li key={name} className="flex items-baseline justify-between gap-3 py-2 text-sm">
-                    <span className="font-medium text-ink">{name}</span><span className="text-right text-muted">{status}</span>
+                    <span className="font-medium text-ink">{name}</span><span className="text-right text-muted">{value}</span>
                   </li>
                 ))}
               </ul>
             </>}
+        </div>
+        {data.selection.is_state && districts.length > 0 && (
+          <div className="mt-5 xl:mt-0">
+            <p className="text-sm font-semibold text-ink">By district</p>
+            <div className="mt-2 overflow-x-auto">
+              <table className="w-full min-w-[32rem] text-left text-sm">
+                <caption className="sr-only">Soil Health Card summary by district</caption>
+                <thead className="text-xs text-muted">
+                  <tr className="border-b border-line">
+                    <th scope="col" className="py-2 pr-3 font-medium">District</th>
+                    <th scope="col" className="py-2 pr-3 text-right font-medium">pH</th>
+                    <th scope="col" className="py-2 pr-3 text-right font-medium">Organic carbon</th>
+                    <th scope="col" className="py-2 pr-3 font-medium">Nitrogen</th>
+                    <th scope="col" className="py-2 pr-3 font-medium">Phosphorus</th>
+                    <th scope="col" className="py-2 pr-3 font-medium">Potassium</th>
+                    <th scope="col" className="py-2 font-medium">Zinc</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {districts.map((d) => (
+                    <tr key={d.district}>
+                      <th scope="row" className="py-2 pr-3 font-medium">
+                        <button onClick={() => onDistrict(d.lgd ?? null)} className="text-left text-ink underline decoration-line-strong underline-offset-2 hover:decoration-ink">{d.district}</button>
+                      </th>
+                      <td className="tabular py-2 pr-3 text-right text-ink">{d.ph}</td>
+                      <td className="tabular py-2 pr-3 text-right text-ink">{d.organic_carbon_pct}% <span className="text-xs text-muted">{ocLevel(d.organic_carbon_pct)}</span></td>
+                      <td className="py-2 pr-3 text-muted">{status(d.nitrogen)}</td>
+                      <td className="py-2 pr-3 text-muted">{status(d.phosphorus)}</td>
+                      <td className="py-2 pr-3 text-muted">{status(d.potassium)}</td>
+                      <td className="py-2 text-muted">{status(d.zinc)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-xs text-muted">
+              {districts.length} of {data.map ? Object.keys(data.map.cropped_area).length : 23} districts have a summary on file.
+              The organic carbon map above shows the same figures.
+            </p>
+          </div>
+        )}
+      </div>
+    </Card>
+  );
+}
+
+function Groundwater({ data, place }: { data: PunjabOverview; place: string }) {
+  const extraction = data.extraction;
+  const wells = data.wells;
+  return (
+    <Card>
+      <CardHeader icon={<TopicIcon icon={Droplets} tone={WATER.chip} />} title="Groundwater"
+                  hint={`Depth before the monsoon, in dug wells${data.selection.is_state ? ", averaged over reporting districts" : ""}. A rising line means the water table is falling.`} />
+      <div className="px-5 pb-5 pt-4 lg:px-6">
+        {data.groundwater.length > 1
+          ? <TrendChart compact tone={WATER} points={data.groundwater.map((g) => ({ year: g.year, value: g.depth_m }))} unit="metres" label={`Depth to groundwater in ${place}`} format={(v) => v.toFixed(1)} />
+          : <p className="py-6 text-sm text-muted">No depth observations are recorded for {place}.</p>}
+        {wells && (
+          <div className="mt-4 rounded-md bg-surface-sunk p-3 text-sm">
+            <p className="font-semibold text-ink">
+              Water level fell in <span className="tabular">{Math.round(wells.falling_pct)}%</span> of monitoring wells
+            </p>
+            <p className="mt-1 text-xs text-muted">
+              {wells.wells} in {place}, November {wells.year} against the 2013 to 2022 average. <a className="underline underline-offset-2" href={wells.url} target="_blank" rel="noreferrer">Lok Sabha reply, August 2024</a>
+            </p>
+          </div>
+        )}
+        {extraction.length > 0 && (
+          <div className="mt-4">
+            <p className="text-sm font-semibold text-ink">Groundwater drawn as a share of what recharge can replace, Punjab</p>
+            <ul className="mt-2 space-y-1.5">
+              {extraction.map((e) => (
+                <li key={e.year} className="grid grid-cols-[3rem_minmax(0,1fr)_4rem] items-center gap-2 text-sm">
+                  <span className="tabular text-muted">{e.year}</span>
+                  <span className="h-2.5 overflow-hidden rounded-pill bg-surface-sunk" aria-hidden>
+                    <span className={cx("block h-full rounded-pill", WATER.bar)} style={{ width: `${Math.min(100, (e.percent / 200) * 100)}%` }} />
+                  </span>
+                  <a href={e.url} target="_blank" rel="noreferrer" title={e.source} className="tabular text-right font-semibold text-ink underline decoration-line-strong underline-offset-2">{e.percent.toFixed(1)}%</a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-muted">Above 100% means more is pumped each year than the aquifers can sustainably give back. Bars are drawn on a 0 to 200% scale. Each figure links to its source.</p>
+          </div>
+        )}
       </div>
     </Card>
   );

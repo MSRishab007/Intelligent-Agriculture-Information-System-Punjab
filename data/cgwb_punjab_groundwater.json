@@ -1,0 +1,229 @@
+{
+ "description": "Official groundwater figures for Punjab newer than the ICRISAT well series (which ends in 2017). Stage of ground water extraction = annual extraction / annual extractable resource x 100 (CGWB Dynamic Ground Water Resource Assessment).",
+ "state_stage_of_extraction": [
+  {
+   "year": "2023",
+   "percent": 163.76,
+   "source": "Rajya Sabha Starred Question 64, answered 29.07.2024 (Ministry of Jal Shakti), GWRA-2023",
+   "url": "https://rsdebate.nic.in/bitstream/123456789/749879/1/PQ_265_29072024_S64_p41_p54.pdf"
+  },
+  {
+   "year": "2024",
+   "percent": 156.87,
+   "source": "CGWB, Dynamic Ground Water Resources & Ground Water Quality of Punjab, 2024 (December 2024)",
+   "url": "https://cgwb.gov.in/cgwbpnm/public/uploads/documents/1742295732461871757file.pdf"
+  },
+  {
+   "year": "2025",
+   "percent": 156.36,
+   "source": "Lok Sabha Unstarred Question 1923, answered 11.12.2025 (Ministry of Jal Shakti), GWRA-2025: recharge 18.60 bcm, extractable 16.80 bcm, extraction 26.27 bcm",
+   "url": "https://eparlib.sansad.in/bitstream/123456789/3017363/2/AU1923_jEYSuJ_hindi.pdf"
+  },
+  {
+   "year": "2026",
+   "percent": 152.22,
+   "source": "Punjab Dynamic Groundwater Resource Assessment for 2025-26 (state panel, Water Resources Department), as reported by Down To Earth, 4 September 2026: recharge 19.14 bcm, extractable 17.29 bcm, extraction 26.32 bcm",
+   "url": "https://www.downtoearth.org.in/water/punjabs-groundwater-crisis-52-more-groundwater-extraction-than-annual-availability-canals-being-sought-as-a-solution"
+  }
+ ],
+ "district_water_level_fluctuation": {
+  "year": "2023",
+  "season": "post-monsoon (November) 2023 compared with the decadal mean of post-monsoon 2013 to 2022, CGWB monitoring wells",
+  "source": "Lok Sabha, Unstarred Question 1767, answered 01.08.2024, Annexure (Ministry of Jal Shakti)",
+  "url": "https://eparlib.nic.in/bitstream/123456789/2978916/1/AU1767_gCw9tc.pdf",
+  "columns": [
+   "district",
+   "wells_analysed",
+   "wells_rise",
+   "wells_fall",
+   "rise_pct",
+   "fall_pct"
+  ],
+  "rows": [
+   [
+    "Punjab",
+    176,
+    61,
+    115,
+    34.66,
+    65.34
+   ],
+   [
+    "Amritsar",
+    6,
+    1,
+    5,
+    16.67,
+    83.33
+   ],
+   [
+    "Barnala",
+    3,
+    0,
+    3,
+    0.0,
+    100.0
+   ],
+   [
+    "Bathinda",
+    16,
+    1,
+    15,
+    6.25,
+    93.75
+   ],
+   [
+    "Faridkot",
+    14,
+    4,
+    10,
+    28.57,
+    71.43
+   ],
+   [
+    "Fatehgarh Sahib",
+    8,
+    4,
+    4,
+    50.0,
+    50.0
+   ],
+   [
+    "Fazilka",
+    10,
+    3,
+    7,
+    30.0,
+    70.0
+   ],
+   [
+    "Firozpur",
+    3,
+    2,
+    1,
+    66.67,
+    33.33
+   ],
+   [
+    "Gurdaspur",
+    11,
+    3,
+    8,
+    27.27,
+    72.73
+   ],
+   [
+    "Hoshiarpur",
+    18,
+    13,
+    5,
+    72.22,
+    27.78
+   ],
+   [
+    "Jalandhar",
+    9,
+    3,
+    6,
+    33.33,
+    66.67
+   ],
+   [
+    "Kapurthala",
+    6,
+    2,
+    4,
+    33.33,
+    66.67
+   ],
+   [
+    "Ludhiana",
+    8,
+    3,
+    5,
+    37.5,
+    62.5
+   ],
+   [
+    "Mansa",
+    3,
+    0,
+    3,
+    0.0,
+    100.0
+   ],
+   [
+    "Moga",
+    5,
+    0,
+    5,
+    0.0,
+    100.0
+   ],
+   [
+    "Muktsar",
+    8,
+    2,
+    6,
+    25.0,
+    75.0
+   ],
+   [
+    "Pathankot",
+    11,
+    4,
+    7,
+    36.36,
+    63.64
+   ],
+   [
+    "Patiala",
+    7,
+    3,
+    4,
+    42.86,
+    57.14
+   ],
+   [
+    "Rupnagar",
+    7,
+    6,
+    1,
+    85.71,
+    14.29
+   ],
+   [
+    "Sangrur",
+    5,
+    0,
+    5,
+    0.0,
+    100.0
+   ],
+   [
+    "SAS Nagar",
+    6,
+    4,
+    2,
+    66.67,
+    33.33
+   ],
+   [
+    "SBS Nagar",
+    4,
+    1,
+    3,
+    25.0,
+    75.0
+   ],
+   [
+    "Tarn Taran",
+    8,
+    2,
+    6,
+    25.0,
+    75.0
+   ]
+  ]
+ }
+}

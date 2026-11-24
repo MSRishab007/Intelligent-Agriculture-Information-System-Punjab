@@ -79,6 +79,8 @@
   --color-ramp-teal-1: #d7f6f9;  --color-ramp-teal-2: #a6ebf2;  --color-ramp-teal-3: #67dce9;  --color-ramp-teal-4: #1cb4c4;  --color-ramp-teal-5: #116e78;
   --color-ramp-olive-1: #eef8d8; --color-ramp-olive-2: #daf0a8; --color-ramp-olive-3: #c1e56c; --color-ramp-olive-4: #90bf22; --color-ramp-olive-5: #587515;
   --color-ramp-blue-1: #d6dffa;  --color-ramp-blue-2: #a3b9f5;  --color-ramp-blue-3: #6388ee;  --color-ramp-blue-4: #1646ca;  --color-ramp-blue-5: #0e2b7c;
+  --color-ramp-rust-1: #fde3d9;  --color-ramp-rust-2: #f9bfa9;  --color-ramp-rust-3: #f2906d;  --color-ramp-rust-4: #c4471f;  --color-ramp-rust-5: #7c2a10;
+  --color-ramp-brown-1: #f4e8dc; --color-ramp-brown-2: #e6ccb2; --color-ramp-brown-3: #cfa47c; --color-ramp-brown-4: #8f5f37; --color-ramp-brown-5: #573519;
   --color-ramp-none: #eef2f6;      /* district with no data */
 
   /* --- Type --- */

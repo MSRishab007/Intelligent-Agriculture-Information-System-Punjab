@@ -6,7 +6,8 @@ Shared access to the unified SQLite store (`db/punjab_agri.db`):
   * `validate_record()` applies the declared rules before a row is written; failing rows are
     quarantined with a reason, never silently dropped,
   * `load_structured_records()` normalises the structured registries (ICRISAT crop and
-    groundwater tables, Agmarknet prices) into `extracted_records`, so the Database source
+    groundwater tables, Agmarknet prices, DES district crop statistics 2020-23 and the CGWB
+    groundwater assessments) into `extracted_records`, so the Database source
     group is queryable and traceable in the same table as the Document, Web and OCR groups.
 
 All of this is fixed code. No model decisions are made here.
@@ -39,7 +40,7 @@ DISTRICT_ALIASES: Dict[str, str] = {
     "sbs nagar": "Shaheed Bhagat Singh Nagar", "nawanshahr": "Shaheed Bhagat Singh Nagar",
     "shahid bhagat singh nagar": "Shaheed Bhagat Singh Nagar",
     "shri mukatsar sahib": "Sri Muktsar Sahib", "muktsar": "Sri Muktsar Sahib", "muktesar": "Sri Muktsar Sahib",
-    "taran taran": "Tarn Taran", "tarntaran": "Tarn Taran", "s.a.s nagar": "Sahibzada Ajit Singh Nagar",
+    "taran taran": "Tarn Taran", "tarntaran": "Tarn Taran", "tarantaran": "Tarn Taran", "s.a.s nagar": "Sahibzada Ajit Singh Nagar",
     "sas nagar": "Sahibzada Ajit Singh Nagar", "mohali": "Sahibzada Ajit Singh Nagar",
     "fatehgarh": "Fatehgarh Sahib", "nawan shahr": "Shaheed Bhagat Singh Nagar", "gurdaspur": "Gurdaspur",
 }
@@ -118,6 +119,10 @@ def connect(db_path: str) -> sqlite3.Connection:
     return conn
 
 
+# Variables whose plausible range differs from their unit's default
+VARIABLE_RANGE = {"GROUNDWATER_STAGE_OF_EXTRACTION": (0, 1000)}  # percent of extractable recharge; Sangrur exceeds 300
+
+
 def validate_record(record: Dict[str, Any]) -> Optional[str]:
     """Return None when the row passes every declared rule, else the reason it fails."""
     for key in MANDATORY:
@@ -134,7 +139,7 @@ def validate_record(record: Dict[str, Any]) -> Optional[str]:
     value = record.get("value")
     if value is None or value != value:  # None or NaN
         return "value is empty but the row is not coded as missing"
-    low, high = PLAUSIBLE_RANGE[record["unit"]]
+    low, high = VARIABLE_RANGE.get(record["variable"], PLAUSIBLE_RANGE[record["unit"]])
     if not low <= float(value) <= high:
         return f"value {value} {record['unit']} is outside the plausible range {low}-{high}"
     return None
@@ -162,6 +167,135 @@ def _number(value: Any) -> Optional[float]:
     except (TypeError, ValueError):
         return None
     return None if number != number else number
+
+
+# DES (Directorate of Economics & Statistics) crop names -> the canonical names used for ICRISAT
+DES_APY_FILE = "des_apy_punjab_2020_2023.xls"
+DES_CROPS: Dict[str, str] = {
+    "Rice": "Rice (Paddy)", "Wheat": "Wheat", "Maize": "Maize", "Barley": "Barley", "Gram": "Gram",
+    "Rapeseed &Mustard": "Rapeseed & Mustard", "Rapeseed & Mustard": "Rapeseed & Mustard", "Cotton(lint)": "Cotton",
+    "Bajra": "Bajra", "Sunflower": "Sunflower", "Groundnut": "Groundnut", "Masoor": "Lentil", "Arhar/Tur": "Arhar",
+    "Sesamum": "Sesamum", "Sugarcane": "Sugarcane", "Moong(Green Gram)": "Moong", "Urad": "Urad",
+    "Guar seed": "Guar seed", "Peas & beans (Pulses)": "Peas & beans", "Small millets": "Small millets",
+    "other oilseeds": "Other oilseeds",
+}
+# Cotton production is reported in bales of 170 kg, not tonnes
+DES_NO_TONNAGE = {"Cotton"}
+CGWB_FILE = "cgwb_punjab_groundwater.json"
+
+
+def _des_number(text: str) -> Optional[float]:
+    text = (text or "").replace(",", "").strip()
+    try:
+        return float(text) if text else None
+    except ValueError:
+        return None
+
+
+def parse_des_apy(path: str) -> List[Dict[str, Any]]:
+    """
+    Parse the DES crop production statistics export ("horizontal crop, vertical year" report).
+    The file is an HTML table (id `apyreport`): row 1 crop names, row 2 seasons, row 3 Area / Production /
+    Yield, then one row per district and crop year (district cells span three rows).
+    """
+    import lxml.html
+
+    with open(path, "rb") as handle:
+        tree = lxml.html.fromstring(handle.read())
+    tables = tree.xpath("//table[@id='apyreport']") or tree.xpath("//table")
+    rows = tables[0].xpath(".//tr")
+    text = lambda cell: " ".join(cell.text_content().split())
+    crops = [text(c) for c in rows[0].xpath("./th|./td")][3:]
+    seasons = [text(c) for c in rows[1].xpath("./th|./td")]
+    out, district = [], None
+    for index, row in enumerate(rows[3:], start=4):
+        cells = [text(c) for c in row.xpath("./th|./td")]
+        while cells and " - " not in cells[0]:
+            head = cells.pop(0)
+            number, _, name = head.partition(". ")
+            if number.isdigit() and name and "punjab" not in name.lower():
+                district = name
+        if not cells or district is None:
+            continue
+        year, values = cells[0].replace(" ", ""), cells[1:]
+        for k, (crop, season) in enumerate(zip(crops, seasons)):
+            area, production, yld = (_des_number(v) for v in values[3 * k:3 * k + 3])
+            if area is None and production is None:
+                continue
+            out.append({"district": district, "year": year, "crop": crop, "season": season, "area_ha": area,
+                        "production_t": production, "yield_t_ha": yld, "row": index, "column": 4 + 3 * k})
+    return out
+
+
+def load_des_apy_records(data_dir: str, run_id: str, agent: str = "structured_api_agent") -> Dict[str, Any]:
+    """Normalise the DES district crop statistics (2020-21 to 2022-23) into unified records."""
+    path = os.path.join(data_dir, DES_APY_FILE)
+    records, skipped = [], []
+    trace = [f"[3d. TOOL INVOCATION] normalise_des_apy(file='data/{DES_APY_FILE}', table='apyreport')"]
+    if not os.path.exists(path):
+        trace.append(f"[4d. TOOL RESULT] data/{DES_APY_FILE} not found; DES rows skipped.")
+        return {"records": records, "skipped": skipped, "trace": trace}
+    for row in parse_des_apy(path):
+        resolved = resolve_district(row["district"])
+        if not resolved:
+            skipped.append({"table": "des_apy", "district_name": row["district"], "error": "district is not in the LGD map"})
+            continue
+        crop = DES_CROPS.get(row["crop"], row["crop"])
+        period = row["year"].split("-")[0]  # "2020-2021" -> "2020", same convention as ICRISAT crop years
+        measures = [("AREA", row["area_ha"], "Hectare", "ha", 1.0)]
+        if crop not in DES_NO_TONNAGE:
+            measures += [("PRODUCTION", row["production_t"], "Tonnes", "tonnes", 1.0),
+                         ("YIELD", row["yield_t_ha"], "Tonne/Hectare", "kg/ha", 1000.0)]
+        for offset, (variable, raw, raw_unit, unit, factor) in enumerate(measures):
+            if raw is None:
+                continue
+            records.append({
+                "source": "DES_APY_District", "source_type": "Database", "agent": agent, "run_id": run_id,
+                "source_locator": f"file=data/{DES_APY_FILE};table=apyreport;row={row['row']};column={row['column'] + offset}",
+                "crop": crop, "variety_or_context": f"DES {row['district']}; season {row['season']}; crop year {row['year']}",
+                "location_lgd": resolved[0], "location_name": resolved[1], "period": period,
+                "variable": variable, "raw_value": repr(raw), "raw_unit": raw_unit,
+                "value": round(raw * factor, 4), "unit": unit,
+            })
+    trace.append(f"[4d. TOOL RESULT] {len(records)} DES area/production/yield cells normalised.")
+    return {"records": records, "skipped": skipped, "trace": trace}
+
+
+def load_cgwb_groundwater_records(data_dir: str, run_id: str, agent: str = "structured_api_agent") -> Dict[str, Any]:
+    """Normalise the official CGWB / Ministry of Jal Shakti groundwater figures into unified records."""
+    import json
+
+    path = os.path.join(data_dir, CGWB_FILE)
+    records, skipped = [], []
+    trace = [f"[3e. TOOL INVOCATION] normalise_cgwb_groundwater(file='data/{CGWB_FILE}')"]
+    if not os.path.exists(path):
+        trace.append(f"[4e. TOOL RESULT] data/{CGWB_FILE} not found; rows skipped.")
+        return {"records": records, "skipped": skipped, "trace": trace}
+    with open(path, encoding="utf-8") as handle:
+        data = json.load(handle)
+    base = {"source": "CGWB_Groundwater_Assessment", "source_type": "Database", "agent": agent, "run_id": run_id,
+            "crop": "ALL_CROPS"}
+    for index, row in enumerate(data.get("state_stage_of_extraction", [])):
+        records.append({**base, "source_locator": f"file=data/{CGWB_FILE};key=state_stage_of_extraction;index={index}",
+                        "variety_or_context": f"{row['source']}; {row['url']}", "location_lgd": PUNJAB_STATE_LGD,
+                        "location_name": "Punjab", "period": str(row["year"]), "variable": "GROUNDWATER_STAGE_OF_EXTRACTION",
+                        "raw_value": repr(row["percent"]), "raw_unit": "%", "value": row["percent"], "unit": "percent"})
+    fluct = data.get("district_water_level_fluctuation") or {}
+    columns = fluct.get("columns", [])
+    for index, values in enumerate(fluct.get("rows", [])):
+        row = dict(zip(columns, values))
+        resolved = resolve_district(row["district"])
+        if not resolved:
+            skipped.append({"table": "cgwb", "district_name": row["district"], "error": "district is not in the LGD map"})
+            continue
+        context = f"{row['wells_fall']} of {row['wells_analysed']} wells fell; {fluct['season']}; {fluct['source']}; {fluct['url']}"
+        for variable, key in (("GROUNDWATER_WELLS_FALLING_PCT", "fall_pct"), ("GROUNDWATER_WELLS_RISING_PCT", "rise_pct")):
+            records.append({**base, "source_locator": f"file=data/{CGWB_FILE};key=district_water_level_fluctuation;row={index};column={key}",
+                            "variety_or_context": context, "location_lgd": resolved[0], "location_name": resolved[1],
+                            "period": str(fluct["year"]), "variable": variable, "raw_value": repr(row[key]), "raw_unit": "% of wells",
+                            "value": float(row[key]), "unit": "percent"})
+    trace.append(f"[4e. TOOL RESULT] {len(records)} CGWB groundwater figures normalised.")
+    return {"records": records, "skipped": skipped, "trace": trace}
 
 
 def load_structured_records(structured_db: str, unified_db: str, run_id: Optional[str] = None) -> Dict[str, Any]:
@@ -258,6 +392,13 @@ def load_structured_records(structured_db: str, unified_db: str, run_id: Optiona
                 })
         trace.append(f"[4c. TOOL RESULT] {len(records) - before} mandi price fields normalised.")
     src.close()
+
+    data_dir = os.path.join(PROJECT_ROOT, "data")
+    for loader in (load_des_apy_records, load_cgwb_groundwater_records):
+        part = loader(data_dir, run_id, agent)
+        trace.extend(part["trace"])
+        records.extend(part["records"])
+        skipped.extend(part["skipped"])
 
     conn = connect(unified_db)
     written, quarantined = upsert_records(conn, records)

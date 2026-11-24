@@ -9,7 +9,7 @@ Question kinds (decided by fixed rules, no model):
   lookup      "What was the MSP of wheat in 2024-25?"
   provenance  "Where does Ludhiana's 2018 wheat production figure come from?"
 
-Measures: crop area / production / yield (ICRISAT for 1997-2019, PAU handbook tables for 2023-24
+Measures: crop area / production / yield (ICRISAT for 1997-2019, DES for 2020-21 to 2022-23, PAU handbook tables for 2023-24
 and 2024-25), groundwater depth, minimum support price, mandi prices, IMD forecasts, and per-acre
 inputs (seed rate, urea, DAP, SSP, MOP) from the handbooks, the PAU portal and the Punjabi bulletin.
 
@@ -66,6 +66,8 @@ GROUNDWATER_VAR = "GROUNDWATER_DEPTH_DUG_WELL_PRE_MONSOON"
 SOURCE_NAMES = {
     "ICRISAT_DLD_Crops": "ICRISAT District Level Database, data/area-production.xlsx",
     "ICRISAT_DLD_Groundwater": "ICRISAT District Level Database, data/groundwater.xlsx",
+    "DES_APY_District": "DES crop production statistics 2020-21 to 2022-23, data/des_apy_punjab_2020_2023.xls",
+    "CGWB_Groundwater_Assessment": "CGWB / Ministry of Jal Shakti groundwater figures, data/cgwb_punjab_groundwater.json",
     "Agmarknet_Daily_Prices": "Agmarknet daily prices, data/agmarknet_punjab_daily.json",
     "PAU_PoP_Rabi_2025_26": "PAU Package of Practices for Rabi Crops 2025-26, data/pp_rabi.pdf",
     "PAU_PoP_Kharif_2026": "PAU Package of Practices for Kharif Crops 2026, data/pp_kharif.pdf",
@@ -160,15 +162,29 @@ def _connect(db_path: str = DEFAULT_DB) -> sqlite3.Connection:
     return conn
 
 
+DES_SOURCE, DES_FIRST_YEAR = "DES_APY_District", 2020
+CROP_FILTER = (f"((source = 'ICRISAT_DLD_Crops' AND CAST(period AS INTEGER) < {DES_FIRST_YEAR}) "
+               f"OR (source = '{DES_SOURCE}' AND CAST(period AS INTEGER) >= {DES_FIRST_YEAR}))")
+
+
 def _crop_source(season: Optional[str], years: List[int]) -> Tuple[str, Optional[str]]:
-    """ICRISAT holds 1997-2019; the PAU handbooks hold district tables for 2023-24 and 2024-25."""
+    """ICRISAT holds 1997-2019, DES holds 2020-21 to 2022-23 (period = first year of the crop year);
+    the PAU handbooks hold district tables for 2023-24 and 2024-25. Without a year, the latest DES year."""
     if season in ("2023-24",):
         return "PAU_PoP_Rabi_2025_26", season
     if season in ("2024-25",):
         return "PAU_PoP_Kharif_2026", season
+    if season and season[:4].isdigit() and int(season[:4]) >= DES_FIRST_YEAR:
+        return DES_SOURCE, season[:4]
     if years:
-        return "ICRISAT_DLD_Crops", str(years[0])
-    return "ICRISAT_DLD_Crops", None
+        return (DES_SOURCE if years[0] >= DES_FIRST_YEAR else "ICRISAT_DLD_Crops"), str(years[0])
+    return DES_SOURCE, None
+
+
+def _when(source: str, period: Any) -> str:
+    """DES periods are crop years: '2022' is shown as '2022-23'."""
+    text = str(period)
+    return f"{text}-{str(int(text) + 1)[2:]}" if source == DES_SOURCE and text.isdigit() else text
 
 
 def _cite(row: sqlite3.Row) -> Dict[str, str]:
@@ -253,8 +269,8 @@ def _rank(conn: sqlite3.Connection, p: Dict[str, Any]) -> Optional[Dict[str, Any
     if p["measure"] == "groundwater":
         word = "shallowest" if p["low"] else "deepest"
     lines = [f"{r['location_name']}: {_fmt(r['value'], p['measure'])} {unit} [{i}]" for i, r in enumerate(rows, start=1)]
-    head = (f"{rows[0]['location_name']} had the {word} {label} in {period}: {_fmt(rows[0]['value'], p['measure'])} {unit} [1]."
-            if len(rows) == 1 else f"The {len(rows)} districts with the {word} {label} in {period}:\n" + "\n".join(lines))
+    head = (f"{rows[0]['location_name']} had the {word} {label} in {_when(source, period)}: {_fmt(rows[0]['value'], p['measure'])} {unit} [1]."
+            if len(rows) == 1 else f"The {len(rows)} districts with the {word} {label} in {_when(source, period)}:\n" + "\n".join(lines))
     return {"answer": head, "rows": [dict(r) for r in rows], "citations": [_cite(r) for r in rows], "sql": sql,
             "period": period}
 
@@ -269,16 +285,19 @@ def _series(conn: sqlite3.Connection, p: Dict[str, Any]) -> Optional[Tuple[str, 
         if not spec:
             return None
         source, variable, crop, label = "ICRISAT_DLD_Crops", p["measure"], p["crop"], _name(p)
+    # Crop series join ICRISAT (to 2019) and DES (from 2020-21); groundwater stays on ICRISAT.
+    where = CROP_FILTER if source == "ICRISAT_DLD_Crops" else "source = ?"
+    args: Tuple[Any, ...] = () if source == "ICRISAT_DLD_Crops" else (source,)
     if lgd:
-        sql = ("SELECT * FROM extracted_records WHERE source = ? AND variable = ? AND crop = ? AND location_lgd = ? "
-               "AND is_missing = 0 ORDER BY period")
-        rows = conn.execute(sql, (source, variable, crop, lgd)).fetchall()
+        sql = (f"SELECT * FROM extracted_records WHERE {where} AND variable = ? AND crop = ? AND location_lgd = ? "
+               "AND is_missing = 0 ORDER BY CAST(period AS INTEGER)")
+        rows = conn.execute(sql, (*args, variable, crop, lgd)).fetchall()
     else:  # state: sum area/production; yield and groundwater are averaged
         agg = "AVG" if variable in ("YIELD", GROUNDWATER_VAR) else "SUM"
         sql = (f"SELECT period, {agg}(value) AS value, MIN(record_id) AS record_id, source, MIN(source_locator) AS source_locator, "
-               "agent, run_id, 'Punjab' AS location_name FROM extracted_records WHERE source = ? AND variable = ? AND crop = ? "
-               "AND is_missing = 0 GROUP BY period ORDER BY period")
-        rows = conn.execute(sql, (source, variable, crop)).fetchall()
+               f"agent, run_id, 'Punjab' AS location_name FROM extracted_records WHERE {where} AND variable = ? AND crop = ? "
+               "AND is_missing = 0 GROUP BY period ORDER BY CAST(period AS INTEGER)")
+        rows = conn.execute(sql, (*args, variable, crop)).fetchall()
     return source, variable, label, sql, rows
 
 
@@ -387,7 +406,7 @@ def _lookup(conn: sqlite3.Connection, p: Dict[str, Any]) -> Optional[Dict[str, A
             return None
         r = rows[0]
         label = "depth to groundwater (dug wells, before the monsoon)" if m == "groundwater" else _name(p)
-        return {"answer": f"{p['district']} {label} in {period}: {_fmt(r['value'], m)} {UNITS[m]} [1].",
+        return {"answer": f"{p['district']} {label} in {_when(source, period)}: {_fmt(r['value'], m)} {UNITS[m]} [1].",
                 "rows": [dict(r)], "citations": [_cite(r)], "sql": sql}
     agg = "AVG" if variable in ("YIELD", GROUNDWATER_VAR) else "SUM"
     sql = (f"SELECT {agg}(value) AS value, COUNT(*) AS n FROM extracted_records WHERE source = ? AND variable = ? AND crop = ? "
@@ -399,7 +418,7 @@ def _lookup(conn: sqlite3.Connection, p: Dict[str, Any]) -> Optional[Dict[str, A
                          "AND is_missing = 0 ORDER BY record_id LIMIT 1", (source, variable, crop, period)).fetchone()
     how = "average" if agg == "AVG" else "sum"
     label = "depth to groundwater" if m == "groundwater" else _name(p)
-    return {"answer": f"Punjab {label} in {period}: {_fmt(total['value'], m)} {UNITS[m]} ({how} over {total['n']} districts) [1].",
+    return {"answer": f"Punjab {label} in {_when(source, period)}: {_fmt(total['value'], m)} {UNITS[m]} ({how} over {total['n']} districts) [1].",
             "rows": [dict(total)], "citations": [_cite(first)], "sql": sql}
 
 

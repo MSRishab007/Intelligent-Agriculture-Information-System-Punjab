@@ -1,12 +1,12 @@
 {
   "summary": {
-    "n": 14,
-    "correct": 14,
+    "n": 16,
+    "correct": 16,
     "accuracy": 1.0,
     "by_type": {
-      "spatial": "4/4",
+      "spatial": "5/5",
       "temporal": "3/3",
-      "aggregate": "1/1",
+      "aggregate": "2/2",
       "lookup": "3/3",
       "lookup (Punjabi source)": "1/1",
       "provenance": "2/2"
@@ -26,7 +26,7 @@
       "source_traced": true,
       "first_citation": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5924;column=WHT_TY",
       "intent": "rank",
-      "seconds": 16.88,
+      "seconds": 15.989,
       "note": ""
     },
     {
@@ -44,7 +44,7 @@
       "source_traced": true,
       "first_citation": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5924;column=RICE_TA",
       "intent": "rank",
-      "seconds": 17.088,
+      "seconds": 15.876,
       "note": ""
     },
     {
@@ -60,7 +60,7 @@
       "source_traced": true,
       "first_citation": "file=data/groundwater.xlsx;sheet=ground-water;row=5741;column=DWEL_PM",
       "intent": "rank",
-      "seconds": 1.202,
+      "seconds": 0.843,
       "note": ""
     },
     {
@@ -76,7 +76,7 @@
       "source_traced": true,
       "first_citation": "pdf_page=174;book_page=166;table=Appendix_IB_District_APY;district=Malerkotla;crop=Rice (Paddy);var=YIELD",
       "intent": "rank",
-      "seconds": 0.136,
+      "seconds": 0.125,
       "note": ""
     },
     {
@@ -93,7 +93,7 @@
       "source_traced": true,
       "first_citation": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5902;column=RICE_TA",
       "intent": "trend",
-      "seconds": 16.64,
+      "seconds": 15.624,
       "note": ""
     },
     {
@@ -110,7 +110,7 @@
       "source_traced": true,
       "first_citation": "file=data/groundwater.xlsx;sheet=ground-water;row=5722;column=DWEL_PM",
       "intent": "trend",
-      "seconds": 1.081,
+      "seconds": 1.19,
       "note": ""
     },
     {
@@ -127,7 +127,7 @@
       "source_traced": true,
       "first_citation": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5810;column=WHT_TY",
       "intent": "trend",
-      "seconds": 17.033,
+      "seconds": 15.574,
       "note": ""
     },
     {
@@ -143,7 +143,7 @@
       "source_traced": true,
       "first_citation": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5694;column=WHT_TQ",
       "intent": "lookup",
-      "seconds": 17.564,
+      "seconds": 15.885,
       "note": ""
     },
     {
@@ -159,7 +159,7 @@
       "source_traced": true,
       "first_citation": "pdf_page=151;book_page=143;table=Appendix_IA_MSP;row=23;year=2024-25",
       "intent": "lookup",
-      "seconds": 0.042,
+      "seconds": 0.038,
       "note": ""
     },
     {
@@ -193,7 +193,7 @@
       "source_traced": true,
       "first_citation": "url=https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Punjab&district=Amritsar&language=English#table=imd-weather-forecast-amritsar;row=2;col=2;date=2026-10-20",
       "intent": "lookup",
-      "seconds": 0.044,
+      "seconds": 0.027,
       "note": ""
     },
     {
@@ -226,7 +226,7 @@
       "source_traced": true,
       "first_citation": "file=data/area-production.xlsx;sheet=all crops-season wise;row=5831;column=WHT_TQ",
       "intent": "provenance",
-      "seconds": 33.612,
+      "seconds": 31.649,
       "note": ""
     },
     {
@@ -242,7 +242,39 @@
       "source_traced": true,
       "first_citation": "pdf_page=151;book_page=143;table=Appendix_IA_MSP;row=7;year=2024-25",
       "intent": "provenance",
-      "seconds": 0.085,
+      "seconds": 0.091,
+      "note": ""
+    },
+    {
+      "id": "Q15",
+      "type": "spatial",
+      "question": "Which district had the highest wheat yield in 2022-23?",
+      "expected": "Sangrur, 5,270 kg/ha (DES)",
+      "expected_values": [
+        5270.0
+      ],
+      "answer": "Sangrur had the highest wheat yield in 2022-23: 5,270 kg/ha [1].",
+      "correct": true,
+      "source_traced": true,
+      "first_citation": "file=data/des_apy_punjab_2020_2023.xls;table=apyreport;row=68;column=30",
+      "intent": "rank",
+      "seconds": 0.095,
+      "note": ""
+    },
+    {
+      "id": "Q16",
+      "type": "aggregate",
+      "question": "What was Punjab's total wheat production in 2021-22?",
+      "expected": "14,871,000 tonnes (sum over 23 districts, DES)",
+      "expected_values": [
+        14871000.0
+      ],
+      "answer": "Punjab wheat production in 2021-22: 14,871,000 tonnes (sum over 23 districts) [1].",
+      "correct": true,
+      "source_traced": true,
+      "first_citation": "file=data/des_apy_punjab_2020_2023.xls;table=apyreport;row=5;column=29",
+      "intent": "lookup",
+      "seconds": 0.09,
       "note": ""
     }
   ]

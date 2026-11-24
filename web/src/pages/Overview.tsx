@@ -122,7 +122,7 @@ export function Overview({ data, onOpenPipeline }: { data: OverviewData; onOpenP
               <Stat label="Logged inputs" value={data.automation.events} sub={`${data.automation.runs.length} runs, ${data.automation.live_failures} live failures`} />
               <Stat label="Automated" value={data.automation.rate === null ? "n/a" : pct(data.automation.rate)} sub={`${data.automation.with_fallback} automatic fallbacks`} />
               <Stat label="Latency per input" value={data.telemetry.latency_sec == null ? "n/a" : `${data.telemetry.latency_sec.toFixed(1)} s`} sub="End-to-end runs" />
-              <Stat label="IMD districts" value={data.corpus.imd_districts} sub="Forecast snapshots" />
+              <Stat label="IMD districts" value={data.corpus.imd_districts} sub="District forecasts" />
             </dl>
           </Card>
         </div>

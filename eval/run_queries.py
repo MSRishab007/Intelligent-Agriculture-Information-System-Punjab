@@ -44,6 +44,28 @@ def _icrisat(path, column):
         yield str(record.get("DISTNAME") or record.get("DTNAME")).strip().title(), int(record["YEAR"]), float(value)
 
 
+def _des(path, crop, measure):
+    """Yield (district, crop year, value) from the DES crop statistics export (an HTML table), read with BeautifulSoup."""
+    from bs4 import BeautifulSoup
+
+    with open(os.path.join(ROOT, path), encoding="utf-8", errors="ignore") as handle:
+        rows = BeautifulSoup(handle.read(), "html.parser").find("table").find_all("tr")
+    crops = [c.get_text(" ", strip=True) for c in rows[0].find_all(["th", "td"])][3:]
+    k = crops.index(crop) * 3 + {"area": 0, "production": 1, "yield": 2}[measure]
+    district = None
+    for row in rows[3:]:
+        cells = [c.get_text(" ", strip=True) for c in row.find_all(["th", "td"])]
+        while cells and " - " not in cells[0]:
+            head = cells.pop(0)
+            if head.split(". ", 1)[0].isdigit() and "punjab" not in head.lower():
+                district = head.split(". ", 1)[1]
+        if not cells or district is None:
+            continue
+        text = cells[1 + k].replace(",", "").strip()
+        if text:
+            yield district, cells[0].replace(" ", ""), float(text)
+
+
 def expected_values(check):
     kind, scale = check["kind"], check.get("scale", 1)
     if kind == "icrisat_rank":
@@ -58,6 +80,12 @@ def expected_values(check):
     if kind == "icrisat_cell":
         return [v * scale for d, y, v in _icrisat(check["file"], check["column"])
                 if d.lower() == check["district"].lower() and y == check["year"]], [check["district"]]
+    if kind == "des_rank":
+        rows = sorted(((v, d) for d, y, v in _des(check["file"], check["crop"], check["measure"]) if y == check["year"]),
+                      reverse=check["order"] == "desc")
+        return [v * scale for v, _ in rows[: check["top"]]], [d for _, d in rows[: check["top"]]]
+    if kind == "des_sum":
+        return [sum(v for d, y, v in _des(check["file"], check["crop"], check["measure"]) if y == check["year"]) * scale], []
     if kind == "pdf_text":
         import pymupdf as fitz
 

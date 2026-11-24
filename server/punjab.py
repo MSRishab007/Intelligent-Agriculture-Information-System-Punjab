@@ -1,8 +1,10 @@
 """
 punjab.py - public statistics for Punjab and its districts, read from the unified store.
 
-Sources shown: ICRISAT district-level crop and groundwater series, Agmarknet prices, the PAU
-Package of Practices, the IMD Agromet district forecasts and the Soil Health Card summary.
+Sources shown: crop area, production and yield from the ICRISAT district-level database (to 2019)
+and the DES crop production statistics (2020-21 to 2022-23); groundwater depth (ICRISAT) and the
+CGWB groundwater assessments; Agmarknet prices; the PAU Package of Practices; the IMD Agromet
+district forecasts; and the Soil Health Card summary.
 
 If db/punjab_agri.db has not been built by `python run.py`, it is restored from the committed dump.
 """
@@ -19,10 +21,15 @@ DB_PATH = ROOT / "db" / "punjab_agri.db"
 DUMP_PATH = ROOT / "db" / "dump" / "punjab_agri_dump.sql"
 STATE_LGD = 3
 CROPS_SOURCE, WATER_SOURCE, PRICE_SOURCE = "ICRISAT_DLD_Crops", "ICRISAT_DLD_Groundwater", "Agmarknet_Daily_Prices"
+DES_SOURCE, DES_FIRST_YEAR = "DES_APY_District", 2020
+CGWB_SOURCE = "CGWB_Groundwater_Assessment"
+# Crop statistics come from ICRISAT up to 2019 and from DES from 2020-21, so each year has one source.
+CROP_FILTER = (f"((source = '{CROPS_SOURCE}' AND CAST(period AS INTEGER) < {DES_FIRST_YEAR}) "
+               f"OR (source = '{DES_SOURCE}' AND CAST(period AS INTEGER) >= {DES_FIRST_YEAR}))")
 WEATHER_SOURCE = "IMD_Agromet_Portal_All_Districts"
 WATER_VARIABLE = "GROUNDWATER_DEPTH_DUG_WELL_PRE_MONSOON"
 HEADLINE_CROPS = ("Wheat", "Rice (Paddy)")
-# ICRISAT reports cotton output in bales, not tonnes, so tonnage and kg/ha are not shown for it.
+# ICRISAT and DES report cotton output in bales, not tonnes, so tonnage and kg/ha are not shown for it.
 NO_TONNAGE = {"Cotton"}
 _lock = threading.Lock()
 
@@ -70,26 +77,38 @@ def _rows(sql: str, params: tuple = ()) -> List[sqlite3.Row]:
 @lru_cache(maxsize=1)
 def meta() -> Dict[str, Any]:
     districts = _rows("SELECT lgd_code, canonical_name FROM lgd_locations WHERE admin_level = 'DISTRICT' ORDER BY canonical_name")
-    with_data = {r[0] for r in _rows("SELECT DISTINCT location_lgd FROM extracted_records WHERE source = ?", (CROPS_SOURCE,))}
-    years = _rows("SELECT MIN(period), MAX(period) FROM extracted_records WHERE source = ?", (CROPS_SOURCE,))[0]
+    with_data = {r[0] for r in _rows(f"SELECT DISTINCT location_lgd FROM extracted_records WHERE {CROP_FILTER}")}
+    years = _rows(f"SELECT MIN(CAST(period AS INTEGER)), MAX(CAST(period AS INTEGER)) FROM extracted_records WHERE {CROP_FILTER}")[0]
+    icrisat_years = _rows("SELECT MIN(period), MAX(period) FROM extracted_records WHERE source = ?", (CROPS_SOURCE,))[0]
+    des_years = _rows("SELECT MIN(period), MAX(period) FROM extracted_records WHERE source = ?", (DES_SOURCE,))[0]
     latest = _rows(
-        "SELECT period FROM extracted_records WHERE source = ? AND variable = 'AREA' AND crop = 'Wheat' AND value > 0 "
-        "GROUP BY period HAVING COUNT(DISTINCT location_lgd) >= 20 ORDER BY period DESC LIMIT 1", (CROPS_SOURCE,))
+        f"SELECT period FROM extracted_records WHERE {CROP_FILTER} AND variable = 'AREA' AND crop = 'Wheat' AND value > 0 "
+        "GROUP BY period HAVING COUNT(DISTINCT location_lgd) >= 20 ORDER BY CAST(period AS INTEGER) DESC LIMIT 1")
+    latest_year = int(latest[0][0]) if latest else int(years[1])
+    # Crops grown in the latest year come first, largest area first; older-only crops (e.g. potato) follow.
     crops = [r[0] for r in _rows(
-        "SELECT crop FROM extracted_records WHERE source = ? AND variable = 'AREA' GROUP BY crop HAVING SUM(value) > 0 "
-        "ORDER BY SUM(value) DESC", (CROPS_SOURCE,))]
+        f"SELECT crop FROM extracted_records WHERE {CROP_FILTER} AND variable = 'AREA' GROUP BY crop HAVING SUM(value) > 0 "
+        "ORDER BY SUM(CASE WHEN period = ? THEN value ELSE 0 END) DESC, SUM(value) DESC", (str(latest_year),))]
     price_date = _rows("SELECT MAX(period) FROM extracted_records WHERE source = ?", (PRICE_SOURCE,))[0][0]
+    forecast = [r[0] for r in _rows("SELECT DISTINCT period FROM extracted_records WHERE source = ? ORDER BY 1", (WEATHER_SOURCE,))]
+    extraction = _extraction()
+    crop_year = lambda y: f"{y}-{str(int(y) + 1)[2:]}"
+    des_span = f"{crop_year(des_years[0])} to {crop_year(des_years[1])}" if des_years[0] else ""
     return {
         "districts": [{"lgd": r[0], "name": r[1], "short": SHORT_NAMES.get(r[1], r[1]), "abbr": ABBR.get(r[1], r[1][:3].upper()), "has_data": r[0] in with_data,
                        "col": TILE_GRID.get(r[1], (0, 0))[0], "row": TILE_GRID.get(r[1], (0, 0))[1]} for r in districts],
-        "first_year": int(years[0]), "last_year": int(years[1]), "latest_year": int(latest[0][0]) if latest else int(years[1]),
-        "crops": crops, "price_date": price_date,
-        "forecast_dates": [r[0] for r in _rows("SELECT DISTINCT period FROM extracted_records WHERE source = ? ORDER BY 1", (WEATHER_SOURCE,))],
+        "first_year": int(years[0]), "last_year": int(years[1]), "latest_year": latest_year,
+        "crops": crops, "price_date": price_date, "forecast_dates": forecast,
         "sources": [
-            {"name": "ICRISAT District Level Database", "covers": f"Crop area, production and yield, {years[0]} to {years[1]}; groundwater depth to 2017",
+            {"name": "DES crop production statistics", "covers": f"District crop area, production and yield, {des_span}",
+             "url": "https://data.desagri.gov.in/"},
+            {"name": "ICRISAT District Level Database", "covers": f"Crop area, production and yield, {icrisat_years[0]} to {icrisat_years[1]}; groundwater depth to 2017",
              "url": "http://data.icrisat.org/dld/"},
-            {"name": "Agmarknet", "covers": f"Mandi prices recorded on {price_date}", "url": "https://agmarknet.gov.in/"},
-            {"name": "IMD Agromet", "covers": "District weather forecasts from the saved bulletin; not a live feed",
+            {"name": "Central Ground Water Board", "covers": "Stage of groundwater extraction, "
+             + ", ".join(e["year"] for e in extraction) + "; district water-level change in monitoring wells, 2023",
+             "url": "https://cgwb.gov.in/"},
+            {"name": "Agmarknet", "covers": f"Mandi prices for {price_date}", "url": "https://agmarknet.gov.in/"},
+            {"name": "IMD Agromet", "covers": f"District weather forecasts, {forecast[0]} to {forecast[-1]}" if forecast else "District weather forecasts",
              "url": "https://mausam.imd.gov.in/"},
             {"name": "Soil Health Card", "covers": "District soil reaction, organic carbon and nutrient status",
              "url": "https://soilhealth.dac.gov.in/"},
@@ -106,8 +125,8 @@ def _where(lgd: Optional[int]) -> tuple:
 def _crop_table(lgd: Optional[int], year: int) -> List[Dict[str, Any]]:
     clause, params = _where(lgd)
     rows = _rows(
-        f"SELECT crop, variable, SUM(value) FROM extracted_records WHERE source = ? AND period = ? "
-        f"AND variable IN ('AREA', 'PRODUCTION') {clause} GROUP BY crop, variable", (CROPS_SOURCE, str(year), *params))
+        f"SELECT crop, variable, SUM(value) FROM extracted_records WHERE {CROP_FILTER} AND period = ? "
+        f"AND variable IN ('AREA', 'PRODUCTION') {clause} GROUP BY crop, variable", (str(year), *params))
     table: Dict[str, Dict[str, float]] = {}
     for crop, variable, total in rows:
         table.setdefault(crop, {})[variable.lower()] = total or 0.0
@@ -126,15 +145,15 @@ def _crop_table(lgd: Optional[int], year: int) -> List[Dict[str, Any]]:
 def _series(lgd: Optional[int], crop: str) -> List[Dict[str, Any]]:
     clause, params = _where(lgd)
     rows = _rows(
-        f"SELECT period, variable, SUM(value) FROM extracted_records WHERE source = ? AND crop = ? "
-        f"AND variable IN ('AREA', 'PRODUCTION') {clause} GROUP BY period, variable ORDER BY period", (CROPS_SOURCE, crop, *params))
+        f"SELECT period, variable, SUM(value) FROM extracted_records WHERE {CROP_FILTER} AND crop = ? "
+        f"AND variable IN ('AREA', 'PRODUCTION') {clause} GROUP BY period, variable ORDER BY period", (crop, *params))
     by_year: Dict[int, Dict[str, float]] = {}
     for period, variable, total in rows:
         by_year.setdefault(int(period), {})[variable.lower()] = total or 0.0
     out = []
     for year, values in sorted(by_year.items()):
         area, production = values.get("area", 0.0), 0.0 if crop in NO_TONNAGE else values.get("production", 0.0)
-        out.append({"year": year, "area_ha": round(area), "production_t": round(production) if production else None,
+        out.append({"year": year, "source": "DES" if year >= DES_FIRST_YEAR else "ICRISAT", "area_ha": round(area), "production_t": round(production) if production else None,
                     "yield_kg_ha": round(production / area * 1000) if area > 0 and production > 0 else None})
     return out
 
@@ -145,6 +164,33 @@ def _groundwater(lgd: Optional[int]) -> List[Dict[str, Any]]:
         f"SELECT period, AVG(value), COUNT(DISTINCT location_lgd) FROM extracted_records WHERE source = ? AND variable = ? "
         f"{clause} GROUP BY period ORDER BY period", (WATER_SOURCE, WATER_VARIABLE, *params))
     return [{"year": int(r[0]), "depth_m": round(r[1], 2), "districts": r[2]} for r in rows]
+
+
+@lru_cache(maxsize=1)
+def _extraction() -> List[Dict[str, Any]]:
+    """State stage of groundwater extraction (annual extraction / extractable resource), one row per assessment."""
+    rows = _rows("SELECT period, value, variety_or_context FROM extracted_records WHERE source = ? "
+                 "AND variable = 'GROUNDWATER_STAGE_OF_EXTRACTION' AND location_lgd = ? ORDER BY period", (CGWB_SOURCE, STATE_LGD))
+    out = []
+    for period, value, context in rows:
+        note, _, url = (context or "").rpartition("; ")
+        out.append({"year": period, "percent": round(value, 2), "source": note, "url": url})
+    return out
+
+
+def _wells(lgd: Optional[int]) -> Optional[Dict[str, Any]]:
+    """Share of CGWB monitoring wells whose water level fell (post-monsoon 2023 against the 2013-22 mean)."""
+    rows = _rows("SELECT period, variable, value, variety_or_context FROM extracted_records WHERE source = ? "
+                 "AND variable IN ('GROUNDWATER_WELLS_FALLING_PCT', 'GROUNDWATER_WELLS_RISING_PCT') AND location_lgd = ?",
+                 (CGWB_SOURCE, lgd or STATE_LGD))
+    if not rows:
+        return None
+    values = {r[1]: r[2] for r in rows}
+    context = rows[0][3] or ""
+    count = context.split(";")[0]
+    return {"year": rows[0][0], "falling_pct": values.get("GROUNDWATER_WELLS_FALLING_PCT"),
+            "rising_pct": values.get("GROUNDWATER_WELLS_RISING_PCT"), "wells": count,
+            "url": context.rpartition("; ")[2]}
 
 
 def _prices(lgd: Optional[int]) -> List[Dict[str, Any]]:
@@ -206,12 +252,18 @@ def _soil(lgd: Optional[int]) -> Optional[Dict[str, Any]]:
             "nitrogen": common("nitrogen"), "phosphorus": common("phosphorus"), "potassium": common("potassium"), "zinc": common("zinc")}
 
 
+def _soil_districts() -> List[Dict[str, Any]]:
+    return [{k: c[k] for k in ("lgd", "district", "year", "ph", "organic_carbon_pct", "nitrogen", "phosphorus", "potassium", "zinc")}
+            for c in sorted(_soil_cards(), key=lambda c: c["district"])]
+
+
 def _map(year: int) -> Dict[str, Dict[str, Optional[float]]]:
     """Per-district values for the tile map, keyed by measure then LGD code."""
-    out: Dict[str, Dict[str, Optional[float]]] = {"wheat_yield": {}, "rice_yield": {}, "cropped_area": {}, "groundwater": {}}
+    out: Dict[str, Dict[str, Optional[float]]] = {"wheat_yield": {}, "rice_yield": {}, "cropped_area": {}, "groundwater": {},
+                                                  "wells_falling": {}, "soil_oc": {}}
     rows = _rows(
-        "SELECT location_lgd, crop, variable, SUM(value) FROM extracted_records WHERE source = ? AND period = ? "
-        "AND variable IN ('AREA', 'PRODUCTION') GROUP BY 1, 2, 3", (CROPS_SOURCE, str(year)))
+        f"SELECT location_lgd, crop, variable, SUM(value) FROM extracted_records WHERE {CROP_FILTER} AND period = ? "
+        "AND variable IN ('AREA', 'PRODUCTION') GROUP BY 1, 2, 3", (str(year),))
     area: Dict[tuple, float] = {}
     production: Dict[tuple, float] = {}
     for lgd, crop, variable, total in rows:
@@ -226,6 +278,12 @@ def _map(year: int) -> Dict[str, Dict[str, Optional[float]]]:
             "WHERE source = ? AND variable = ? GROUP BY 1) latest ON latest.location_lgd = r.location_lgd AND latest.p = r.period "
             "WHERE r.source = ? AND r.variable = ?", (WATER_SOURCE, WATER_VARIABLE, WATER_SOURCE, WATER_VARIABLE)):
         out["groundwater"][str(lgd)] = round(depth, 1)
+    for lgd, pct in _rows("SELECT location_lgd, value FROM extracted_records WHERE source = ? AND variable = 'GROUNDWATER_WELLS_FALLING_PCT' "
+                          "AND location_lgd != ?", (CGWB_SOURCE, STATE_LGD)):
+        out["wells_falling"][str(lgd)] = round(pct, 1)
+    for card in _soil_cards():
+        if card.get("organic_carbon_pct") is not None:
+            out["soil_oc"][str(card["lgd"])] = card["organic_carbon_pct"]
     return out
 
 
@@ -277,8 +335,10 @@ def overview(lgd: Optional[int], crop: str) -> Dict[str, Any]:
     def change(now: Optional[float], before: Optional[float]) -> Optional[float]:
         return round((now - before) / before * 100, 1) if now and before else None
 
+    # Compare area only over crops reported in both years (DES lists more crops than ICRISAT).
+    common = [c for c in by_crop if c in earlier]
     kpis = [{"id": "area", "label": "Area under tracked crops", "value": sum(r["area_ha"] for r in table), "unit": "ha",
-             "change_pct": change(sum(r["area_ha"] for r in table), sum(r["area_ha"] for r in earlier.values())), "year": year}]
+             "change_pct": change(sum(by_crop[c]["area_ha"] for c in common), sum(earlier[c]["area_ha"] for c in common)), "year": year}]
     for crop_name in HEADLINE_CROPS:
         row, old = by_crop.get(crop_name), earlier.get(crop_name)
         label = "Rice" if crop_name.startswith("Rice") else crop_name
@@ -291,10 +351,20 @@ def overview(lgd: Optional[int], crop: str) -> Dict[str, Any]:
         before = next((w for w in water if w["year"] == last["year"] - 10), None)
         kpis.append({"id": "groundwater", "label": "Depth to groundwater", "value": last["depth_m"], "unit": "m",
                      "change_pct": change(last["depth_m"], before and before["depth_m"]), "year": last["year"], "lower_is_better": True})
+    extraction, wells = _extraction(), _wells(lgd)
+    if extraction and not lgd:
+        last, first = extraction[-1], extraction[0]
+        kpis.append({"id": "extraction", "label": "Groundwater drawn vs extractable recharge", "value": last["percent"], "unit": "%",
+                     "change_pct": round(last["percent"] - first["percent"], 1), "change_unit": "points",
+                     "compare": first["year"], "year": int(last["year"]), "lower_is_better": True})
+    if wells:
+        kpis.append({"id": "wells_falling", "label": "Monitoring wells with falling water", "value": wells["falling_pct"], "unit": "%",
+                     "change_pct": None, "year": int(wells["year"]), "lower_is_better": True})
     return {
         "selection": {"lgd": lgd or STATE_LGD, "name": name, "is_state": not lgd},
         "year": year, "compare_year": year - 10, "kpis": kpis, "crop_mix": table,
         "series": {"crop": crop, "points": _series(lgd, crop)},
         "groundwater": water, "prices": _prices(lgd), "map": _map(year) if not lgd else None,
-        "weather": _weather(lgd), "soil": _soil(lgd),
+        "weather": _weather(lgd), "soil": _soil(lgd), "soil_districts": _soil_districts(),
+        "extraction": extraction, "wells": wells,
     }
