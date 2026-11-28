@@ -5,3 +5,7 @@ __pycache__
 db/*.db
 db/chroma_pau_store
 uploads
+# Training checkpoints and backups: not used by the website (~400 MB)
+models/*/checkpoint-*
+db/*.bak
+.env

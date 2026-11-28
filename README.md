@@ -119,6 +119,12 @@ python run.py --simulate-fault
 python run.py --query "What is the recommended seed rate, average yield, and weather advisory for Wheat PBW 872 in Ludhiana?"
 ```
 
+### Hosted website (Render, free)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/MSRishab007/Intelligent-Agriculture-Information-System-Punjab)
+
+`render.yaml` deploys the website from the `Dockerfile` on Render's free plan in lite mode (cited answers, no GPU).
+The free instance sleeps after 15 idle minutes and takes about a minute to wake, and uploads are cleared on restart.
+
 ### Quick start on a fresh clone (website + cited answers)
 ```bash
 python3 -m venv .venv && source .venv/bin/activate

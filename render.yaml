@@ -1,0 +1,25 @@
+# Render Blueprint: deploys the AgriAgent Punjab website (React app + FastAPI) on the free plan.
+# Render dashboard -> New -> Blueprint -> pick this repo, or use the "Deploy to Render" button in the README.
+services:
+  - type: web
+    name: agriagent-punjab
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: AGRI_QUERY_ENGINE
+        value: lite          # cited answers from the knowledge base; no torch or GPU needed
+      - key: AGRI_LLM
+        value: "off"         # set to "openai" with AGRI_LLM_URL / AGRI_LLM_MODEL / AGRI_LLM_API_KEY for written answers
+      - key: DISABLE_LOCAL_LLM
+        value: "1"
+      - key: AGRI_RATE_LIMIT
+        value: "1"
+      - key: AGRI_UPLOAD_MAX_MB
+        value: "200"         # free instances have little disk, and uploads are wiped on restart
+      - key: LANGSMITH_API_KEY
+        sync: false          # optional; Render asks for the value on first deploy

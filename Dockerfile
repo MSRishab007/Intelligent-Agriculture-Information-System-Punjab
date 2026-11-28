@@ -17,4 +17,5 @@ ENV PYTHONUNBUFFERED=1
 ENV AGRI_UPLOAD_DIR=/data/uploads
 VOLUME /data/uploads
 EXPOSE 8000
-CMD ["python", "dashboard.py", "--host", "0.0.0.0", "--port", "8000"]
+# Hosts such as Render, Heroku and Cloud Run pass the port in $PORT; 8000 locally.
+CMD ["sh", "-c", "python dashboard.py --host 0.0.0.0 --port ${PORT:-8000}"]
