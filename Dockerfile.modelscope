@@ -1,0 +1,57 @@
+# AgriAgent Punjab on a ModelScope Docker Studio (free CPU: 2 vCPU / 16 GB).
+# Runs the website and SmolLM3-3B + the PAU QLoRA adapter in one container, on port 7860.
+# scripts/push_to_modelscope.ps1 copies this file to the Studio repo as "Dockerfile".
+# (Render keeps using the root Dockerfile.)
+
+# Base image from ModelScope's registry: Docker Hub is often unreachable from the build servers.
+FROM modelscope-registry.cn-beijing.cr.aliyuncs.com/modelscope-repo/python:3.10
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ \
+    PIP_TRUSTED_HOST=mirrors.aliyun.com
+
+# Tesseract for scanned pages. If the package mirror fails, the site still runs without OCR.
+RUN (sed -i 's@deb.debian.org@mirrors.aliyun.com@g' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true) \
+ && (sed -i 's@deb.debian.org@mirrors.aliyun.com@g' /etc/apt/sources.list 2>/dev/null || true) \
+ && (apt-get update && apt-get install -y --no-install-recommends tesseract-ocr \
+     && rm -rf /var/lib/apt/lists/* \
+     || echo "WARNING: tesseract-ocr not installed; OCR of scanned pages is disabled")
+
+WORKDIR /home/user/app
+
+# CPU-only PyTorch (much smaller than the default CUDA build); falls back to the mirror's default build.
+RUN pip install torch --index-url https://download.pytorch.org/whl/cpu || pip install torch
+
+COPY requirements-dashboard.txt requirements-modelscope.txt ./
+RUN pip install -r requirements-dashboard.txt -r requirements-modelscope.txt
+
+# Node.js comes from PyPI (nodejs-wheel), npm packages from the npmmirror registry.
+COPY web/package.json web/package-lock.json ./web/
+RUN pip install "nodejs-wheel>=22,<25" \
+ && cd web && npm ci --no-audit --no-fund --registry=https://registry.npmmirror.com
+
+COPY ./ /home/user/app
+RUN cd web && npm run build && rm -rf node_modules
+
+# Runtime settings. All of them can be changed in the Studio's Settings -> Environment variables.
+ENV AGRI_QUERY_ENGINE=lite \
+    AGRI_LLM=local \
+    DISABLE_LOCAL_LLM=0 \
+    AGRI_LLM_MODEL=HuggingFaceTB/SmolLM3-3B \
+    AGRI_MODEL_SOURCE=modelscope \
+    AGRI_MODEL_CACHE=/mnt/workspace/models \
+    HF_HOME=/mnt/workspace/hf \
+    MODELSCOPE_CACHE=/mnt/workspace/modelscope \
+    AGRI_LLM_ADAPTER=/home/user/app/models/pau_agri_smollm3_3b_qlora \
+    AGRI_LLM_DTYPE=bfloat16 \
+    AGRI_LLM_THREADS=2 \
+    AGRI_LLM_MAX_TOKENS=200 \
+    AGRI_LLM_WARMUP=1 \
+    AGRI_UPLOAD_DIR=/mnt/workspace/uploads \
+    AGRI_UPLOAD_MAX_MB=1024 \
+    AGRI_RATE_LIMIT=1
+
+EXPOSE 7860
+# /mnt/workspace is ModelScope's persistent disk (runtime only): the 6 GB model is downloaded once and kept.
+CMD ["sh", "-c", "mkdir -p /mnt/workspace/uploads /mnt/workspace/models 2>/dev/null; exec python dashboard.py --host 0.0.0.0 --port 7860"]

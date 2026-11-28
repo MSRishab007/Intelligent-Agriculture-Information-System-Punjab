@@ -1,0 +1,8 @@
+# Extra packages for the ModelScope Studio deployment (Dockerfile.modelscope), on top of
+# requirements-dashboard.txt. torch is installed separately (CPU build) in the Dockerfile.
+transformers>=4.53     # SmolLM3 support
+peft>=0.13             # loads the PAU QLoRA adapter
+accelerate>=1.0
+safetensors>=0.4
+sentencepiece>=0.2
+modelscope>=1.20       # downloads the base model from ModelScope instead of huggingface.co

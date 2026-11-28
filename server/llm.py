@@ -98,6 +98,26 @@ def build_messages(question: str, context: List[Dict[str, Any]], computed: str =
 # ---------------------------------------------------------------------------
 # Local model (transformers)
 # ---------------------------------------------------------------------------
+def _resolve_model_path(name: str) -> str:
+    """Return a local folder for the model when AGRI_MODEL_SOURCE=modelscope, otherwise the name unchanged.
+
+    Hosts inside mainland China (e.g. ModelScope Studios) often cannot reach huggingface.co, so the weights
+    are fetched from ModelScope (AGRI_MODELSCOPE_ID, default the same id) into AGRI_MODEL_CACHE.
+    """
+    if os.path.isdir(name) or os.environ.get("AGRI_MODEL_SOURCE", "hf").strip().lower() != "modelscope":
+        return name
+    model_id = os.environ.get("AGRI_MODELSCOPE_ID") or name
+    try:
+        from modelscope import snapshot_download
+
+        print(f"[llm] downloading {model_id} from ModelScope (first start only)", flush=True)
+        return snapshot_download(model_id, cache_dir=os.environ.get("AGRI_MODEL_CACHE") or None)
+    except Exception as error:  # noqa: BLE001
+        print(f"[llm] ModelScope download of {model_id} failed ({type(error).__name__}: {error}); "
+              f"trying Hugging Face", flush=True)
+        return name
+
+
 def _load_local() -> None:
     global _model, _tokenizer, _load_error
     if _model is not None:
@@ -105,10 +125,17 @@ def _load_local() -> None:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    name = model_name()
     cuda = torch.cuda.is_available()
     dtype = (torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16) if cuda else torch.float32
+    forced = os.environ.get("AGRI_LLM_DTYPE", "").strip().lower()  # e.g. bfloat16 halves CPU memory (3B: ~6 GB instead of ~12 GB)
+    if forced in ("bfloat16", "float16", "float32"):
+        dtype = getattr(torch, forced)
+    threads = os.environ.get("AGRI_LLM_THREADS")  # containers often report the host's cores, not their CPU quota
+    if threads and threads.isdigit() and not cuda:
+        torch.set_num_threads(int(threads))
     try:
+        name = _resolve_model_path(model_name())
+        print(f"[llm] loading {name} ({dtype}, {'cuda' if cuda else 'cpu'})", flush=True)
         _tokenizer = AutoTokenizer.from_pretrained(name)
         kwargs: Dict[str, Any] = {"dtype": dtype}
         if cuda:
@@ -119,7 +146,11 @@ def _load_local() -> None:
             from peft import PeftModel
 
             model = PeftModel.from_pretrained(model, adapter)
+            if os.environ.get("AGRI_LLM_MERGE_ADAPTER", "1") == "1":
+                model = model.merge_and_unload()  # fold the LoRA weights in: same output, faster on CPU
+            print(f"[llm] adapter loaded from {adapter}", flush=True)
         model.eval()
+        print("[llm] model ready", flush=True)
         _model = model
         _load_error = None
     except Exception as error:  # noqa: BLE001
@@ -170,7 +201,8 @@ def _stream_openai(messages: List[Dict[str, str]], stop: threading.Event) -> Ite
     url = os.environ.get("AGRI_LLM_URL", "http://localhost:11434/v1").rstrip("/") + "/chat/completions"
     body = json.dumps({"model": model_name(), "messages": messages, "stream": True, "temperature": 0.1,
                        "max_tokens": MAX_NEW_TOKENS}).encode("utf-8")
-    headers = {"Content-Type": "application/json"}
+    # Some hosted APIs sit behind Cloudflare, which rejects Python's default user agent.
+    headers = {"Content-Type": "application/json", "User-Agent": "AgriAgent-Punjab/1.0"}
     if os.environ.get("AGRI_LLM_API_KEY"):
         headers["Authorization"] = f"Bearer {os.environ['AGRI_LLM_API_KEY']}"
     request = urllib.request.Request(url, data=body, headers=headers, method="POST")
