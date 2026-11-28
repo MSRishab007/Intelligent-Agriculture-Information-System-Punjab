@@ -1,0 +1,45 @@
+{
+  "case_id": "ocr_case_001",
+  "agent": "ocr_vocabulary_agent",
+  "source_group": "OCR_Document",
+  "checked_by": "transcribed by reading the recognised Punjabi text (LLM-assisted; human spot check pending)",
+  "checked_by_human": false,
+  "reference_fields": [
+    {
+      "crop": "Moong",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "SEED_RATE",
+      "value": 15.0,
+      "unit": "kg/acre",
+      "raw_value": "15",
+      "evidence": "ਐੱਸ ਐੱਮ ਐੱਲ 668 ਲਈ 15 ਕਿਲੋ",
+      "source_locator": "file=3_p.pdf;page=17"
+    },
+    {
+      "crop": "Moong",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "SEED_RATE",
+      "value": 12.0,
+      "unit": "kg/acre",
+      "raw_value": "12",
+      "evidence": "ਐੱਸ ਐੱਮ ਐੱਲ 832 ਲਈ 12 ਕਿਲੋ ਬੀਜ ਪ੍ਰਤੀ ਏਕੜ",
+      "source_locator": "file=3_p.pdf;page=17"
+    },
+    {
+      "crop": "Mash",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "SEED_RATE",
+      "value": 20.0,
+      "unit": "kg/acre",
+      "raw_value": "20",
+      "evidence": "ਮਾਂਹ ਲਈ 20 ਕਿਲੋ ਬੀਜ ਪ੍ਰਤੀ ਏਕੜ",
+      "source_locator": "file=3_p.pdf;page=17"
+    }
+  ]
+}

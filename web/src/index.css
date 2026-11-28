@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+@import "@fontsource-variable/noto-sans-gurmukhi/index.css";
+
+/* ==========================================================================
+   DESIGN TOKENS - the single place to change the look of the dashboard.
+   Components use only these tokens (bg-surface, text-ink, rounded-md ...).
+   `npm run check:tokens` fails the build if a raw colour appears elsewhere.
+   `npm run check:contrast` verifies the WCAG AA pairs listed in that script.
+
+   Direction: light, airy blue with one strong accent (cobalt).
+   Around it: one colour per crop (gold wheat, teal rice, plum cotton ...), orange for weather,
+   brown for soil, olive for land, and a single-hue ramp per measure on the district tile map.
+   Green is reserved for success / pay, amber for warnings, red for danger.
+   Flat colour only - no decorative gradients.
+   ========================================================================== */
+@theme {
+  /* --- Colour: wipe Tailwind's default palette so only tokens exist --- */
+  --color-*: initial;
+
+  --color-bg: #edf3f9;            /* page: pale sky */
+  --color-surface: #ffffff;       /* cards, rail, sheets */
+  --color-surface-sunk: #f4f8fc;  /* inset wells, table headers, tracks */
+  --color-ink: #0e2238;           /* primary text: deep navy */
+  --color-muted: #48607a;         /* secondary text */
+  --color-line: #d3dfeb;          /* hairlines, borders */
+  --color-line-strong: #6f87a0;   /* control borders, chart ticks (3:1 on surface) */
+
+  --color-accent: #1746d1;        /* the one strong accent: cobalt */
+  --color-accent-ink: #ffffff;    /* text on accent */
+  --color-accent-soft: #e2eafc;   /* accent tint for selected states */
+  --color-accent-strong: #0f33a3; /* hover / pressed, text on accent-soft */
+
+  --color-pay: #0a7641;           /* swipe-to-pay and other confirming actions */
+  --color-success: #0a7641;       /* same green by design */
+  --color-success-soft: #dcf2e5;
+  --color-warn: #8a5200;
+  --color-warn-soft: #fbeccb;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbe3e1;
+  --color-on-status: #ffffff;     /* text on solid success / danger fills */
+
+  --color-ai: #6a35c9;            /* model-written text: violet, kept apart from quoted answers */
+  --color-ai-soft: #f1ebfd;
+  --color-ai-strong: #4e2199;     /* text on ai-soft */
+  --color-series-base: #0e97b5;   /* chart series 1: baseline (cyan) */
+  --color-series-adapter: #1746d1;/* chart series 2: adapter (accent) */
+  --color-scrim: rgb(14 34 56 / 0.45);
+
+  /* --- Crop identity: a crop keeps its colour wherever it appears (bars, trends, tiles) ---
+     Order is fixed and validated for colour-blind separation: wheat, rice, cotton, mustard, barley, maize. */
+  --color-crop-wheat: #b4740e;    --color-crop-wheat-soft: #fbefd3;
+  --color-crop-rice: #008c9e;     --color-crop-rice-soft: #d7f0f1;
+  --color-crop-cotton: #8f2d77;   --color-crop-cotton-soft: #f7e1f0;
+  --color-crop-mustard: #6f8208;  --color-crop-mustard-soft: #eef3cd;
+  --color-crop-barley: #5a3ec8;   --color-crop-barley-soft: #e9e4fb;
+  --color-crop-maize: #d24a0c;    --color-crop-maize-soft: #ffe5d6;
+  --color-crop-other: #6f87a0;    --color-crop-other-soft: #eef2f6;
+
+  /* --- Topics --- */
+  --color-land: #6f8208;          --color-land-soft: #eef3cd;     /* cropped area */
+  --color-weather: #c4500a;       --color-weather-soft: #ffe7d6;  /* forecast */
+  --color-soil: #7b4a2d;          --color-soil-soft: #f2e3d7;     /* soil health */
+  /* water (groundwater, rain) uses --color-accent and --color-accent-soft */
+
+  /* --- Hero and footer bands --- */
+  --color-hero: #10307f;          /* deep cobalt band behind the page title */
+  --color-hero-ink: #ffffff;
+  --color-hero-muted: #cfdaf8;    /* secondary text on the hero */
+  --color-hero-line: #4763b5;     /* hairlines and field borders on the hero */
+  --color-footer: #0e2238;
+  --color-footer-ink: #dbe6f3;
+  --color-footer-link: #a9c1ff;
+
+  /* --- Tile map ramps: one hue per measure, light (low) to dark (high).
+         Ink text on steps 1-4 (1-3 for blue), white on the darkest. --- */
+  --color-ramp-gold-1: #fdefd3;  --color-ramp-gold-2: #fadb9e;  --color-ramp-gold-3: #f6c25a;  --color-ramp-gold-4: #d5920b;  --color-ramp-gold-5: #835a07;
+  --color-ramp-teal-1: #d7f6f9;  --color-ramp-teal-2: #a6ebf2;  --color-ramp-teal-3: #67dce9;  --color-ramp-teal-4: #1cb4c4;  --color-ramp-teal-5: #116e78;
+  --color-ramp-olive-1: #eef8d8; --color-ramp-olive-2: #daf0a8; --color-ramp-olive-3: #c1e56c; --color-ramp-olive-4: #90bf22; --color-ramp-olive-5: #587515;
+  --color-ramp-blue-1: #d6dffa;  --color-ramp-blue-2: #a3b9f5;  --color-ramp-blue-3: #6388ee;  --color-ramp-blue-4: #1646ca;  --color-ramp-blue-5: #0e2b7c;
+  --color-ramp-rust-1: #fde3d9;  --color-ramp-rust-2: #f9bfa9;  --color-ramp-rust-3: #f2906d;  --color-ramp-rust-4: #c4471f;  --color-ramp-rust-5: #7c2a10;
+  --color-ramp-brown-1: #f4e8dc; --color-ramp-brown-2: #e6ccb2; --color-ramp-brown-3: #cfa47c; --color-ramp-brown-4: #8f5f37; --color-ramp-brown-5: #573519;
+  --color-ramp-none: #eef2f6;      /* district with no data */
+
+  /* --- Type --- */
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-gurmukhi: "Noto Sans Gurmukhi Variable", "Instrument Sans Variable", sans-serif;
+
+  --text-xs: 0.75rem;     --text-xs--line-height: 1.1rem;
+  --text-sm: 0.875rem;    --text-sm--line-height: 1.3rem;
+  --text-base: 1rem;      --text-base--line-height: 1.55rem;
+  --text-lg: 1.125rem;    --text-lg--line-height: 1.6rem;
+  --text-xl: 1.375rem;    --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem;    --text-2xl--line-height: 2.1rem;
+  --text-3xl: 2.5rem;     --text-3xl--line-height: 2.6rem;
+  --text-4xl: 3.5rem;     --text-4xl--line-height: 3.4rem;
+
+  /* --- Spacing: every p-*, gap-*, w-* utility is a multiple of this unit --- */
+  --spacing: 0.25rem;
+
+  /* --- Radius --- */
+  --radius-*: initial;
+  --radius-sm: 0.375rem;   /* chips, inputs inside cards */
+  --radius-md: 0.625rem;   /* buttons, fields */
+  --radius-lg: 1rem;       /* cards */
+  --radius-xl: 1.5rem;     /* hero, sheets */
+  --radius-pill: 999px;
+
+  /* --- Shadow --- */
+  --shadow-*: initial;
+  --shadow-card: 0 1px 2px rgb(14 34 56 / 0.05), 0 8px 24px -12px rgb(14 34 56 / 0.12);
+  --shadow-raised: 0 2px 4px rgb(14 34 56 / 0.06), 0 16px 40px -16px rgb(14 34 56 / 0.25);
+  --shadow-focus: 0 0 0 3px rgb(23 70 209 / 0.3);
+
+  /* --- Motion --- */
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 700ms;
+
+  --animate-caret: caret 1s steps(2, start) infinite;
+  --animate-rise: rise var(--dur-base) var(--ease-out) both;
+  --animate-grow: grow var(--dur-slow) var(--ease-out) both;
+
+  /* --- Layout --- */
+  --breakpoint-lg: 64rem;   /* phone/tablet layout below, desktop rail above */
+  --breakpoint-xl: 80rem;
+}
+
+@keyframes caret { to { visibility: hidden; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes grow { from { transform: scaleX(0); } }
+
+@layer base {
+  html { color-scheme: light; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.015em; }
+  :lang(pa) { font-family: var(--font-gurmukhi); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  ::selection { background: var(--color-accent-soft); color: var(--color-ink); }
+  button, [role="tab"], a { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@utility tabular { font-variant-numeric: tabular-nums; }
+@utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }

@@ -1,0 +1,76 @@
+{
+  "case_id": "doc_case_005",
+  "pdf_file": "data/pp_rabi.pdf",
+  "pdf_page": 42,
+  "source": "PAU_PoP_Rabi_2025_26",
+  "input_sha256": "35ae1bff668a9ffd0e21f812b39bd2c240f18bf101185581c6c5a72b340178b7",
+  "checked_by_human": true,
+  "reference_fields": [
+    {
+      "crop": "Gram",
+      "variety_or_context": "PBG 10 (2023)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2025-26",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "8.6",
+      "raw_unit": "quintal/acre",
+      "value": 2125.1,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=42;book_page=34;section=Improved_Varieties;variety=PBG 10"
+    },
+    {
+      "crop": "Gram",
+      "variety_or_context": "PBG 8 (2020)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2025-26",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "8.4",
+      "raw_unit": "quintal/acre",
+      "value": 2075.68,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=42;book_page=34;section=Improved_Varieties;variety=PBG 8"
+    },
+    {
+      "crop": "Gram",
+      "variety_or_context": "PBG 7 (2014)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2025-26",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "8.0",
+      "raw_unit": "quintal/acre",
+      "value": 1976.84,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=42;book_page=34;section=Improved_Varieties;variety=PBG 7"
+    },
+    {
+      "crop": "Gram",
+      "variety_or_context": "PBG 5 (2003)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2025-26",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "6.8",
+      "raw_unit": "quintal/acre",
+      "value": 1680.31,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=42;book_page=34;section=Improved_Varieties;variety=PBG 5"
+    },
+    {
+      "crop": "Gram",
+      "variety_or_context": "GPF 2 (1994)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2025-26",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "7.6",
+      "raw_unit": "quintal/acre",
+      "value": 1878.0,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=42;book_page=34;section=Improved_Varieties;variety=GPF 2"
+    }
+  ],
+  "coverage": "full"
+}

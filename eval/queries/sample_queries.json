@@ -1,0 +1,233 @@
+{
+ "description": "Twelve sample questions with expected answers. Expected values are recomputed from the raw source files by eval/run_queries.py (openpyxl for the ICRISAT workbooks, json for Agmarknet, BeautifulSoup for IMD pages, PyMuPDF for PAU handbook pages) and never read from db/punjab_agri.db. The Punjabi bulletin values come from the hand transcription in eval/reference/.",
+ "queries": [
+  {
+   "id": "Q01",
+   "type": "spatial",
+   "question": "Which district had the highest wheat yield in 2019?",
+   "check": {
+    "kind": "icrisat_rank",
+    "file": "data/area-production.xlsx",
+    "column": "WHT_TY",
+    "year": 2019,
+    "top": 1,
+    "order": "desc"
+   },
+   "expected": "Sangrur, 5,766 kg/ha"
+  },
+  {
+   "id": "Q02",
+   "type": "spatial",
+   "question": "Which 3 districts had the largest rice area in 2019?",
+   "check": {
+    "kind": "icrisat_rank",
+    "file": "data/area-production.xlsx",
+    "column": "RICE_TA",
+    "year": 2019,
+    "top": 3,
+    "order": "desc",
+    "scale": 1000
+   },
+   "expected": "Sangrur 289,000 ha; Ludhiana 259,000 ha; Patiala 235,000 ha"
+  },
+  {
+   "id": "Q03",
+   "type": "spatial",
+   "question": "Which district had the deepest groundwater in 2017?",
+   "check": {
+    "kind": "icrisat_rank",
+    "file": "data/groundwater.xlsx",
+    "column": "DWEL_PM",
+    "year": 2017,
+    "top": 1,
+    "order": "desc"
+   },
+   "expected": "Sangrur, 37.7 m below ground (dug wells, pre-monsoon)"
+  },
+  {
+   "id": "Q04",
+   "type": "spatial",
+   "question": "Which district had the highest rice yield in 2024-25?",
+   "check": {
+    "kind": "pdf_text",
+    "file": "data/pp_kharif.pdf",
+    "page": 174,
+    "contains": [
+     "Malerkotla",
+     "8026"
+    ]
+   },
+   "expected": "Malerkotla, 8,026 kg/ha (PAU Kharif handbook, Appendix I-B)"
+  },
+  {
+   "id": "Q05",
+   "type": "temporal",
+   "question": "How did rice area in Sangrur change between 1997 and 2019?",
+   "check": {
+    "kind": "icrisat_change",
+    "file": "data/area-production.xlsx",
+    "column": "RICE_TA",
+    "district": "Sangrur",
+    "from": 1997,
+    "to": 2019,
+    "scale": 1000
+   },
+   "expected": "333,000 ha (1997) to 289,000 ha (2019), -44,000 ha (-13%)"
+  },
+  {
+   "id": "Q06",
+   "type": "temporal",
+   "question": "How did the depth to groundwater in Sangrur change between 1998 and 2017?",
+   "check": {
+    "kind": "icrisat_change",
+    "file": "data/groundwater.xlsx",
+    "column": "DWEL_PM",
+    "district": "Sangrur",
+    "from": 1998,
+    "to": 2017
+   },
+   "expected": "8.6 m (1998) to 37.7 m (2017), +29.2 m"
+  },
+  {
+   "id": "Q07",
+   "type": "temporal",
+   "question": "How did wheat yield in Ludhiana change between 1997 and 2019?",
+   "check": {
+    "kind": "icrisat_change",
+    "file": "data/area-production.xlsx",
+    "column": "WHT_TY",
+    "district": "Ludhiana",
+    "from": 1997,
+    "to": 2019
+   },
+   "expected": "computed from the workbook"
+  },
+  {
+   "id": "Q08",
+   "type": "aggregate",
+   "question": "What was Punjab's total wheat production in 2019?",
+   "check": {
+    "kind": "icrisat_sum",
+    "file": "data/area-production.xlsx",
+    "column": "WHT_TQ",
+    "year": 2019,
+    "scale": 1000
+   },
+   "expected": "17,619,000 tonnes (sum over 22 districts)"
+  },
+  {
+   "id": "Q09",
+   "type": "lookup",
+   "question": "What was the MSP of wheat in 2024-25?",
+   "check": {
+    "kind": "pdf_text",
+    "file": "data/pp_rabi.pdf",
+    "page": 151,
+    "contains": [
+     "2425"
+    ]
+   },
+   "expected": "₹2,425 per quintal"
+  },
+  {
+   "id": "Q10",
+   "type": "lookup",
+   "question": "What is the modal price of tomato in Ludhiana?",
+   "check": {
+    "kind": "agmarknet",
+    "file": "data/agmarknet_punjab_daily.json",
+    "commodity": "Tomato",
+    "district": "Ludhiana"
+   },
+   "expected": "₹2,500 per quintal at Machhiwara APMC on 2026-10-16"
+  },
+  {
+   "id": "Q11",
+   "type": "lookup",
+   "question": "What is the maximum temperature forecast for Amritsar?",
+   "check": {
+    "kind": "html_text",
+    "file": "data/html_snapshots/imd_districts/imd_amritsar.html",
+    "contains": [
+     "30.0",
+     "29.5",
+     "30.5"
+    ]
+   },
+   "expected": "30.0 / 29.5 / 30.5 °C for 2026-10-20..22"
+  },
+  {
+   "id": "Q12",
+   "type": "lookup (Punjabi source)",
+   "question": "How much urea does the Changi Kheti bulletin recommend for cotton?",
+   "check": {
+    "kind": "values",
+    "values": [
+     33,
+     45
+    ],
+    "note": "hand transcription of 3_p.pdf page 29 (eval/reference/ocr_case_*.json)"
+   },
+   "expected": "33 and 45 kg urea per acre"
+  },
+  {
+   "id": "Q13",
+   "type": "provenance",
+   "question": "Where does Ludhiana's 2018 wheat production figure come from?",
+   "check": {
+    "kind": "icrisat_cell",
+    "file": "data/area-production.xlsx",
+    "column": "WHT_TQ",
+    "district": "Ludhiana",
+    "year": 2018,
+    "scale": 1000,
+    "locator": "row=5831;column=WHT_TQ"
+   },
+   "expected": "1,288,000 t; data/area-production.xlsx sheet 'all crops-season wise', row 5831, column WHT_TQ"
+  },
+  {
+   "id": "Q14",
+   "type": "provenance",
+   "question": "Which page does the MSP of paddy in 2024-25 come from?",
+   "check": {
+    "kind": "pdf_text",
+    "file": "data/pp_rabi.pdf",
+    "page": 151,
+    "contains": [
+     "2300"
+    ],
+    "locator": "pdf_page=151"
+   },
+   "expected": "₹2,300 (common), ₹2,320 (grade A); pp_rabi.pdf page 151, Appendix I-A"
+  },
+  {
+   "id": "Q15",
+   "type": "spatial",
+   "question": "Which district had the highest wheat yield in 2022-23?",
+   "check": {
+    "kind": "des_rank",
+    "file": "data/des_apy_punjab_2020_2023.xls",
+    "crop": "Wheat",
+    "measure": "yield",
+    "year": "2022-2023",
+    "top": 1,
+    "order": "desc",
+    "scale": 1000
+   },
+   "expected": "Sangrur, 5,270 kg/ha (DES)"
+  },
+  {
+   "id": "Q16",
+   "type": "aggregate",
+   "question": "What was Punjab's total wheat production in 2021-22?",
+   "check": {
+    "kind": "des_sum",
+    "file": "data/des_apy_punjab_2020_2023.xls",
+    "crop": "Wheat",
+    "measure": "production",
+    "year": "2021-2022"
+   },
+   "expected": "14,871,000 tonnes (sum over 23 districts, DES)"
+  }
+ ]
+}

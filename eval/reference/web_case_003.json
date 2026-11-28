@@ -1,0 +1,129 @@
+{
+  "case_id": "web_case_003",
+  "agent": "web_scraper_agent",
+  "source_group": "Web",
+  "checked_by": "independent BeautifulSoup parse of the forecast table",
+  "checked_by_human": false,
+  "reference_fields": [
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 28,
+      "period": "2026-10-20",
+      "variable": "RAINFALL_FORECAST",
+      "value": 0.0,
+      "unit": "mm",
+      "raw_value": "0.0",
+      "source_locator": "table=imd-weather-forecast-bathinda;row=1;col=2"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 28,
+      "period": "2026-10-21",
+      "variable": "RAINFALL_FORECAST",
+      "value": 1.2,
+      "unit": "mm",
+      "raw_value": "1.2",
+      "source_locator": "table=imd-weather-forecast-bathinda;row=1;col=3"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 28,
+      "period": "2026-10-22",
+      "variable": "RAINFALL_FORECAST",
+      "value": 0.0,
+      "unit": "mm",
+      "raw_value": "0.0",
+      "source_locator": "table=imd-weather-forecast-bathinda;row=1;col=4"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 28,
+      "period": "2026-10-20",
+      "variable": "TEMP_MAX_FORECAST",
+      "value": 30.8,
+      "unit": "celsius",
+      "raw_value": "30.8",
+      "source_locator": "table=imd-weather-forecast-bathinda;row=2;col=2"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 28,
+      "period": "2026-10-21",
+      "variable": "TEMP_MAX_FORECAST",
+      "value": 30.3,
+      "unit": "celsius",
+      "raw_value": "30.3",
+      "source_locator": "table=imd-weather-forecast-bathinda;row=2;col=3"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 28,
+      "period": "2026-10-22",
+      "variable": "TEMP_MAX_FORECAST",
+      "value": 31.3,
+      "unit": "celsius",
+      "raw_value": "31.3",
+      "source_locator": "table=imd-weather-forecast-bathinda;row=2;col=4"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 28,
+      "period": "2026-10-20",
+      "variable": "TEMP_MIN_FORECAST",
+      "value": 14.6,
+      "unit": "celsius",
+      "raw_value": "14.6",
+      "source_locator": "table=imd-weather-forecast-bathinda;row=3;col=2"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 28,
+      "period": "2026-10-21",
+      "variable": "TEMP_MIN_FORECAST",
+      "value": 14.1,
+      "unit": "celsius",
+      "raw_value": "14.1",
+      "source_locator": "table=imd-weather-forecast-bathinda;row=3;col=3"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 28,
+      "period": "2026-10-22",
+      "variable": "TEMP_MIN_FORECAST",
+      "value": 14.6,
+      "unit": "celsius",
+      "raw_value": "14.6",
+      "source_locator": "table=imd-weather-forecast-bathinda;row=3;col=4"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 28,
+      "period": "2026-10-20",
+      "variable": "RELATIVE_HUMIDITY_MAX",
+      "value": 66.0,
+      "unit": "percent",
+      "raw_value": "66",
+      "source_locator": "table=imd-weather-forecast-bathinda;row=4;col=2"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 28,
+      "period": "2026-10-21",
+      "variable": "RELATIVE_HUMIDITY_MAX",
+      "value": 70.0,
+      "unit": "percent",
+      "raw_value": "70",
+      "source_locator": "table=imd-weather-forecast-bathinda;row=4;col=3"
+    },
+    {
+      "crop": "ALL_CROPS",
+      "location_lgd": 28,
+      "period": "2026-10-22",
+      "variable": "RELATIVE_HUMIDITY_MAX",
+      "value": 64.0,
+      "unit": "percent",
+      "raw_value": "64",
+      "source_locator": "table=imd-weather-forecast-bathinda;row=4;col=4"
+    }
+  ]
+}

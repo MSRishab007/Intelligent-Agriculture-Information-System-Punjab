@@ -1,0 +1,7 @@
+{
+  "case_id": "web_case_002",
+  "agent": "web_scraper_agent",
+  "source_group": "Web",
+  "input": "data/html_snapshots/imd_districts/imd_barnala.html",
+  "sha256": "f231bbcc47b4d76eef3288e9c8c5e25600ff33d063e693353b1897654dc957c1"
+}

@@ -1,0 +1,7 @@
+{
+  "case_id": "web_case_001",
+  "agent": "web_scraper_agent",
+  "source_group": "Web",
+  "input": "data/html_snapshots/imd_districts/imd_amritsar.html",
+  "sha256": "08cbf229df89475988aca6ad4d447930e2441479665de5cd15e66eb5fda904c4"
+}

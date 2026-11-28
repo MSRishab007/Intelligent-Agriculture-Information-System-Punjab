@@ -1,0 +1,81 @@
+{
+  "case_id": "ocr_case_003",
+  "agent": "ocr_vocabulary_agent",
+  "source_group": "OCR_Document",
+  "checked_by": "transcribed by reading the recognised Punjabi text (LLM-assisted; human spot check pending)",
+  "checked_by_human": false,
+  "reference_fields": [
+    {
+      "crop": "Sugarcane",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "UREA_DOSE",
+      "value": 65.0,
+      "unit": "kg/acre",
+      "raw_value": "65",
+      "evidence": "ਮੋਢੀ ਫ਼ਸਲ ਨੂੰ 65 ਕਿੱਲੋ ਯੂਰੀਆ ਪ੍ਰਤੀ ਏਕੜ",
+      "source_locator": "file=3_p.pdf;page=29"
+    },
+    {
+      "crop": "Cotton",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "SSP_DOSE",
+      "value": 75.0,
+      "unit": "kg/acre",
+      "raw_value": "75",
+      "evidence": "ਬਿਜਾਈ ਵੇਲੇ 75 ਕਿੱਲੋ ਸਿੰਗਲ ਸੁਪਰਫਾਸਫੇਟ",
+      "source_locator": "file=3_p.pdf;page=29"
+    },
+    {
+      "crop": "Cotton",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "DAP_DOSE",
+      "value": 27.0,
+      "unit": "kg/acre",
+      "raw_value": "27",
+      "evidence": "27 ਕਿੱਲੋ ਡੀ ਏ ਪੀ ਪ੍ਰਤੀ ਏਕੜ",
+      "source_locator": "file=3_p.pdf;page=29"
+    },
+    {
+      "crop": "Cotton",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "UREA_DOSE",
+      "value": 33.0,
+      "unit": "kg/acre",
+      "raw_value": "33",
+      "evidence": "33 ਕਿੱਲੋ ਯੂਰੀਆ ਪ੍ਰਤੀ ਏਕੜ ਕਿਸਮਾਂ ਨੂੰ",
+      "source_locator": "file=3_p.pdf;page=29"
+    },
+    {
+      "crop": "Cotton",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "UREA_DOSE",
+      "value": 45.0,
+      "unit": "kg/acre",
+      "raw_value": "45",
+      "evidence": "45 ਕਿੱਲੋ ਯੂਰੀਆ ਪ੍ਰਤੀ ਏਕੜ ਬੀ ਟੀ",
+      "source_locator": "file=3_p.pdf;page=29"
+    },
+    {
+      "crop": "Cotton",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "MOP_DOSE",
+      "value": 20.0,
+      "unit": "kg/acre",
+      "raw_value": "20",
+      "evidence": "20 ਕਿੱਲੋ ਮਿਊਰੇਟ ਆਫ ਪੋਟਾਸ਼",
+      "source_locator": "file=3_p.pdf;page=29"
+    }
+  ]
+}

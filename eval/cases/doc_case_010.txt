@@ -1,38 +1,34 @@
-SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 154
+SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: data/pp_rabi.pdf | PDF_PAGE: 154
 
 146
-Wheat November 40 21
-December 40 10
-January 40 10
-February 40 10
-March 40 7
-April 40 5
-If the discharge rate is different, then time of irrigation may be adjusted proportionally by the formula
-  = (1.6 x time of irrigation (min)*) ÷  Discharge of dripper (litre per hour)   
- This system improves system productivity about 9% with saving of 53% applied 
-irrigation water and 20% nitrogen over conventional maize-wheat system.
-35. Cotton-Wheat: Place drip inline having emitter spacing of 20 cm at 20 cm depth 
-keeping lateral to lateral spacing of 67.5 cm. Sow one row of cotton at 67.5 cm spacing 
-and three rows of wheat at 22.5 cm spacing on each drip inline during respective season. 
-In cotton, apply irrigation at 5 days interval starting from 30-35 days after sowing (DAS). 
-Fertigate100 kg urea (45 kg N) per acre in 10 equal splits at 10 days interval starting from 
-30-35 DAS. 
-In wheat, apply irrigation at 7 days interval up to mid-February and thereafter at 5 
-days interval with fertigation of 80% recommended dose of NPK. Apply 1/5 dose of NPK 
-at sowing and fertigate the remaining NPK in eight equal splits at 7 days interval starting 
-from crown root initiation stage. If emitter discharge is 2.2 litre per hour, the following 
-schedule should be adopted: 
-Crop Month Time of irrigation (Minutes)*
-Cotton May 40
-June 40
-July 35
-August 30
-September 25
-Wheat December 30
-January 65
-February 70
-March 50
-April 50
- If the discharge rate is different, then time of irrigation may be adjusted proportionally by 
-the formula
-  = (2.2 x time of irrigation (min)*) ÷  Discharge of dripper (litre per hour)
+District-wise Area, Production and Yield of Various Rabi Crops, 2023-24
+District Sugarcane  (cane) Sunflower
+A P Y A P Y
+Amritsar 6.6 551 83430 - - -
+Barnala 0.2 18 88080 - - -
+Bathinda 0.1 8 83254 - - -
+Faridkot - - - - - -
+Fatehgarh 
+Sahib 2.3 182 78994 0.1 0.2 1988
+Fazilka 1 43 42673 - - -
+Ferozepur 0.1 6 63940 - - -
+Gurdaspur 22 1996 90724 - - -
+Hoshiarpur 25.1 1989 79246 - - -
+Jalandhar 9.6 796 82931 - - -
+Kapurthala 3.7 318 86000 - - -
+Ludhiana 2.4 214 89035 - - -
+Malerkotla 0.6 54 90175 - - -
+Mansa - - - - - -
+Moga 0.1 8 83254 - - -
+Pathankot 3.7 271 73345 - - -
+Patiala 1.5 141 93931 0.2 0.4 2087
+Rupnagar 2.6 189 72517 - - -
+S.A.S. Nagar 1.6 122 76451 0.6 1.2 2006
+S.B.S. Nagar 5.3 452 85196 - - -
+Sangrur 1 99 99261 - - -
+Sri Muktsar 
+Sahib 0.2 17 83254 - - -
+Tarn Taran 0.5 36 72260 - - -
+State 90.2 7510 83254 0.9 1.8 2022
+A: Area in 000 hectares, P: Production in 000 metric tonnes, Y: Average yield in kg/ha
+Source: Department of Agriculture & Farmers’ Welfare, Punjab

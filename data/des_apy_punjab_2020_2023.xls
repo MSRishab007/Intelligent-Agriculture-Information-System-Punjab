@@ -1,0 +1,6581 @@
+ <table border="2px" id="apyreport" class="table table-hover table-bordered text-center">
+
+      <thead>
+        <!--tr>
+          <th rowspan="3">S.No.</th>
+          <th rowspan="3">State</th>
+          <th rowspan="3">District</th>
+          <th rowspan="3">Year</th>
+          <pre>Array
+(
+    [14] => Array
+        (
+            [crop_name] => Arhar/Tur
+            [session] => Array
+                (
+                    [K] => Array
+                        (
+                            [session_id] => K
+                            [session_name] => Kharif
+                        )
+
+                )
+
+        )
+
+    [5] => Array
+        (
+            [crop_name] => Maize
+            [session] => Array
+                (
+                    [K] => Array
+                        (
+                            [session_id] => K
+                            [session_name] => Kharif
+                        )
+
+                )
+
+        )
+
+    [65] => Array
+        (
+            [crop_name] => Moong(Green Gram)
+            [session] => Array
+                (
+                    [K] => Array
+                        (
+                            [session_id] => K
+                            [session_name] => Kharif
+                        )
+
+                )
+
+        )
+
+    [17] => Array
+        (
+            [crop_name] => Rapeseed &Mustard
+            [session] => Array
+                (
+                    [R] => Array
+                        (
+                            [session_id] => R
+                            [session_name] => Rabi
+                        )
+
+                )
+
+        )
+
+    [1] => Array
+        (
+            [crop_name] => Rice
+            [session] => Array
+                (
+                    [K] => Array
+                        (
+                            [session_id] => K
+                            [session_name] => Kharif
+                        )
+
+                )
+
+        )
+
+    [16] => Array
+        (
+            [crop_name] => Sesamum
+            [session] => Array
+                (
+                    [K] => Array
+                        (
+                            [session_id] => K
+                            [session_name] => Kharif
+                        )
+
+                )
+
+        )
+
+    [62] => Array
+        (
+            [crop_name] => Sugarcane
+            [session] => Array
+                (
+                    [Y] => Array
+                        (
+                            [session_id] => Y
+                            [session_name] => Whole Year
+                        )
+
+                )
+
+        )
+
+    [55] => Array
+        (
+            [crop_name] => Urad
+            [session] => Array
+                (
+                    [K] => Array
+                        (
+                            [session_id] => K
+                            [session_name] => Kharif
+                        )
+
+                )
+
+        )
+
+    [2] => Array
+        (
+            [crop_name] => Wheat
+            [session] => Array
+                (
+                    [R] => Array
+                        (
+                            [session_id] => R
+                            [session_name] => Rabi
+                        )
+
+                )
+
+        )
+
+    [64] => Array
+        (
+            [crop_name] => Guar seed
+            [session] => Array
+                (
+                    [K] => Array
+                        (
+                            [session_id] => K
+                            [session_name] => Kharif
+                        )
+
+                )
+
+        )
+
+    [78] => Array
+        (
+            [crop_name] => Peas & beans (Pulses)
+            [session] => Array
+                (
+                    [R] => Array
+                        (
+                            [session_id] => R
+                            [session_name] => Rabi
+                        )
+
+                )
+
+        )
+
+    [73] => Array
+        (
+            [crop_name] => Masoor
+            [session] => Array
+                (
+                    [R] => Array
+                        (
+                            [session_id] => R
+                            [session_name] => Rabi
+                        )
+
+                )
+
+        )
+
+    [7] => Array
+        (
+            [crop_name] => Barley
+            [session] => Array
+                (
+                    [R] => Array
+                        (
+                            [session_id] => R
+                            [session_name] => Rabi
+                        )
+
+                )
+
+        )
+
+    [26] => Array
+        (
+            [crop_name] => Cotton(lint)
+            [session] => Array
+                (
+                    [K] => Array
+                        (
+                            [session_id] => K
+                            [session_name] => Kharif
+                        )
+
+                )
+
+        )
+
+    [13] => Array
+        (
+            [crop_name] => Gram
+            [session] => Array
+                (
+                    [R] => Array
+                        (
+                            [session_id] => R
+                            [session_name] => Rabi
+                        )
+
+                )
+
+        )
+
+    [4] => Array
+        (
+            [crop_name] => Bajra
+            [session] => Array
+                (
+                    [K] => Array
+                        (
+                            [session_id] => K
+                            [session_name] => Kharif
+                        )
+
+                )
+
+        )
+
+    [9] => Array
+        (
+            [crop_name] => Small millets
+            [session] => Array
+                (
+                    [K] => Array
+                        (
+                            [session_id] => K
+                            [session_name] => Kharif
+                        )
+
+                )
+
+        )
+
+    [23] => Array
+        (
+            [crop_name] => Sunflower
+            [session] => Array
+                (
+                    [R] => Array
+                        (
+                            [session_id] => R
+                            [session_name] => Rabi
+                        )
+
+                )
+
+        )
+
+    [15] => Array
+        (
+            [crop_name] => Groundnut
+            [session] => Array
+                (
+                    [K] => Array
+                        (
+                            [session_id] => K
+                            [session_name] => Kharif
+                        )
+
+                )
+
+        )
+
+    [25] => Array
+        (
+            [crop_name] => other oilseeds
+            [session] => Array
+                (
+                    [R] => Array
+                        (
+                            [session_id] => R
+                            [session_name] => Rabi
+                        )
+
+                )
+
+        )
+
+)
+</pre>          <th colspan="3" class="text-center">Arhar/Tur</th>
+
+                              <tr>
+                
+              <th colspan="3">Kharif</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Maize</th>
+
+                              <tr>
+                
+              <th colspan="3">Kharif</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Moong(Green Gram)</th>
+
+                              <tr>
+                
+              <th colspan="3">Kharif</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Rapeseed &Mustard</th>
+
+                              <tr>
+                
+              <th colspan="3">Rabi</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Rice</th>
+
+                              <tr>
+                
+              <th colspan="3">Kharif</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Sesamum</th>
+
+                              <tr>
+                
+              <th colspan="3">Kharif</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Sugarcane</th>
+
+                              <tr>
+                
+              <th colspan="3">Whole Year</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Urad</th>
+
+                              <tr>
+                
+              <th colspan="3">Kharif</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Wheat</th>
+
+                              <tr>
+                
+              <th colspan="3">Rabi</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Guar seed</th>
+
+                              <tr>
+                
+              <th colspan="3">Kharif</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Peas & beans (Pulses)</th>
+
+                              <tr>
+                
+              <th colspan="3">Rabi</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Masoor</th>
+
+                              <tr>
+                
+              <th colspan="3">Rabi</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Barley</th>
+
+                              <tr>
+                
+              <th colspan="3">Rabi</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Cotton(lint)</th>
+
+                              <tr>
+                
+              <th colspan="3">Kharif</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Gram</th>
+
+                              <tr>
+                
+              <th colspan="3">Rabi</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Bajra</th>
+
+                              <tr>
+                
+              <th colspan="3">Kharif</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Small millets</th>
+
+                              <tr>
+                
+              <th colspan="3">Kharif</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Sunflower</th>
+
+                              <tr>
+                
+              <th colspan="3">Rabi</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">Groundnut</th>
+
+                              <tr>
+                
+              <th colspan="3">Kharif</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                  <th colspan="3" class="text-center">other oilseeds</th>
+
+                              <tr>
+                
+              <th colspan="3">Rabi</th>
+                            </tr>
+                          <tr>
+                <th>A</th>
+                <th>P</th>
+                <th>Y</th>
+              </tr>
+
+
+            
+
+            
+
+                </tr-->
+        <!-- tr>
+          <th colspan="3">Season 1</th>
+          <th colspan="3">Season 2</th>
+        </tr>
+        <tr scope="">
+          <th scope="colgroup">A</th>
+          <th scope="colgroup">P</th>
+          <th scope="colgroup">Y</th>
+
+          <th scope="colgroup">A</th>
+          <th scope="colgroup">P</th>
+          <th scope="colgroup">Y</th>
+        </tr -->
+		<tr>
+			<!-- th rowspan="3">S.No.</th -->
+			<th rowspan="3">State</th>
+			<th rowspan="3">District</th>
+			<th rowspan="3">Year</th>
+							<th colspan="3">Arhar/Tur</th><th colspan="3">Maize</th><th colspan="3">Moong(Green Gram)</th><th colspan="3">Rapeseed &amp;Mustard</th><th colspan="3">Rice</th><th colspan="3">Sesamum</th><th colspan="3">Sugarcane</th><th colspan="3">Urad</th><th colspan="3">Wheat</th><th colspan="3">Guar seed</th><th colspan="3">Peas &amp; beans (Pulses)</th><th colspan="3">Masoor</th><th colspan="3">Barley</th><th colspan="3">Cotton(lint)</th><th colspan="3">Gram</th><th colspan="3">Bajra</th><th colspan="3">Small millets</th><th colspan="3">Sunflower</th><th colspan="3">Groundnut</th><th colspan="3">other oilseeds</th>					  </tr>
+		  <tr>
+							<th colspan="3">Kharif</th><th colspan="3">Kharif</th><th colspan="3">Kharif</th><th colspan="3">Rabi</th><th colspan="3">Kharif</th><th colspan="3">Kharif</th><th colspan="3">Whole Year</th><th colspan="3">Kharif</th><th colspan="3">Rabi</th><th colspan="3">Kharif</th><th colspan="3">Rabi</th><th colspan="3">Rabi</th><th colspan="3">Rabi</th><th colspan="3">Kharif</th><th colspan="3">Rabi</th><th colspan="3">Kharif</th><th colspan="3">Kharif</th><th colspan="3">Rabi</th><th colspan="3">Kharif</th><th colspan="3">Rabi</th>						</tr>
+			<tr>
+							<th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Bales)</th><th count="1">Yield (Bales/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th><th count="1">Area (Hectare)</th><th count="1">Production (Tonnes)</th><th count="1">Yield (Tonne/Hectare)</th>						</tr>
+      </thead>
+
+      <tbody>
+        
+        <tr>
+          <!-- td rowspan="68">1</td -->
+          <td rowspan="68">1. Punjab</td>
+          <td rowspan="3">1. Amritsar</td>
+
+          <td>2020 - 2021</td>
+                    <td>100.00</td>
+          <td>100.00</td>
+          <td>
+            1.00          </td>
+                  <td>600.00</td>
+          <td>2,100.00</td>
+          <td>
+            3.50          </td>
+                  <td>500.00</td>
+          <td>500.00</td>
+          <td>
+            1.00          </td>
+                  <td>1,800.00</td>
+          <td>3,200.00</td>
+          <td>
+            1.78          </td>
+                  <td>184,700.00</td>
+          <td>617,000.00</td>
+          <td>
+            3.34          </td>
+                  <td>500.00</td>
+          <td>100.00</td>
+          <td>
+            0.20          </td>
+                  <td>6,000.00</td>
+          <td>521,000.00</td>
+          <td>
+            86.83          </td>
+                  <td>200.00</td>
+          <td>100.00</td>
+          <td>
+            0.50          </td>
+                  <td>189,000.00</td>
+          <td>900,000.00</td>
+          <td>
+            4.76          </td>
+                  <td></td>
+          <td></td>
+          <td>
+                      </td>
+                  <td></td>
+          <td></td>
+          <td>
+                      </td>
+                  <td></td>
+          <td></td>
+          <td>
+                      </td>
+                  <td></td>
+          <td></td>
+          <td>
+                      </td>
+                  <td></td>
+          <td></td>
+          <td>
+                      </td>
+                  <td></td>
+          <td></td>
+          <td>
+                      </td>
+                  <td></td>
+          <td></td>
+          <td>
+                      </td>
+                  <td></td>
+          <td></td>
+          <td>
+                      </td>
+                  <td></td>
+          <td></td>
+          <td>
+                      </td>
+                  <td></td>
+          <td></td>
+          <td>
+                      </td>
+                  <td></td>
+          <td></td>
+          <td>
+                      </td>
+        
+
+        </tr>
+        
+
+          
+                      <tr>
+
+              <!-- td rowspan="">Amritsar</td -->
+              <td>2021 - 2022</td>
+                            <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>700.00</td>
+              <td>2,600.00</td>
+              <td>
+                3.71              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>2,900.00</td>
+              <td>4,700.00</td>
+              <td>
+                1.62              </td>
+                          <td>183,000.00</td>
+              <td>659,000.00</td>
+              <td>
+                3.60              </td>
+                          <td>1,100.00</td>
+              <td>300.00</td>
+              <td>
+                0.27              </td>
+                          <td>6,200.00</td>
+              <td>441,000.00</td>
+              <td>
+                71.13              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>189,300.00</td>
+              <td>843,000.00</td>
+              <td>
+                4.45              </td>
+                          <td>2,900.00</td>
+              <td>3,000.00</td>
+              <td>
+                1.03              </td>
+                          <td>400.00</td>
+              <td>200.00</td>
+              <td>
+                0.50              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Amritsar</td -->
+              <td>2022 - 2023</td>
+                            <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>1,700.00</td>
+              <td>6,900.00</td>
+              <td>
+                4.06              </td>
+                          <td>300.00</td>
+              <td>200.00</td>
+              <td>
+                0.67              </td>
+                          <td>2,300.00</td>
+              <td>4,100.00</td>
+              <td>
+                1.78              </td>
+                          <td>181,000.00</td>
+              <td>644,000.00</td>
+              <td>
+                3.56              </td>
+                          <td>600.00</td>
+              <td>200.00</td>
+              <td>
+                0.33              </td>
+                          <td>6,600.00</td>
+              <td>513,000.00</td>
+              <td>
+                77.73              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>189,100.00</td>
+              <td>905,400.00</td>
+              <td>
+                4.79              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">2. Barnala</td>
+                      <td>2020 - 2021</td>
+                        <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td>100.00</td>
+            <td>400.00</td>
+            <td>
+              4.00            </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td>500.00</td>
+            <td>900.00</td>
+            <td>
+              1.80            </td>
+                      <td>115,300.00</td>
+            <td>602,000.00</td>
+            <td>
+              5.22            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>300.00</td>
+            <td>23,000.00</td>
+            <td>
+              76.67            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>113,700.00</td>
+            <td>546,000.00</td>
+            <td>
+              4.80            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>300.00</td>
+            <td>1,000.00</td>
+            <td>
+              3.33            </td>
+                      <td>1,500.00</td>
+            <td>7,000.00</td>
+            <td>
+              4.67            </td>
+                      <td>100.00</td>
+            <td>200.00</td>
+            <td>
+              2.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Barnala</td -->
+              <td>2021 - 2022</td>
+                            <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>700.00</td>
+              <td>1,300.00</td>
+              <td>
+                1.86              </td>
+                          <td>116,100.00</td>
+              <td>551,000.00</td>
+              <td>
+                4.75              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>16,000.00</td>
+              <td>
+                80.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>114,800.00</td>
+              <td>525,000.00</td>
+              <td>
+                4.57              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>300.00</td>
+              <td>800.00</td>
+              <td>
+                2.67              </td>
+                          <td>1,400.00</td>
+              <td>3,800.00</td>
+              <td>
+                2.71              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Barnala</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>400.00</td>
+              <td>400.00</td>
+              <td>
+                1.00              </td>
+                          <td>700.00</td>
+              <td>1,600.00</td>
+              <td>
+                2.29              </td>
+                          <td>114,500.00</td>
+              <td>601,000.00</td>
+              <td>
+                5.25              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>16,000.00</td>
+              <td>
+                80.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>113,400.00</td>
+              <td>574,100.00</td>
+              <td>
+                5.06              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>300.00</td>
+              <td>1,000.00</td>
+              <td>
+                3.33              </td>
+                          <td>1,700.00</td>
+              <td>4,700.00</td>
+              <td>
+                2.76              </td>
+                          <td>100.00</td>
+              <td>200.00</td>
+              <td>
+                2.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">3. Bathinda</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>400.00</td>
+            <td>
+              4.00            </td>
+                      <td>300.00</td>
+            <td>300.00</td>
+            <td>
+              1.00            </td>
+                      <td>2,100.00</td>
+            <td>3,900.00</td>
+            <td>
+              1.86            </td>
+                      <td>177,200.00</td>
+            <td>822,000.00</td>
+            <td>
+              4.64            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>8,000.00</td>
+            <td>
+              80.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>255,600.00</td>
+            <td>1,266,000.00</td>
+            <td>
+              4.95            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>600.00</td>
+            <td>2,000.00</td>
+            <td>
+              3.33            </td>
+                      <td>80,900.00</td>
+            <td>388,000.00</td>
+            <td>
+              4.80            </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Bathinda</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>400.00</td>
+              <td>
+                4.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>2,400.00</td>
+              <td>4,000.00</td>
+              <td>
+                1.67              </td>
+                          <td>180,400.00</td>
+              <td>829,000.00</td>
+              <td>
+                4.60              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>8,000.00</td>
+              <td>
+                80.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>260,700.00</td>
+              <td>1,149,000.00</td>
+              <td>
+                4.41              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>600.00</td>
+              <td>2,000.00</td>
+              <td>
+                3.33              </td>
+                          <td>77,100.00</td>
+              <td>88,900.00</td>
+              <td>
+                1.15              </td>
+                          <td>100.00</td>
+              <td>200.00</td>
+              <td>
+                2.00              </td>
+                          <td>200.00</td>
+              <td>100.00</td>
+              <td>
+                0.50              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Bathinda</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>900.00</td>
+              <td>
+                4.50              </td>
+                          <td>800.00</td>
+              <td>500.00</td>
+              <td>
+                0.63              </td>
+                          <td>3,000.00</td>
+              <td>5,400.00</td>
+              <td>
+                1.80              </td>
+                          <td>189,800.00</td>
+              <td>901,000.00</td>
+              <td>
+                4.75              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>8,000.00</td>
+              <td>
+                80.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>254,000.00</td>
+              <td>1,257,300.00</td>
+              <td>
+                4.95              </td>
+                          <td>3,400.00</td>
+              <td>1,400.00</td>
+              <td>
+                0.41              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>600.00</td>
+              <td>2,400.00</td>
+              <td>
+                4.00              </td>
+                          <td>70,500.00</td>
+              <td>127,800.00</td>
+              <td>
+                1.81              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>300.00</td>
+              <td>200.00</td>
+              <td>
+                0.67              </td>
+                          <td>300.00</td>
+              <td>200.00</td>
+              <td>
+                0.67              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">4. Faridkot</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td>300.00</td>
+            <td>400.00</td>
+            <td>
+              1.33            </td>
+                      <td>116,200.00</td>
+            <td>477,000.00</td>
+            <td>
+              4.10            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>116,000.00</td>
+            <td>588,000.00</td>
+            <td>
+              5.07            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>400.00</td>
+            <td>
+              4.00            </td>
+                      <td>1,300.00</td>
+            <td>5,000.00</td>
+            <td>
+              3.85            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Faridkot</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>800.00</td>
+              <td>
+                4.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>800.00</td>
+              <td>1,300.00</td>
+              <td>
+                1.63              </td>
+                          <td>115,700.00</td>
+              <td>503,000.00</td>
+              <td>
+                4.35              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>115,500.00</td>
+              <td>529,000.00</td>
+              <td>
+                4.58              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>300.00</td>
+              <td>
+                3.00              </td>
+                          <td>2,100.00</td>
+              <td>8,000.00</td>
+              <td>
+                3.81              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Faridkot</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>600.00</td>
+              <td>1,000.00</td>
+              <td>
+                1.67              </td>
+                          <td>115,900.00</td>
+              <td>519,000.00</td>
+              <td>
+                4.48              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>115,300.00</td>
+              <td>504,500.00</td>
+              <td>
+                4.38              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>400.00</td>
+              <td>
+                4.00              </td>
+                          <td>2,600.00</td>
+              <td>3,100.00</td>
+              <td>
+                1.19              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">5. Fatehgarh sahib</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>300.00</td>
+            <td>1,100.00</td>
+            <td>
+              3.67            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>600.00</td>
+            <td>900.00</td>
+            <td>
+              1.50            </td>
+                      <td>87,100.00</td>
+            <td>414,000.00</td>
+            <td>
+              4.75            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>2,400.00</td>
+            <td>198,000.00</td>
+            <td>
+              82.50            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>85,100.00</td>
+            <td>422,000.00</td>
+            <td>
+              4.96            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>300.00</td>
+            <td>1,000.00</td>
+            <td>
+              3.33            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>1,500.00</td>
+            <td>2,700.00</td>
+            <td>
+              1.80            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Fatehgarh sahib</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>700.00</td>
+              <td>1,300.00</td>
+              <td>
+                1.86              </td>
+                          <td>87,300.00</td>
+              <td>412,000.00</td>
+              <td>
+                4.72              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>2,400.00</td>
+              <td>180,000.00</td>
+              <td>
+                75.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>85,300.00</td>
+              <td>290,000.00</td>
+              <td>
+                3.40              </td>
+                          <td>1,300.00</td>
+              <td>1,300.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>600.00</td>
+              <td>
+                3.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Fatehgarh sahib</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>900.00</td>
+              <td>
+                4.50              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>900.00</td>
+              <td>1,900.00</td>
+              <td>
+                2.11              </td>
+                          <td>87,400.00</td>
+              <td>352,000.00</td>
+              <td>
+                4.03              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>2,300.00</td>
+              <td>184,000.00</td>
+              <td>
+                80.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>84,500.00</td>
+              <td>404,700.00</td>
+              <td>
+                4.79              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>800.00</td>
+              <td>
+                4.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>700.00</td>
+              <td>1,300.00</td>
+              <td>
+                1.86              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">6. Fazilka</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>700.00</td>
+            <td>1,500.00</td>
+            <td>
+              2.14            </td>
+                      <td>800.00</td>
+            <td>600.00</td>
+            <td>
+              0.75            </td>
+                      <td>4,900.00</td>
+            <td>9,000.00</td>
+            <td>
+              1.84            </td>
+                      <td>116,100.00</td>
+            <td>380,000.00</td>
+            <td>
+              3.27            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>1,300.00</td>
+            <td>109,000.00</td>
+            <td>
+              83.85            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>207,500.00</td>
+            <td>984,000.00</td>
+            <td>
+              4.74            </td>
+                      <td>7,700.00</td>
+            <td>6,000.00</td>
+            <td>
+              0.78            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>900.00</td>
+            <td>3,300.00</td>
+            <td>
+              3.67            </td>
+                      <td>86,100.00</td>
+            <td>270,000.00</td>
+            <td>
+              3.14            </td>
+                      <td>1,000.00</td>
+            <td>1,400.00</td>
+            <td>
+              1.40            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Fazilka</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>800.00</td>
+              <td>
+                4.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>7,000.00</td>
+              <td>13,300.00</td>
+              <td>
+                1.90              </td>
+                          <td>113,100.00</td>
+              <td>355,000.00</td>
+              <td>
+                3.14              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>700.00</td>
+              <td>56,000.00</td>
+              <td>
+                80.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>204,100.00</td>
+              <td>873,000.00</td>
+              <td>
+                4.28              </td>
+                          <td>5,900.00</td>
+              <td>6,200.00</td>
+              <td>
+                1.05              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>800.00</td>
+              <td>2,500.00</td>
+              <td>
+                3.13              </td>
+                          <td>83,900.00</td>
+              <td>351,900.00</td>
+              <td>
+                4.19              </td>
+                          <td>1,100.00</td>
+              <td>1,400.00</td>
+              <td>
+                1.27              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Fazilka</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>300.00</td>
+              <td>1,800.00</td>
+              <td>
+                6.00              </td>
+                          <td>600.00</td>
+              <td>300.00</td>
+              <td>
+                0.50              </td>
+                          <td>8,800.00</td>
+              <td>14,400.00</td>
+              <td>
+                1.64              </td>
+                          <td>108,200.00</td>
+              <td>379,000.00</td>
+              <td>
+                3.50              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,100.00</td>
+              <td>79,000.00</td>
+              <td>
+                71.82              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200,000.00</td>
+              <td>925,000.00</td>
+              <td>
+                4.63              </td>
+                          <td>3,700.00</td>
+              <td>3,200.00</td>
+              <td>
+                0.86              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>800.00</td>
+              <td>3,000.00</td>
+              <td>
+                3.75              </td>
+                          <td>91,500.00</td>
+              <td>154,000.00</td>
+              <td>
+                1.68              </td>
+                          <td>1,100.00</td>
+              <td>1,000.00</td>
+              <td>
+                0.91              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">7. Firozepur</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>400.00</td>
+            <td>
+              4.00            </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td>400.00</td>
+            <td>600.00</td>
+            <td>
+              1.50            </td>
+                      <td>188,600.00</td>
+            <td>823,000.00</td>
+            <td>
+              4.36            </td>
+                      <td>200.00</td>
+            <td>100.00</td>
+            <td>
+              0.50            </td>
+                      <td>100.00</td>
+            <td>7,000.00</td>
+            <td>
+              70.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>196,100.00</td>
+            <td>967,000.00</td>
+            <td>
+              4.93            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Firozepur</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>600.00</td>
+              <td>1,600.00</td>
+              <td>
+                2.67              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>400.00</td>
+              <td>700.00</td>
+              <td>
+                1.75              </td>
+                          <td>187,800.00</td>
+              <td>827,000.00</td>
+              <td>
+                4.40              </td>
+                          <td>200.00</td>
+              <td>100.00</td>
+              <td>
+                0.50              </td>
+                          <td>100.00</td>
+              <td>6,000.00</td>
+              <td>
+                60.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>187,800.00</td>
+              <td>821,000.00</td>
+              <td>
+                4.37              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Firozepur</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>400.00</td>
+              <td>300.00</td>
+              <td>
+                0.75              </td>
+                          <td>600.00</td>
+              <td>1,200.00</td>
+              <td>
+                2.00              </td>
+                          <td>187,300.00</td>
+              <td>897,000.00</td>
+              <td>
+                4.79              </td>
+                          <td>200.00</td>
+              <td>100.00</td>
+              <td>
+                0.50              </td>
+                          <td>100.00</td>
+              <td>6,000.00</td>
+              <td>
+                60.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>188,700.00</td>
+              <td>906,000.00</td>
+              <td>
+                4.80              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">8. Gurdaspur</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>500.00</td>
+            <td>1,200.00</td>
+            <td>
+              2.40            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>2,300.00</td>
+            <td>3,700.00</td>
+            <td>
+              1.61            </td>
+                      <td>174,700.00</td>
+            <td>680,000.00</td>
+            <td>
+              3.89            </td>
+                      <td>100.00</td>
+            <td>0.00</td>
+            <td>
+              0.00            </td>
+                      <td>20,500.00</td>
+            <td>1,712,000.00</td>
+            <td>
+              83.51            </td>
+                      <td>200.00</td>
+            <td>100.00</td>
+            <td>
+              0.50            </td>
+                      <td>185,600.00</td>
+            <td>840,000.00</td>
+            <td>
+              4.53            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Gurdaspur</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>400.00</td>
+              <td>900.00</td>
+              <td>
+                2.25              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>2,800.00</td>
+              <td>4,000.00</td>
+              <td>
+                1.43              </td>
+                          <td>174,600.00</td>
+              <td>671,000.00</td>
+              <td>
+                3.84              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>20,600.00</td>
+              <td>1,721,000.00</td>
+              <td>
+                83.54              </td>
+                          <td>200.00</td>
+              <td>100.00</td>
+              <td>
+                0.50              </td>
+                          <td>184,100.00</td>
+              <td>777,000.00</td>
+              <td>
+                4.22              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Gurdaspur</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>400.00</td>
+              <td>1,400.00</td>
+              <td>
+                3.50              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>2,900.00</td>
+              <td>4,900.00</td>
+              <td>
+                1.69              </td>
+                          <td>173,200.00</td>
+              <td>631,000.00</td>
+              <td>
+                3.64              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>22,000.00</td>
+              <td>1,900,000.00</td>
+              <td>
+                86.36              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>185,100.00</td>
+              <td>820,400.00</td>
+              <td>
+                4.43              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">9. Hoshiarpur</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>52,000.00</td>
+            <td>168,400.00</td>
+            <td>
+              3.24            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>3,000.00</td>
+            <td>3,700.00</td>
+            <td>
+              1.23            </td>
+                      <td>79,400.00</td>
+            <td>330,000.00</td>
+            <td>
+              4.16            </td>
+                      <td>300.00</td>
+            <td>100.00</td>
+            <td>
+              0.33            </td>
+                      <td>25,100.00</td>
+            <td>2,003,000.00</td>
+            <td>
+              79.80            </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td>141,900.00</td>
+            <td>588,000.00</td>
+            <td>
+              4.14            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>54.30</td>
+            <td>
+              0.54            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>1,500.00</td>
+            <td>3,000.00</td>
+            <td>
+              2.00            </td>
+                      <td>600.00</td>
+            <td>700.00</td>
+            <td>
+              1.17            </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Hoshiarpur</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>52,700.00</td>
+              <td>214,800.00</td>
+              <td>
+                4.08              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>2,600.00</td>
+              <td>3,200.00</td>
+              <td>
+                1.23              </td>
+                          <td>76,700.00</td>
+              <td>291,000.00</td>
+              <td>
+                3.79              </td>
+                          <td>300.00</td>
+              <td>100.00</td>
+              <td>
+                0.33              </td>
+                          <td>23,500.00</td>
+              <td>1,889,000.00</td>
+              <td>
+                80.38              </td>
+                          <td>100.00</td>
+              <td>44.10</td>
+              <td>
+                0.44              </td>
+                          <td>142,200.00</td>
+              <td>515,000.00</td>
+              <td>
+                3.62              </td>
+                          <td>1,700.00</td>
+              <td>1,800.00</td>
+              <td>
+                1.06              </td>
+                          <td>200.00</td>
+              <td>200.00</td>
+              <td>
+                1.00              </td>
+                          <td>200.00</td>
+              <td>59.20</td>
+              <td>
+                0.30              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>200.00</td>
+              <td>
+                2.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,400.00</td>
+              <td>2,800.00</td>
+              <td>
+                2.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Hoshiarpur</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>45,400.00</td>
+              <td>223,100.00</td>
+              <td>
+                4.91              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>3,800.00</td>
+              <td>5,100.00</td>
+              <td>
+                1.34              </td>
+                          <td>81,000.00</td>
+              <td>255,000.00</td>
+              <td>
+                3.15              </td>
+                          <td>400.00</td>
+              <td>100.00</td>
+              <td>
+                0.25              </td>
+                          <td>25,500.00</td>
+              <td>1,983,000.00</td>
+              <td>
+                77.76              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>141,700.00</td>
+              <td>570,800.00</td>
+              <td>
+                4.03              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,700.00</td>
+              <td>2,900.00</td>
+              <td>
+                1.71              </td>
+                          <td>600.00</td>
+              <td>800.00</td>
+              <td>
+                1.33              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">10. Jalandhar</td>
+                      <td>2020 - 2021</td>
+                        <td>300.00</td>
+            <td>400.00</td>
+            <td>
+              1.33            </td>
+                      <td>4,700.00</td>
+            <td>22,800.00</td>
+            <td>
+              4.85            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>700.00</td>
+            <td>1,000.00</td>
+            <td>
+              1.43            </td>
+                      <td>175,100.00</td>
+            <td>797,000.00</td>
+            <td>
+              4.55            </td>
+                      <td>200.00</td>
+            <td>200.00</td>
+            <td>
+              1.00            </td>
+                      <td>9,900.00</td>
+            <td>970,000.00</td>
+            <td>
+              97.98            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>172,400.00</td>
+            <td>845,000.00</td>
+            <td>
+              4.90            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>300.00</td>
+            <td>
+              3.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Jalandhar</td -->
+              <td>2021 - 2022</td>
+                            <td>200.00</td>
+              <td>200.00</td>
+              <td>
+                1.00              </td>
+                          <td>4,400.00</td>
+              <td>16,100.00</td>
+              <td>
+                3.66              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>700.00</td>
+              <td>1,100.00</td>
+              <td>
+                1.57              </td>
+                          <td>174,700.00</td>
+              <td>747,000.00</td>
+              <td>
+                4.28              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>9,700.00</td>
+              <td>896,000.00</td>
+              <td>
+                92.37              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>173,300.00</td>
+              <td>732,000.00</td>
+              <td>
+                4.22              </td>
+                          <td>12,200.00</td>
+              <td>12,700.00</td>
+              <td>
+                1.04              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Jalandhar</td -->
+              <td>2022 - 2023</td>
+                            <td>300.00</td>
+              <td>300.00</td>
+              <td>
+                1.00              </td>
+                          <td>4,300.00</td>
+              <td>17,300.00</td>
+              <td>
+                4.02              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>700.00</td>
+              <td>1,100.00</td>
+              <td>
+                1.57              </td>
+                          <td>175,600.00</td>
+              <td>733,000.00</td>
+              <td>
+                4.17              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>9,500.00</td>
+              <td>860,000.00</td>
+              <td>
+                90.53              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>173,400.00</td>
+              <td>754,300.00</td>
+              <td>
+                4.35              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">11. Kapurthala</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>1,500.00</td>
+            <td>9,100.00</td>
+            <td>
+              6.07            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>600.00</td>
+            <td>800.00</td>
+            <td>
+              1.33            </td>
+                      <td>117,700.00</td>
+            <td>511,000.00</td>
+            <td>
+              4.34            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>3,800.00</td>
+            <td>315,000.00</td>
+            <td>
+              82.89            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>105,200.00</td>
+            <td>486,000.00</td>
+            <td>
+              4.62            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Kapurthala</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>800.00</td>
+              <td>4,100.00</td>
+              <td>
+                5.13              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>700.00</td>
+              <td>1,000.00</td>
+              <td>
+                1.43              </td>
+                          <td>119,200.00</td>
+              <td>503,000.00</td>
+              <td>
+                4.22              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>3,400.00</td>
+              <td>255,000.00</td>
+              <td>
+                75.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>110,000.00</td>
+              <td>439,000.00</td>
+              <td>
+                3.99              </td>
+                          <td>1,600.00</td>
+              <td>1,700.00</td>
+              <td>
+                1.06              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>800.00</td>
+              <td>500.00</td>
+              <td>
+                0.63              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>400.00</td>
+              <td>
+                2.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Kapurthala</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,000.00</td>
+              <td>2,700.00</td>
+              <td>
+                2.70              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>700.00</td>
+              <td>900.00</td>
+              <td>
+                1.29              </td>
+                          <td>119,100.00</td>
+              <td>509,000.00</td>
+              <td>
+                4.27              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>3,700.00</td>
+              <td>329,000.00</td>
+              <td>
+                88.92              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>108,600.00</td>
+              <td>484,300.00</td>
+              <td>
+                4.46              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">12. Ludhiana</td>
+                      <td>2020 - 2021</td>
+                        <td>500.00</td>
+            <td>600.00</td>
+            <td>
+              1.20            </td>
+                      <td>1,000.00</td>
+            <td>4,800.00</td>
+            <td>
+              4.80            </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td>1,300.00</td>
+            <td>2,300.00</td>
+            <td>
+              1.77            </td>
+                      <td>258,600.00</td>
+            <td>1,264,000.00</td>
+            <td>
+              4.89            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>2,500.00</td>
+            <td>212,000.00</td>
+            <td>
+              84.80            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>249,700.00</td>
+            <td>1,241,000.00</td>
+            <td>
+              4.97            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>200.00</td>
+            <td>300.00</td>
+            <td>
+              1.50            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>1,100.00</td>
+            <td>3,900.00</td>
+            <td>
+              3.55            </td>
+                      <td>100.00</td>
+            <td>400.00</td>
+            <td>
+              4.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Ludhiana</td -->
+              <td>2021 - 2022</td>
+                            <td>400.00</td>
+              <td>400.00</td>
+              <td>
+                1.00              </td>
+                          <td>1,200.00</td>
+              <td>3,400.00</td>
+              <td>
+                2.83              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>2,100.00</td>
+              <td>3,100.00</td>
+              <td>
+                1.48              </td>
+                          <td>258,700.00</td>
+              <td>1,246,000.00</td>
+              <td>
+                4.82              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>2,700.00</td>
+              <td>215,000.00</td>
+              <td>
+                79.63              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>244,200.00</td>
+              <td>1,044,000.00</td>
+              <td>
+                4.28              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>900.00</td>
+              <td>2,900.00</td>
+              <td>
+                3.22              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Ludhiana</td -->
+              <td>2022 - 2023</td>
+                            <td>300.00</td>
+              <td>400.00</td>
+              <td>
+                1.33              </td>
+                          <td>900.00</td>
+              <td>2,400.00</td>
+              <td>
+                2.67              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>2,300.00</td>
+              <td>4,400.00</td>
+              <td>
+                1.91              </td>
+                          <td>258,800.00</td>
+              <td>1,236,000.00</td>
+              <td>
+                4.78              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>2,400.00</td>
+              <td>205,000.00</td>
+              <td>
+                85.42              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>244,700.00</td>
+              <td>1,123,400.00</td>
+              <td>
+                4.59              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,200.00</td>
+              <td>4,700.00</td>
+              <td>
+                3.92              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="2">13. Malerkotla</td>
+                      <td>2021 - 2022</td>
+                        <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td>100.00</td>
+            <td>400.00</td>
+            <td>
+              4.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>400.00</td>
+            <td>600.00</td>
+            <td>
+              1.50            </td>
+                      <td>53,100.00</td>
+            <td>279,000.00</td>
+            <td>
+              5.25            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>700.00</td>
+            <td>63,000.00</td>
+            <td>
+              90.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>52,400.00</td>
+            <td>227,000.00</td>
+            <td>
+              4.33            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>400.00</td>
+            <td>1,300.00</td>
+            <td>
+              3.25            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Malerkotla</td -->
+              <td>2022 - 2023</td>
+                            <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>200.00</td>
+              <td>900.00</td>
+              <td>
+                4.50              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>400.00</td>
+              <td>600.00</td>
+              <td>
+                1.50              </td>
+                          <td>52,900.00</td>
+              <td>277,000.00</td>
+              <td>
+                5.24              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>600.00</td>
+              <td>49,000.00</td>
+              <td>
+                81.67              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>52,100.00</td>
+              <td>258,500.00</td>
+              <td>
+                4.96              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>400.00</td>
+              <td>1,600.00</td>
+              <td>
+                4.00              </td>
+                          <td>100.00</td>
+              <td>200.00</td>
+              <td>
+                2.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">14. Mansa</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>1,600.00</td>
+            <td>2,700.00</td>
+            <td>
+              1.69            </td>
+                      <td>121,400.00</td>
+            <td>578,000.00</td>
+            <td>
+              4.76            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>8,000.00</td>
+            <td>
+              80.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>171,600.00</td>
+            <td>852,000.00</td>
+            <td>
+              4.97            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>300.00</td>
+            <td>1,100.00</td>
+            <td>
+              3.67            </td>
+                      <td>50,600.00</td>
+            <td>228,000.00</td>
+            <td>
+              4.51            </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td>400.00</td>
+            <td>300.00</td>
+            <td>
+              0.75            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Mansa</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>400.00</td>
+              <td>
+                4.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,900.00</td>
+              <td>3,200.00</td>
+              <td>
+                1.68              </td>
+                          <td>122,700.00</td>
+              <td>561,000.00</td>
+              <td>
+                4.57              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>172,500.00</td>
+              <td>768,000.00</td>
+              <td>
+                4.45              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>700.00</td>
+              <td>
+                3.50              </td>
+                          <td>51,700.00</td>
+              <td>65,400.00</td>
+              <td>
+                1.26              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>300.00</td>
+              <td>200.00</td>
+              <td>
+                0.67              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Mansa</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>400.00</td>
+              <td>
+                4.00              </td>
+                          <td>600.00</td>
+              <td>600.00</td>
+              <td>
+                1.00              </td>
+                          <td>3,100.00</td>
+              <td>4,900.00</td>
+              <td>
+                1.58              </td>
+                          <td>126,300.00</td>
+              <td>593,000.00</td>
+              <td>
+                4.70              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>8,000.00</td>
+              <td>
+                80.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>170,800.00</td>
+              <td>854,200.00</td>
+              <td>
+                5.00              </td>
+                          <td>1,400.00</td>
+              <td>2,000.00</td>
+              <td>
+                1.43              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>300.00</td>
+              <td>1,200.00</td>
+              <td>
+                4.00              </td>
+                          <td>47,100.00</td>
+              <td>79,000.00</td>
+              <td>
+                1.68              </td>
+                          <td>100.00</td>
+              <td>200.00</td>
+              <td>
+                2.00              </td>
+                          <td>300.00</td>
+              <td>200.00</td>
+              <td>
+                0.67              </td>
+                          <td>300.00</td>
+              <td>200.00</td>
+              <td>
+                0.67              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">15. Moga</td>
+                      <td>2020 - 2021</td>
+                        <td>300.00</td>
+            <td>400.00</td>
+            <td>
+              1.33            </td>
+                      <td>300.00</td>
+            <td>700.00</td>
+            <td>
+              2.33            </td>
+                      <td>200.00</td>
+            <td>200.00</td>
+            <td>
+              1.00            </td>
+                      <td>600.00</td>
+            <td>1,100.00</td>
+            <td>
+              1.83            </td>
+                      <td>182,900.00</td>
+            <td>892,000.00</td>
+            <td>
+              4.88            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>177,000.00</td>
+            <td>911,000.00</td>
+            <td>
+              5.15            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>300.00</td>
+            <td>1,300.00</td>
+            <td>
+              4.33            </td>
+                      <td>100.00</td>
+            <td>400.00</td>
+            <td>
+              4.00            </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Moga</td -->
+              <td>2021 - 2022</td>
+                            <td>200.00</td>
+              <td>300.00</td>
+              <td>
+                1.50              </td>
+                          <td>400.00</td>
+              <td>2,000.00</td>
+              <td>
+                5.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>700.00</td>
+              <td>1,100.00</td>
+              <td>
+                1.57              </td>
+                          <td>181,700.00</td>
+              <td>861,000.00</td>
+              <td>
+                4.74              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>8,000.00</td>
+              <td>
+                80.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>177,900.00</td>
+              <td>778,000.00</td>
+              <td>
+                4.37              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>500.00</td>
+              <td>
+                2.50              </td>
+                          <td>100.00</td>
+              <td>500.00</td>
+              <td>
+                5.00              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Moga</td -->
+              <td>2022 - 2023</td>
+                            <td>200.00</td>
+              <td>200.00</td>
+              <td>
+                1.00              </td>
+                          <td>200.00</td>
+              <td>1,100.00</td>
+              <td>
+                5.50              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>800.00</td>
+              <td>1,300.00</td>
+              <td>
+                1.63              </td>
+                          <td>183,200.00</td>
+              <td>927,000.00</td>
+              <td>
+                5.06              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>8,000.00</td>
+              <td>
+                80.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>178,100.00</td>
+              <td>846,300.00</td>
+              <td>
+                4.75              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>700.00</td>
+              <td>
+                3.50              </td>
+                          <td>100.00</td>
+              <td>200.00</td>
+              <td>
+                2.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">16. Muktsar</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>400.00</td>
+            <td>
+              4.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>500.00</td>
+            <td>600.00</td>
+            <td>
+              1.20            </td>
+                      <td>185,400.00</td>
+            <td>809,000.00</td>
+            <td>
+              4.36            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>8,000.00</td>
+            <td>
+              80.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>215,200.00</td>
+            <td>1,087,000.00</td>
+            <td>
+              5.05            </td>
+                      <td>500.00</td>
+            <td>800.00</td>
+            <td>
+              1.60            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>200.00</td>
+            <td>700.00</td>
+            <td>
+              3.50            </td>
+                      <td>28,700.00</td>
+            <td>114,000.00</td>
+            <td>
+              3.97            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>1,600.00</td>
+            <td>2,000.00</td>
+            <td>
+              1.25            </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Muktsar</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>7,700.00</td>
+              <td>41,100.00</td>
+              <td>
+                5.34              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,800.00</td>
+              <td>3,400.00</td>
+              <td>
+                1.89              </td>
+                          <td>183,400.00</td>
+              <td>766,000.00</td>
+              <td>
+                4.18              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>16,000.00</td>
+              <td>
+                80.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>219,200.00</td>
+              <td>992,000.00</td>
+              <td>
+                4.53              </td>
+                          <td>400.00</td>
+              <td>300.00</td>
+              <td>
+                0.75              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>600.00</td>
+              <td>
+                3.00              </td>
+                          <td>32,200.00</td>
+              <td>124,300.00</td>
+              <td>
+                3.86              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Muktsar</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>400.00</td>
+              <td>
+                4.00              </td>
+                          <td>200.00</td>
+              <td>200.00</td>
+              <td>
+                1.00              </td>
+                          <td>1,500.00</td>
+              <td>1,900.00</td>
+              <td>
+                1.27              </td>
+                          <td>183,000.00</td>
+              <td>754,000.00</td>
+              <td>
+                4.12              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>17,000.00</td>
+              <td>
+                85.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>217,100.00</td>
+              <td>1,019,100.00</td>
+              <td>
+                4.69              </td>
+                          <td>400.00</td>
+              <td>400.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>600.00</td>
+              <td>
+                3.00              </td>
+                          <td>33,500.00</td>
+              <td>67,200.00</td>
+              <td>
+                2.01              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">17. Nawanshahr</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>6,800.00</td>
+            <td>38,700.00</td>
+            <td>
+              5.69            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>1,200.00</td>
+            <td>1,900.00</td>
+            <td>
+              1.58            </td>
+                      <td>61,900.00</td>
+            <td>270,000.00</td>
+            <td>
+              4.36            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>5,600.00</td>
+            <td>446,000.00</td>
+            <td>
+              79.64            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>77,700.00</td>
+            <td>384,000.00</td>
+            <td>
+              4.94            </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>400.00</td>
+            <td>600.00</td>
+            <td>
+              1.50            </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Nawanshahr</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>21,400.00</td>
+              <td>67,600.00</td>
+              <td>
+                3.16              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,300.00</td>
+              <td>1,900.00</td>
+              <td>
+                1.46              </td>
+                          <td>60,900.00</td>
+              <td>275,000.00</td>
+              <td>
+                4.52              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>6,000.00</td>
+              <td>507,000.00</td>
+              <td>
+                84.50              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>77,300.00</td>
+              <td>299,000.00</td>
+              <td>
+                3.87              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Nawanshahr</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>6,400.00</td>
+              <td>35,900.00</td>
+              <td>
+                5.61              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,500.00</td>
+              <td>2,500.00</td>
+              <td>
+                1.67              </td>
+                          <td>63,000.00</td>
+              <td>224,000.00</td>
+              <td>
+                3.56              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>5,300.00</td>
+              <td>465,000.00</td>
+              <td>
+                87.74              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>78,100.00</td>
+              <td>386,300.00</td>
+              <td>
+                4.95              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>400.00</td>
+              <td>600.00</td>
+              <td>
+                1.50              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">18. Pathankot</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>7,800.00</td>
+            <td>28,700.00</td>
+            <td>
+              3.68            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>1,000.00</td>
+            <td>1,900.00</td>
+            <td>
+              1.90            </td>
+                      <td>28,600.00</td>
+            <td>105,000.00</td>
+            <td>
+              3.67            </td>
+                      <td>500.00</td>
+            <td>100.00</td>
+            <td>
+              0.20            </td>
+                      <td>4,000.00</td>
+            <td>323,000.00</td>
+            <td>
+              80.75            </td>
+                      <td>1,200.00</td>
+            <td>600.00</td>
+            <td>
+              0.50            </td>
+                      <td>42,000.00</td>
+            <td>182,000.00</td>
+            <td>
+              4.33            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Pathankot</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>5,900.00</td>
+              <td>23,800.00</td>
+              <td>
+                4.03              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,000.00</td>
+              <td>1,100.00</td>
+              <td>
+                1.10              </td>
+                          <td>27,600.00</td>
+              <td>97,000.00</td>
+              <td>
+                3.51              </td>
+                          <td>500.00</td>
+              <td>100.00</td>
+              <td>
+                0.20              </td>
+                          <td>3,500.00</td>
+              <td>290,000.00</td>
+              <td>
+                82.86              </td>
+                          <td>900.00</td>
+              <td>400.00</td>
+              <td>
+                0.44              </td>
+                          <td>39,400.00</td>
+              <td>144,000.00</td>
+              <td>
+                3.65              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Pathankot</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>7,000.00</td>
+              <td>19,000.00</td>
+              <td>
+                2.71              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,000.00</td>
+              <td>1,500.00</td>
+              <td>
+                1.50              </td>
+                          <td>30,100.00</td>
+              <td>82,000.00</td>
+              <td>
+                2.72              </td>
+                          <td>400.00</td>
+              <td>100.00</td>
+              <td>
+                0.25              </td>
+                          <td>3,700.00</td>
+              <td>308,000.00</td>
+              <td>
+                83.24              </td>
+                          <td>1,000.00</td>
+              <td>400.00</td>
+              <td>
+                0.40              </td>
+                          <td>40,100.00</td>
+              <td>160,300.00</td>
+              <td>
+                4.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">19. Patiala</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>900.00</td>
+            <td>2,500.00</td>
+            <td>
+              2.78            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>700.00</td>
+            <td>1,300.00</td>
+            <td>
+              1.86            </td>
+                      <td>234,300.00</td>
+            <td>1,048,000.00</td>
+            <td>
+              4.47            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>1,500.00</td>
+            <td>122,000.00</td>
+            <td>
+              81.33            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>233,700.00</td>
+            <td>1,162,000.00</td>
+            <td>
+              4.97            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>300.00</td>
+            <td>1,200.00</td>
+            <td>
+              4.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>700.00</td>
+            <td>1,300.00</td>
+            <td>
+              1.86            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Patiala</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,000.00</td>
+              <td>1,500.00</td>
+              <td>
+                1.50              </td>
+                          <td>233,700.00</td>
+              <td>1,008,000.00</td>
+              <td>
+                4.31              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,500.00</td>
+              <td>126,000.00</td>
+              <td>
+                84.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>233,500.00</td>
+              <td>907,000.00</td>
+              <td>
+                3.88              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,700.00</td>
+              <td>1,800.00</td>
+              <td>
+                1.06              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>300.00</td>
+              <td>900.00</td>
+              <td>
+                3.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>300.00</td>
+              <td>500.00</td>
+              <td>
+                1.67              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Patiala</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>700.00</td>
+              <td>1,900.00</td>
+              <td>
+                2.71              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,100.00</td>
+              <td>1,800.00</td>
+              <td>
+                1.64              </td>
+                          <td>233,600.00</td>
+              <td>966,000.00</td>
+              <td>
+                4.14              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,500.00</td>
+              <td>134,000.00</td>
+              <td>
+                89.33              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>233,300.00</td>
+              <td>1,145,100.00</td>
+              <td>
+                4.91              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>300.00</td>
+              <td>1,100.00</td>
+              <td>
+                3.67              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>300.00</td>
+              <td>600.00</td>
+              <td>
+                2.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">20. Rupnagar</td>
+                      <td>2020 - 2021</td>
+                        <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>21,800.00</td>
+            <td>83,600.00</td>
+            <td>
+              3.83            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>2,300.00</td>
+            <td>3,200.00</td>
+            <td>
+              1.39            </td>
+                      <td>40,300.00</td>
+            <td>180,000.00</td>
+            <td>
+              4.47            </td>
+                      <td>100.00</td>
+            <td>0.00</td>
+            <td>
+              0.00            </td>
+                      <td>2,300.00</td>
+            <td>177,000.00</td>
+            <td>
+              76.96            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>68,700.00</td>
+            <td>310,000.00</td>
+            <td>
+              4.51            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>500.00</td>
+            <td>
+              5.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>400.00</td>
+            <td>600.00</td>
+            <td>
+              1.50            </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Rupnagar</td -->
+              <td>2021 - 2022</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>7,200.00</td>
+              <td>29,200.00</td>
+              <td>
+                4.06              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,000.00</td>
+              <td>1,400.00</td>
+              <td>
+                1.40              </td>
+                          <td>40,100.00</td>
+              <td>169,000.00</td>
+              <td>
+                4.21              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>2,300.00</td>
+              <td>172,000.00</td>
+              <td>
+                74.78              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>68,600.00</td>
+              <td>248,000.00</td>
+              <td>
+                3.62              </td>
+                          <td>1,500.00</td>
+              <td>1,600.00</td>
+              <td>
+                1.07              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>300.00</td>
+              <td>
+                3.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Rupnagar</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>20,300.00</td>
+              <td>80,800.00</td>
+              <td>
+                3.98              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>2,900.00</td>
+              <td>3,500.00</td>
+              <td>
+                1.21              </td>
+                          <td>40,800.00</td>
+              <td>149,000.00</td>
+              <td>
+                3.65              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>2,400.00</td>
+              <td>186,000.00</td>
+              <td>
+                77.50              </td>
+                          <td>100.00</td>
+              <td>0.00</td>
+              <td>
+                0.00              </td>
+                          <td>67,900.00</td>
+              <td>306,300.00</td>
+              <td>
+                4.51              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>400.00</td>
+              <td>
+                4.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>300.00</td>
+              <td>400.00</td>
+              <td>
+                1.33              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">21. S.a.s nagar</td>
+                      <td>2020 - 2021</td>
+                        <td>200.00</td>
+            <td>200.00</td>
+            <td>
+              1.00            </td>
+                      <td>8,300.00</td>
+            <td>27,800.00</td>
+            <td>
+              3.35            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>500.00</td>
+            <td>500.00</td>
+            <td>
+              1.00            </td>
+                      <td>27,700.00</td>
+            <td>101,000.00</td>
+            <td>
+              3.65            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>1,200.00</td>
+            <td>98,000.00</td>
+            <td>
+              81.67            </td>
+                      <td>300.00</td>
+            <td>300.00</td>
+            <td>
+              1.00            </td>
+                      <td>48,500.00</td>
+            <td>212,000.00</td>
+            <td>
+              4.37            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>300.00</td>
+            <td>
+              3.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>300.00</td>
+            <td>500.00</td>
+            <td>
+              1.67            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>300.00</td>
+            <td>300.00</td>
+            <td>
+              1.00            </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">S.a.s nagar</td -->
+              <td>2021 - 2022</td>
+                            <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>800.00</td>
+              <td>2,400.00</td>
+              <td>
+                3.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>300.00</td>
+              <td>
+                1.50              </td>
+                          <td>32,200.00</td>
+              <td>113,000.00</td>
+              <td>
+                3.51              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,800.00</td>
+              <td>142,000.00</td>
+              <td>
+                78.89              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>50,100.00</td>
+              <td>186,000.00</td>
+              <td>
+                3.71              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>300.00</td>
+              <td>
+                3.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>1,000.00</td>
+              <td>700.00</td>
+              <td>
+                0.70              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">S.a.s nagar</td -->
+              <td>2022 - 2023</td>
+                            <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>3,400.00</td>
+              <td>9,900.00</td>
+              <td>
+                2.91              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>800.00</td>
+              <td>1,300.00</td>
+              <td>
+                1.63              </td>
+                          <td>42,000.00</td>
+              <td>127,000.00</td>
+              <td>
+                3.02              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,400.00</td>
+              <td>112,000.00</td>
+              <td>
+                80.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>53,000.00</td>
+              <td>217,000.00</td>
+              <td>
+                4.09              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>200.00</td>
+              <td>
+                1.00              </td>
+                          <td>100.00</td>
+              <td>200.00</td>
+              <td>
+                2.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>500.00</td>
+              <td>1,000.00</td>
+              <td>
+                2.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>300.00</td>
+              <td>500.00</td>
+              <td>
+                1.67              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">22. Sangrur</td>
+                      <td>2020 - 2021</td>
+                        <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td>300.00</td>
+            <td>1,100.00</td>
+            <td>
+              3.67            </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td>1,400.00</td>
+            <td>2,400.00</td>
+            <td>
+              1.71            </td>
+                      <td>290,800.00</td>
+            <td>1,531,000.00</td>
+            <td>
+              5.26            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>2,100.00</td>
+            <td>195,000.00</td>
+            <td>
+              92.86            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>291,000.00</td>
+            <td>1,532,000.00</td>
+            <td>
+              5.26            </td>
+                      <td>100.00</td>
+            <td>100.00</td>
+            <td>
+              1.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>1,100.00</td>
+            <td>4,800.00</td>
+            <td>
+              4.36            </td>
+                      <td>2,300.00</td>
+            <td>10,000.00</td>
+            <td>
+              4.35            </td>
+                      <td>100.00</td>
+            <td>200.00</td>
+            <td>
+              2.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Sangrur</td -->
+              <td>2021 - 2022</td>
+                            <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>200.00</td>
+              <td>800.00</td>
+              <td>
+                4.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,700.00</td>
+              <td>2,900.00</td>
+              <td>
+                1.71              </td>
+                          <td>238,700.00</td>
+              <td>1,195,000.00</td>
+              <td>
+                5.01              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,200.00</td>
+              <td>118,000.00</td>
+              <td>
+                98.33              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>238,800.00</td>
+              <td>989,000.00</td>
+              <td>
+                4.14              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>300.00</td>
+              <td>500.00</td>
+              <td>
+                1.67              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>600.00</td>
+              <td>2,000.00</td>
+              <td>
+                3.33              </td>
+                          <td>1,700.00</td>
+              <td>2,300.00</td>
+              <td>
+                1.35              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Sangrur</td -->
+              <td>2022 - 2023</td>
+                            <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>200.00</td>
+              <td>900.00</td>
+              <td>
+                4.50              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>1,700.00</td>
+              <td>3,400.00</td>
+              <td>
+                2.00              </td>
+                          <td>238,700.00</td>
+              <td>1,231,000.00</td>
+              <td>
+                5.16              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>1,000.00</td>
+              <td>89,000.00</td>
+              <td>
+                89.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>238,700.00</td>
+              <td>1,257,700.00</td>
+              <td>
+                5.27              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>700.00</td>
+              <td>3,000.00</td>
+              <td>
+                4.29              </td>
+                          <td>1,800.00</td>
+              <td>7,600.00</td>
+              <td>
+                4.22              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                          <tr>
+                        <td rowspan="3">23. Tarn taran</td>
+                      <td>2020 - 2021</td>
+                        <td>200.00</td>
+            <td>200.00</td>
+            <td>
+              1.00            </td>
+                      <td>200.00</td>
+            <td>700.00</td>
+            <td>
+              3.50            </td>
+                      <td>300.00</td>
+            <td>400.00</td>
+            <td>
+              1.33            </td>
+                      <td>500.00</td>
+            <td>800.00</td>
+            <td>
+              1.60            </td>
+                      <td>185,100.00</td>
+            <td>761,000.00</td>
+            <td>
+              4.11            </td>
+                      <td>600.00</td>
+            <td>400.00</td>
+            <td>
+              0.67            </td>
+                      <td>500.00</td>
+            <td>40,000.00</td>
+            <td>
+              80.00            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td>187,000.00</td>
+            <td>880,000.00</td>
+            <td>
+              4.71            </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+                      <td></td>
+            <td></td>
+            <td>
+                          </td>
+          
+
+          </tr>
+                      <tr>
+
+              <!-- td rowspan="">Tarn taran</td -->
+              <td>2021 - 2022</td>
+                            <td>200.00</td>
+              <td>100.00</td>
+              <td>
+                0.50              </td>
+                          <td>200.00</td>
+              <td>800.00</td>
+              <td>
+                4.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>3,800.00</td>
+              <td>5,600.00</td>
+              <td>
+                1.47              </td>
+                          <td>182,000.00</td>
+              <td>724,000.00</td>
+              <td>
+                3.98              </td>
+                          <td>500.00</td>
+              <td>200.00</td>
+              <td>
+                0.40              </td>
+                          <td>400.00</td>
+              <td>42,000.00</td>
+              <td>
+                105.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>185,500.00</td>
+              <td>796,000.00</td>
+              <td>
+                4.29              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>100.00</td>
+              <td>300.00</td>
+              <td>
+                3.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      <tr>
+
+              <!-- td rowspan="">Tarn taran</td -->
+              <td>2022 - 2023</td>
+                            <td>100.00</td>
+              <td>100.00</td>
+              <td>
+                1.00              </td>
+                          <td>300.00</td>
+              <td>1,300.00</td>
+              <td>
+                4.33              </td>
+                          <td>200.00</td>
+              <td>200.00</td>
+              <td>
+                1.00              </td>
+                          <td>1,200.00</td>
+              <td>1,800.00</td>
+              <td>
+                1.50              </td>
+                          <td>182,400.00</td>
+              <td>764,000.00</td>
+              <td>
+                4.19              </td>
+                          <td>300.00</td>
+              <td>100.00</td>
+              <td>
+                0.33              </td>
+                          <td>500.00</td>
+              <td>47,000.00</td>
+              <td>
+                94.00              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td>189,800.00</td>
+              <td>886,400.00</td>
+              <td>
+                4.67              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+                          <td></td>
+              <td></td>
+              <td>
+                              </td>
+            
+
+            </tr>
+                      
+      </tbody>
+      </table>

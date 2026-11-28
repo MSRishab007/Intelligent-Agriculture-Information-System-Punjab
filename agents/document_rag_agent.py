@@ -29,7 +29,7 @@ except ImportError:
     def traceable(*args, **kwargs):
         def decorator(func):
             return func
-        return decorator
+        return decorator if args and callable(args[0]) else decorator
 
 
 # =====================================================================
@@ -246,8 +246,8 @@ class ExtractedTableRecord:
     is_missing: int = 0
 
     def __post_init__(self):
-        if self.value is not None and (self.value < 0.0 or self.value > 100000000.0):
-            raise ValueError(f"Value {self.value} out of plausible agronomic range [0, 1e8]")
+        if self.value is not None and (self.value < -10.0 or self.value > 100000000.0):
+            raise ValueError(f"Value {self.value} out of plausible agronomic range [-10, 1e8]")
 
     def model_dump(self) -> Dict[str, Any]:
         return asdict(self)
@@ -261,17 +261,17 @@ def resolve_district_lgd(raw_dist: str) -> Tuple[int, str]:
         canon = DISTRICT_ALIASES[lower]
         return PUNJAB_DISTRICT_LGD[canon], canon
     for name, code in PUNJAB_DISTRICT_LGD.items():
-        if name.lower() == lower:
-            return code, name
+        if name.lower() in lower:
+            return code, ("Punjab" if code == 3 else name)
     matches = difflib.get_close_matches(cleaned, list(PUNJAB_DISTRICT_LGD.keys()), n=1, cutoff=0.75)
     if matches:
         return PUNJAB_DISTRICT_LGD[matches[0]], matches[0]
     return PUNJAB_STATE_LGD, "Punjab"
 
 
-def resolve_crop(text: str, default_crop: str = "Wheat") -> str:
+def resolve_crop(text: str, default_crop: str = "ALL_CROPS") -> str:
     """Resolves crop name from variety code or heading text using word-boundary priority."""
-    lower = text.lower()
+    lower = (text or "").lower()
     for key in sorted(PAU_CROP_SYNONYMS.keys(), key=len, reverse=True):
         pattern = rf"(?:^|[^a-z0-9]){re.escape(key.strip())}(?:$|[^a-z0-9])"
         if re.search(pattern, lower):
@@ -288,8 +288,8 @@ def extract_pau_variety_prose_blocks(
     pdf_path: str, source_name: str, run_id: str, period: str = "2025-26"
 ) -> List[Dict[str, Any]]:
     """
-    Tool 1: Extracts recommended crop varieties (PBW 872, PBW 826, PR 133, PR 126, NK 7328, PAU Bt 3, etc.)
-    from PAU prose blocks across both Rabi and Kharif handbooks, capturing average yield (quintals/acre -> kg/ha).
+    Tool 1: Extracts recommended crop varieties from PAU prose blocks across both
+    Rabi and Kharif handbooks, capturing average yield (quintals/acre -> kg/ha).
     """
     reader = PdfReader(pdf_path)
     records: List[Dict[str, Any]] = []
@@ -605,27 +605,39 @@ def extract_and_chunk_pau_text(
 class PAUDocumentRAGAgent:
     """
     Agent 2 (`document_rag_agent`):
-    Tuned specifically for PAU Ludhiana Package of Practices (`pp_rabi.pdf` & `pp_kharif.pdf`)
-    AND translated Gurmukhi-to-English text files (`process_translated_text_file`).
+      - Saves English PAU Handbook (`pp_rabi.pdf` & `pp_kharif.pdf`) structured records
+        and RAG chunks into `db_path` (`db/punjab_agri.db`).
+      - Saves Translated Gurmukhi-to-English `.txt` files (`process_translated_text_file`)
+        into a SEPARATE dedicated SQLite database: `translated_db_path` (`db/translated_punjabi_rag.db`),
+        treating them properly as unstructured prose RAG chunks (without requiring structured tables).
+      - Syncs chunks from BOTH databases into ChromaDB (`chroma_dir`) and queries both in `answer_query()`.
     """
 
     def __init__(
         self,
         db_path: str = "db/punjab_agri.db",
+        translated_db_path: str = "db/translated_punjabi_rag.db",
+        web_db_path: str = "db/web_scraper.db",
         chroma_dir: str = "db/chroma_pau_store",
         llm_client: Any = None,
     ):
         self.agent_name = "document_rag_agent"
         self.db_path = db_path
+        self.translated_db_path = translated_db_path
+        self.web_db_path = web_db_path
         self.chroma_dir = chroma_dir
         self.llm_client = llm_client
-        if os.path.dirname(self.db_path):
-            os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
-        self._init_sqlite_db()
+
+        for path in (self.db_path, self.translated_db_path):
+            if os.path.dirname(path):
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+            self._init_sqlite_db(path)
+
         self._init_vector_store()
 
-    def _init_sqlite_db(self) -> None:
-        conn = sqlite3.connect(self.db_path)
+    def _init_sqlite_db(self, target_db_path: Optional[str] = None) -> None:
+        db_file = target_db_path or self.db_path
+        conn = sqlite3.connect(db_file)
         cur = conn.cursor()
         cur.executescript("""
         CREATE TABLE IF NOT EXISTS lgd_locations (
@@ -650,7 +662,7 @@ class PAUDocumentRAGAgent:
             raw_value TEXT,
             raw_unit TEXT,
             value REAL,
-            unit TEXT NOT NULL CHECK (unit IN ('kg/ha', 'ha', 'tonnes', 'INR/100kg', 'kg/acre', 'pH', 'g/kg', 'celsius', 'mm', 'percent', 'MISSING')),
+            unit TEXT NOT NULL CHECK (unit IN ('kg/ha', 'ha', 'tonnes', 'INR/100kg', 'kg/acre', 'pH', 'g/kg', 'celsius', 'mm', 'percent', 'm', 'MISSING')),
             is_missing INTEGER NOT NULL DEFAULT 0 CHECK (is_missing IN (0, 1)),
             UNIQUE(source, source_locator, crop, location_lgd, period, variable),
             CHECK (is_missing = 1 OR (value IS NOT NULL AND value >= -10.0 AND value <= 100000000.0))
@@ -729,16 +741,17 @@ class PAUDocumentRAGAgent:
         )
 
         all_records = variety_records + table_records
-        self._save_to_databases(all_records, rag_chunks)
+        self._save_to_databases(all_records, rag_chunks, target_db_path=self.db_path)
 
         trace_log.append(
             f"[5. PROCESSED OUTPUT] Committed {len(all_records)} normalized records to `extracted_records` "
-            f"and {len(rag_chunks)} chunks to `rag_chunks`."
+            f"and {len(rag_chunks)} chunks to `rag_chunks` in `{self.db_path}`."
         )
         return {
             "run_id": run_id,
             "agent": self.agent_name,
             "source": source_name,
+            "db_path": self.db_path,
             "trace_log": trace_log,
             "extracted_records": all_records,
             "rag_chunks_count": len(rag_chunks),
@@ -751,26 +764,47 @@ class PAUDocumentRAGAgent:
         txt_path: str,
         source_name: str = "PAU_Translated_Gurmukhi_Bulletin",
         period: str = "2025-26",
+        target_db_path: Optional[str] = None,
+        chunk_words: int = 200,
+        overlap: int = 40,
     ) -> Dict[str, Any]:
         """
-        Ingests the translated Punjabi-to-English text file produced by `pdf_to_text.py`
-        into BOTH `extracted_records` (weather forecast tables & prose yields/seed rates)
-        and `rag_chunks` + ChromaDB (with `language_original='Punjabi (Gurmukhi -> English via IndicTrans2)'`).
+        Ingests a translated Punjabi-to-English `.txt` file (`translated_1_p.txt` .. `translated_12_p.txt`
+        or any unstructured translated text file) into its own dedicated SQLite database
+        (`db/translated_punjabi_rag.db`) and ChromaDB.
+
+        Designed specifically for unstructured translated text:
+          - Strips metadata header lines (`PUNJABI AGRICULTURAL BULLETIN`, `Source PDF:`, `===`)
+          - Splits cleanly by `=== PAGE X ===` markers (or processes the whole text if no markers exist)
+          - Chunks paragraphs/sentences with overlap into `rag_chunks`
+          - Does NOT require structured tables to exist in the translated file!
         """
         if not os.path.exists(txt_path):
             raise FileNotFoundError(f"Translated text file not found: {txt_path}")
 
+        dest_db = target_db_path or self.translated_db_path
+        self._init_sqlite_db(dest_db)
+
         run_id = str(uuid.uuid4())
         trace_log: List[str] = [
-            f"[1. SOURCE INPUT] translated_txt='{txt_path}', source='{source_name}', period='{period}'",
-            "[2. AGENT DECISION] Detected translated Punjabi bulletin (.txt from `pdf_to_text.py`) -> "
-            "Extracting WEATHER FORECAST TABLE & prose metrics into `extracted_records` and indexing translated pages into `rag_chunks` + ChromaDB.",
+            f"[1. SOURCE INPUT] translated_txt='{txt_path}', source='{source_name}', target_db='{dest_db}'",
+            "[2. AGENT DECISION] Detected unstructured translated Punjabi-to-English text file (.txt) -> "
+            f"Cleaning headers/page dividers and chunking prose into dedicated DB `{dest_db}` (`rag_chunks`) + ChromaDB.",
         ]
 
         with open(txt_path, "r", encoding="utf-8", errors="ignore") as f:
             full_text = f.read()
 
-        page_splits = re.split(r"=+\s*PAGE\s+(\d+)\s*=+", full_text)
+        # Strip out top file-header boilerplate added by pdf_to_text.py
+        cleaned_full = re.sub(
+            r"^PUNJABI AGRICULTURAL[^\n]*\nSource PDF:[^\n]*\nTotal pages[^\n]*\n=+\s*",
+            "",
+            full_text,
+            flags=re.IGNORECASE,
+        ).strip()
+
+        # Split by `=== PAGE X ===` markers if present; otherwise treat as Page 1
+        page_splits = re.split(r"=+\s*PAGE\s+(\d+)\s*=+", cleaned_full)
         pages_data: List[Tuple[int, str]] = []
         if len(page_splits) > 1:
             for i in range(1, len(page_splits), 2):
@@ -778,174 +812,107 @@ class PAUDocumentRAGAgent:
                 p_body = page_splits[i + 1].strip() if (i + 1) < len(page_splits) else ""
                 if p_body:
                     pages_data.append((p_num, p_body))
-        else:
-            pages_data.append((1, full_text.strip()))
+        elif cleaned_full:
+            pages_data.append((1, cleaned_full))
 
         validated_records: List[Dict[str, Any]] = []
         rag_chunks: List[Dict[str, Any]] = []
+        fname_base = os.path.basename(txt_path)
+
+        step = max(40, chunk_words - overlap)
 
         for p_num, p_text in pages_data:
-            loc_lgd, loc_name = resolve_district_lgd(p_text[:300])
-            page_crop = resolve_crop(p_text[:300], default_crop="Wheat")
+            # Normalize whitespace while preserving readable sentences
+            norm_page_text = re.sub(r"\s+", " ", p_text).strip()
+            if len(norm_page_text) < 15:
+                continue
 
-            # (A) Extract Weather Forecast Table rows if present on this translated page
-            if "WEATHER FORECAST TABLE" in p_text:
-                dates = re.findall(r"\b(\d{4}-\d{2}-\d{2})\b", p_text)
-                if not dates:
-                    dates = [period]
-                weather_patterns = [
-                    ("RAINFALL_FORECAST", r"(?:Rainfall|ਮੀਂਹ|ਬਾਰਿਸ਼).*?([\d.]+(?:\s+[\d.]+)*)", "mm", "mm"),
-                    ("TEMP_MAX_FORECAST", r"(?:Max Temperature|Tmax|ਵੱਧ ਤੋਂ ਵੱਧ ਤਾਪਮਾਨ).*?([\d.]+(?:\s+[\d.]+)*)", "°C", "celsius"),
-                    ("TEMP_MIN_FORECAST", r"(?:Min Temperature|Tmin|ਘੱਟ ਤੋਂ ਘੱਟ ਤਾਪਮਾਨ).*?([\d.]+(?:\s+[\d.]+)*)", "°C", "celsius"),
-                    ("RELATIVE_HUMIDITY_MAX", r"(?:Relative Humidity|RH|ਨਮੀ).*?([\d.]+(?:\s+[\d.]+)*)", "%", "percent"),
-                ]
-                for var_name, pat, raw_u, norm_u in weather_patterns:
-                    m = re.search(pat, p_text, re.IGNORECASE)
-                    if m:
-                        nums = re.findall(r"\d+(?:\.\d+)?", m.group(1))
-                        for d_idx, num_s in enumerate(nums[: len(dates)]):
-                            d_label = dates[d_idx] if d_idx < len(dates) else period
-                            locator = f"txt_file={os.path.basename(txt_path)};page={p_num};table=Weather_Forecast;var={var_name};date={d_label}"
-                            rec = ExtractedTableRecord(
-                                source=source_name,
-                                source_type="OCR_Document",
-                                agent="vernacular_translation_agent",
-                                run_id=run_id,
-                                source_locator=locator,
-                                crop="ALL_CROPS",
-                                variety_or_context="Translated Punjabi Weather Table",
-                                location_lgd=loc_lgd,
-                                location_name=loc_name,
-                                period=d_label,
-                                variable=var_name,
-                                raw_value=num_s,
-                                raw_unit=raw_u,
-                                value=float(num_s),
-                                unit=norm_u,
-                                is_missing=0,
-                            )
-                            validated_records.append(rec.model_dump())
-
-            # (B) Extract Prose Yield (`quintals per acre` -> `kg/ha`) & Seed Rate (`kg seed per acre` -> `kg/acre`)
-            for line_i, line in enumerate(p_text.splitlines(), start=1):
-                line_s = line.strip()
-                if not line_s:
-                    continue
-                line_crop = resolve_crop(line_s, default_crop=page_crop)
-
-                y_m = re.search(r"(\d+(?:\.\d+)?)\s*quintals?\s*(?:seed\s*|grain\s*)?per\s*acre", line_s, re.IGNORECASE)
-                if y_m:
-                    qtl = float(y_m.group(1))
-                    locator = f"txt_file={os.path.basename(txt_path)};page={p_num};line={line_i};var=YIELD"
-                    rec = ExtractedTableRecord(
-                        source=source_name,
-                        source_type="OCR_Document",
-                        agent="vernacular_translation_agent",
-                        run_id=run_id,
-                        source_locator=locator,
-                        crop=line_crop,
-                        variety_or_context=line_s[:60],
-                        location_lgd=loc_lgd,
-                        location_name=loc_name,
-                        period=period,
-                        variable="VARIETY_POTENTIAL_YIELD",
-                        raw_value=str(qtl),
-                        raw_unit="quintal/acre",
-                        value=round(qtl * 247.105, 2),
-                        unit="kg/ha",
-                        is_missing=0,
-                    )
-                    validated_records.append(rec.model_dump())
-
-                s_m = re.search(r"(\d+(?:\.\d+)?)\s*kg\s*seed\s*per\s*acre", line_s, re.IGNORECASE)
-                if s_m:
-                    sr = float(s_m.group(1))
-                    locator = f"txt_file={os.path.basename(txt_path)};page={p_num};line={line_i};var=SEED_RATE"
-                    rec = ExtractedTableRecord(
-                        source=source_name,
-                        source_type="OCR_Document",
-                        agent="vernacular_translation_agent",
-                        run_id=run_id,
-                        source_locator=locator,
-                        crop=line_crop,
-                        variety_or_context=line_s[:60],
-                        location_lgd=loc_lgd,
-                        location_name=loc_name,
-                        period=period,
-                        variable="SEED_RATE",
-                        raw_value=str(sr),
-                        raw_unit="kg/acre",
-                        value=sr,
-                        unit="kg/acre",
-                        is_missing=0,
-                    )
-                    validated_records.append(rec.model_dump())
-
-            # (C) Chunk translated text into `rag_chunks` & ChromaDB
-            words = p_text.split()
-            step = 180
+            page_crop = resolve_crop(norm_page_text[:400], default_crop="ALL_CROPS")
+            words = norm_page_text.split()
             c_idx = 1
-            for start in range(0, max(1, len(words)), step):
-                slice_txt = " ".join(words[start : start + 220]).strip()
-                if len(slice_txt) < 25:
+
+            for start in range(0, len(words), step):
+                slice_txt = " ".join(words[start : start + chunk_words]).strip()
+                if len(slice_txt) < 15:
                     continue
-                locator = f"txt_file={os.path.basename(txt_path)};page={p_num};chunk={c_idx}"
+                chunk_crop = resolve_crop(slice_txt, default_crop=page_crop)
+                locator = f"txt_file={fname_base};page={p_num};chunk={c_idx}"
                 rag_chunks.append({
                     "source": source_name,
                     "agent": "vernacular_translation_agent",
                     "run_id": run_id,
                     "source_locator": locator,
-                    "crop": page_crop,
-                    "language_original": "Punjabi (Gurmukhi -> English via IndicTrans2)",
+                    "crop": chunk_crop,
+                    "language_original": "Punjabi (Gurmukhi -> English Translated)",
                     "text_original": slice_txt,
                     "text_english": slice_txt,
                 })
                 c_idx += 1
+                if start + chunk_words >= len(words):
+                    break
 
-        self._save_to_databases(validated_records, rag_chunks)
+        # Save to the dedicated translated SQLite database (`db/translated_punjabi_rag.db`)
+        self._save_to_databases(validated_records, rag_chunks, target_db_path=dest_db)
         self.sync_all_db_chunks_to_chroma()
 
         trace_log.append(
-            f"[3. PROCESSED OUTPUT] Ingested translated bulletin '{txt_path}': "
-            f"Saved {len(validated_records)} structured records to `extracted_records` and "
-            f"{len(rag_chunks)} translated chunks to `rag_chunks` + ChromaDB."
+            f"[3. PROCESSED OUTPUT] Ingested unstructured translated file '{txt_path}' into dedicated DB `{dest_db}`: "
+            f"Saved {len(rag_chunks)} RAG text chunks across {len(pages_data)} page(s) and synced to ChromaDB."
         )
         return {
             "run_id": run_id,
+            "agent": "vernacular_translation_agent",
             "source": source_name,
+            "db_path": dest_db,
             "trace_log": trace_log,
             "extracted_records": validated_records,
             "rag_chunks_count": len(rag_chunks),
+            "quarantined_cells": [],
         }
 
     def sync_all_db_chunks_to_chroma(self) -> int:
         """
-        Syncs ALL text chunks from `rag_chunks` (across PDFs, Web Portals, and Gurmukhi OCR)
-        into the ChromaDB vector store so RAG semantic search covers all modalities.
+        Syncs ALL text chunks from `rag_chunks` across BOTH `self.db_path` (`db/punjab_agri.db`)
+        AND `self.translated_db_path` (`db/translated_punjabi_rag.db`) into ChromaDB
+        so semantic vector retrieval covers English Handbooks, Web Portals, AND Translated Punjabi Bulletins.
         """
-        conn = sqlite3.connect(self.db_path)
-        cur = conn.cursor()
-        cur.execute("SELECT source, agent, source_locator, crop, text_english FROM rag_chunks")
-        rows = cur.fetchall()
-        conn.close()
+        all_rows = []
+        seen_keys = set()
 
-        if self.chroma_collection is not None and rows:
-            ids = [f"{r[0]}::{r[2]}" for r in rows]
-            docs = [r[4] for r in rows]
+        for db_file in (self.db_path, self.translated_db_path):
+            if not db_file or not os.path.exists(db_file):
+                continue
+            try:
+                conn = sqlite3.connect(db_file)
+                cur = conn.cursor()
+                cur.execute("SELECT source, agent, source_locator, crop, text_english FROM rag_chunks")
+                for r in cur.fetchall():
+                    key = f"{r[0]}::{r[2]}"
+                    if key not in seen_keys:
+                        seen_keys.add(key)
+                        all_rows.append(r)
+                conn.close()
+            except Exception:
+                continue
+
+        if self.chroma_collection is not None and all_rows:
+            ids = [f"{r[0]}::{r[2]}" for r in all_rows]
+            docs = [r[4] for r in all_rows]
             metas = [
                 {"source": r[0], "agent": r[1], "locator": r[2], "crop": r[3]}
-                for r in rows
+                for r in all_rows
             ]
-            for i in range(0, len(ids), 200):
-                self.chroma_collection.upsert(
-                    ids=ids[i : i + 200],
-                    documents=docs[i : i + 200],
-                    metadatas=metas[i : i + 200],
-                )
-        return len(rows)
+            self._chroma_upsert(ids, docs, metas)
+        return len(all_rows)
 
-    def _save_to_databases(self, records: List[Dict[str, Any]], chunks: List[Dict[str, Any]]) -> None:
-        conn = sqlite3.connect(self.db_path)
+    def _save_to_databases(
+        self,
+        records: List[Dict[str, Any]],
+        chunks: List[Dict[str, Any]],
+        target_db_path: Optional[str] = None,
+    ) -> None:
+        db_file = target_db_path or self.db_path
+        conn = sqlite3.connect(db_file)
         cur = conn.cursor()
         for r in records:
             cur.execute("""
@@ -986,69 +953,128 @@ class PAUDocumentRAGAgent:
             ids = [f"{c['source']}::{c['source_locator']}" for c in chunks]
             docs = [c["text_english"] for c in chunks]
             metas = [{"source": c["source"], "locator": c["source_locator"], "crop": c["crop"]} for c in chunks]
+            self._chroma_upsert(ids, docs, metas)
+
+    def _chroma_upsert(self, ids: List[str], docs: List[str], metas: List[Dict[str, Any]]) -> None:
+        """Add chunks to the vector store. Chroma embeds with a model it downloads on first use; when that
+        download is impossible (offline machine, blocked proxy) the run continues on SQLite + keyword search."""
+        try:
             for i in range(0, len(ids), 200):
                 self.chroma_collection.upsert(
                     ids=ids[i : i + 200],
                     documents=docs[i : i + 200],
                     metadatas=metas[i : i + 200],
                 )
+        except Exception as error:  # noqa: BLE001
+            print(f"  [vector store] ChromaDB disabled for this run: {type(error).__name__}: {str(error)[:160]}. "
+                  "Records and chunks are saved in SQLite; answers use keyword retrieval.")
+            self.chroma_collection = None
 
     @traceable(run_type="retriever", name="PAUDocumentRAGAgent.answer_query")
-    def answer_query(self, query: str, top_k: int = 3) -> Dict[str, Any]:
-        conn = sqlite3.connect(self.db_path)
-        cur = conn.cursor()
-        cur.execute("SELECT source, source_locator, crop, text_english FROM rag_chunks")
-        rows = cur.fetchall()
+    def answer_query(self, query: str, top_k: int = 5) -> Dict[str, Any]:
+        """
+        Retrieves relevant RAG chunks and structured SQL facts across all 3 unstructured/semi-structured
+        databases (`db/punjab_agri.db`, `db/web_scraper.db`, and `db/translated_punjabi_rag.db`).
+        """
+        rows = []
+        seen_locators = set()
+        for db_file in (self.db_path, self.web_db_path, self.translated_db_path):
+            if not db_file or not os.path.exists(db_file):
+                continue
+            try:
+                conn = sqlite3.connect(db_file)
+                cur = conn.cursor()
+                cur.execute("SELECT source, source_locator, crop, text_english FROM rag_chunks")
+                for r in cur.fetchall():
+                    loc_key = f"{r[0]}::{r[1]}"
+                    if loc_key not in seen_locators:
+                        seen_locators.add(loc_key)
+                        rows.append(r)
+                conn.close()
+            except Exception:
+                continue
 
-        q_terms = set(re.findall(r"\w+", query.lower())) - {
-            "what", "is", "the", "for", "in", "of", "and", "to", "per", "how"
+        q_lower = query.lower()
+        target_crop = resolve_crop(query, default_crop="")
+        wants_weather = any(k in q_lower for k in ("weather", "climate", "climatic", "temperature", "rain", "humidity", "forecast"))
+        wants_soil = any(k in q_lower for k in ("soil", "fertility", "ph", "loam", "texture", "land", "urea", "dap", "fertilizer"))
+        wants_translated = any(k in q_lower for k in ("punjabi", "gurmukhi", "translated", "bulletin", "_p"))
+
+        stop_words = {
+            "what", "is", "the", "for", "in", "of", "and", "to", "per", "how",
+            "give", "me", "information", "on", "grow", "growing", "about", "tell"
         }
+        q_terms = set(re.findall(r"\w+", q_lower)) - stop_words
+
         scored = []
         for src, loc, crp, txt in rows:
             t_lower = txt.lower()
-            overlap = sum(2 if term in t_lower else 0 for term in q_terms)
-            scored.append((overlap, {"source": src, "source_locator": loc, "crop": crp, "text": txt}))
+            score = sum(2 if term in t_lower else 0 for term in q_terms)
+            if target_crop and crp.lower() == target_crop.lower():
+                score += 5
+            if wants_weather and any(w in t_lower for w in ("climatic requirements", "weather", "temperature", "rainfall", "humid", "cool", "sowing time")):
+                score += 6
+            if wants_soil and any(s in t_lower for s in ("soil type", "soil", "loam", "alluvial", "alkaline", "drainage", "fertility")):
+                score += 6
+            if wants_translated and ("txt_file=" in loc or "punjabi" in src.lower()):
+                score += 6
+            scored.append((score, {"source": src, "source_locator": loc, "crop": crp, "text": txt}))
+
         scored.sort(key=lambda x: x[0], reverse=True)
         retrieved_chunks = [item[1] for item in scored[:top_k]]
 
-        target_crop = resolve_crop(query, default_crop="")
-        if target_crop:
-            cur.execute("""
-                SELECT crop, variety_or_context, location_name, period, variable, value, unit, raw_value, raw_unit, source_locator
-                FROM extracted_records
-                WHERE crop = ? AND is_missing = 0
-                LIMIT 8
-            """, (target_crop,))
-        else:
-            cur.execute("""
-                SELECT crop, variety_or_context, location_name, period, variable, value, unit, raw_value, raw_unit, source_locator
-                FROM extracted_records
-                WHERE is_missing = 0
-                LIMIT 8
-            """)
-        sql_facts = [
-            {
-                "crop": r[0], "context": r[1], "location": r[2], "period": r[3],
-                "variable": r[4], "value": r[5], "unit": r[6],
-                "raw": f"{r[7]} {r[8]}", "locator": r[9]
-            }
-            for r in cur.fetchall()
-        ]
-        conn.close()
+        # Retrieve structured SQL facts (Crop varieties/fertilizers + IMD weather forecast if weather is requested)
+        sql_facts = []
+        for db_file in (self.db_path, self.web_db_path):
+            if not db_file or not os.path.exists(db_file):
+                continue
+            try:
+                conn = sqlite3.connect(db_file)
+                cur = conn.cursor()
+                if target_crop and target_crop != "ALL_CROPS":
+                    cur.execute("""
+                        SELECT crop, variety_or_context, location_name, period, variable, value, unit, raw_value, raw_unit, source_locator
+                        FROM extracted_records
+                        WHERE crop = ? AND is_missing = 0
+                        LIMIT 6
+                    """, (target_crop,))
+                    for r in cur.fetchall():
+                        sql_facts.append({
+                            "crop": r[0], "context": r[1], "location": r[2], "period": r[3],
+                            "variable": r[4], "value": r[5], "unit": r[6],
+                            "raw": f"{r[7]} {r[8]}", "locator": r[9]
+                        })
+                if wants_weather:
+                    cur.execute("""
+                        SELECT crop, variety_or_context, location_name, period, variable, value, unit, raw_value, raw_unit, source_locator
+                        FROM extracted_records
+                        WHERE variable IN ('TEMP_MAX_FORECAST', 'TEMP_MIN_FORECAST', 'RAINFALL_FORECAST', 'RELATIVE_HUMIDITY_MAX')
+                          AND is_missing = 0
+                        LIMIT 4
+                    """)
+                    for r in cur.fetchall():
+                        sql_facts.append({
+                            "crop": r[0], "context": r[1], "location": r[2], "period": r[3],
+                            "variable": r[4], "value": r[5], "unit": r[6],
+                            "raw": f"{r[7]} {r[8]}", "locator": r[9]
+                        })
+                conn.close()
+            except Exception:
+                continue
 
-        citations = [c["source_locator"] for c in retrieved_chunks] + [f["locator"] for f in sql_facts[:3]]
+        citations = [c["source_locator"] for c in retrieved_chunks] + [f["locator"] for f in sql_facts[:4]]
         fact_lines = [
             f"  * {f['crop']} - {f['context']} ({f['location']}, {f['period']}): {f['variable']} = {f['value']} {f['unit']} (Raw: {f['raw']}) [{f['locator']}]"
-            for f in sql_facts[:5]
+            for f in sql_facts[:8]
         ]
         chunk_lines = [
-            f"  * [{c['source_locator']}] ({c['crop']}): {c['text'][:280]}..."
+            f"  * [{c['source_locator']}] ({c['crop']}): {c['text'][:320]}..."
             for c in retrieved_chunks
         ]
         answer_text = (
             f"Grounded Response for: '{query}'\n"
             f"Structured Database Facts:\n" + "\n".join(fact_lines) + "\n\n"
-            f"Retrieved Handbook Passages:\n" + "\n".join(chunk_lines)
+            f"Retrieved Handbook, Web & Translated Bulletin Passages:\n" + "\n".join(chunk_lines)
         )
         return {
             "query": query,
@@ -1064,22 +1090,25 @@ class PAUDocumentRAGAgent:
 # =====================================================================
 
 if __name__ == "__main__":
-    agent = PAUDocumentRAGAgent(db_path="db/punjab_agri.db")
+    agent = PAUDocumentRAGAgent(
+        db_path="db/punjab_agri.db",
+        translated_db_path="db/translated_punjabi_rag.db",
+    )
     for pdf_file, src_name, per in [
-        ("pp_rabi.pdf", "PAU_PoP_Rabi_2025_26", "2025-26"),
         ("data/pp_rabi.pdf", "PAU_PoP_Rabi_2025_26", "2025-26"),
-        ("pp_kharif.pdf", "PAU_PoP_Kharif_2026", "2026"),
         ("data/pp_kharif.pdf", "PAU_PoP_Kharif_2026", "2026"),
     ]:
         if os.path.exists(pdf_file):
             res = agent.process_pdf(pdf_file, source_name=src_name, period=per)
-            print(f"\n[Processed {pdf_file}] SQL Records: {len(res['extracted_records'])} | RAG Chunks: {res['rag_chunks_count']}")
+            print(f"\n[Processed {pdf_file} -> {res['db_path']}] SQL Records: {len(res['extracted_records'])} | RAG Chunks: {res['rag_chunks_count']}")
+
+    for i in range(1, 13):
+        t_file = f"data/translated_{i}_p.txt"
+        if os.path.exists(t_file):
+            t_res = agent.process_translated_text_file(t_file, source_name=f"PAU_Punjabi_Bulletin_{i}_p")
+            print(f"[Processed {t_file} -> {t_res['db_path']}] RAG Chunks: {t_res['rag_chunks_count']}")
 
     trans_txt = "data/translated_punjabi_bulletin.txt"
     if os.path.exists(trans_txt):
         t_res = agent.process_translated_text_file(trans_txt)
-        print(f"[Processed {trans_txt}] SQL Records: {len(t_res['extracted_records'])} | RAG Chunks: {t_res['rag_chunks_count']}")
-
-    qa = agent.answer_query("What is the average yield and seed rate for PBW 872 and PBW 826 wheat in Punjab?")
-    print("\n=== SAMPLE RAG QA TEST ===")
-    print(qa["answer"])
+        print(f"[Processed {trans_txt} -> {t_res['db_path']}] RAG Chunks: {t_res['rag_chunks_count']}")

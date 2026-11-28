@@ -1,0 +1,63 @@
+{
+  "case_id": "doc_case_015",
+  "pdf_file": "data/pp_kharif.pdf",
+  "pdf_page": 54,
+  "source": "PAU_PoP_Kharif_2026",
+  "input_sha256": "222d9956a75aaecf7da02c460c9ab4413a92708c2585b0f83b2d56111ea00c05",
+  "checked_by_human": true,
+  "reference_fields": [
+    {
+      "crop": "Cotton",
+      "variety_or_context": "PAU Bt 3 (2022)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2026",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "10.2",
+      "raw_unit": "quintal/acre",
+      "value": 2520.47,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=54;book_page=46;section=Improved_Varieties;variety=PAU Bt 3"
+    },
+    {
+      "crop": "Cotton",
+      "variety_or_context": "PAU Bt 2 (2022)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2026",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "10.0",
+      "raw_unit": "quintal/acre",
+      "value": 2471.05,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=54;book_page=46;section=Improved_Varieties;variety=PAU Bt 2"
+    },
+    {
+      "crop": "Cotton",
+      "variety_or_context": "F 2228 (2015)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2026",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "7.4",
+      "raw_unit": "quintal/acre",
+      "value": 1828.58,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=54;book_page=46;section=Improved_Varieties;variety=F 2228"
+    },
+    {
+      "crop": "Cotton",
+      "variety_or_context": "LH 2108 (2013)",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2026",
+      "variable": "VARIETY_POTENTIAL_YIELD",
+      "raw_value": "8.4",
+      "raw_unit": "quintal/acre",
+      "value": 2075.68,
+      "unit": "kg/ha",
+      "source_locator": "pdf_page=54;book_page=46;section=Improved_Varieties;variety=LH 2108"
+    }
+  ],
+  "coverage": "full"
+}

@@ -1,43 +1,40 @@
-SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 42
+SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: data/pp_rabi.pdf | PDF_PAGE: 42
 
 34
-Zinc Deficiency: The deficiency symptoms appear within 2 weeks of seedling 
-emergence. A broad band of white or very light-yellow tissue, with reddish veins appears, 
-on each side of the midrib, beginning at  the  base  of the second or third leaf from the top of 
-the  plant. The  white  patch  later  extends in stripes towards  the  tip  parallel  to  the midrib. 
-The midrib and  the  leaf  margin  remain  green. The  plants  remain stunted and have short 
-inter-nodes. In the case of mild deficiency there is a white stripe in  the upper leaves. The 
-mild deficiency disappears by the mid-season, but the silking and tasseling are delayed.
-Where zinc deficiency had been noticed in the preceding crop, broadcast 10 kg of 
-zinc sulphate heptahydrate (21%) or 6.5 kg zinc sulphate monohydrate (33%)  per acre at 
-sowing mixed with an equal quantity of dry soil, along rows, hoe it into the soil and then 
-irrigate the field. In standing crop, apply 10 kg of zinc sulphate heptahydrate  (21%) or 
-6.5 kg zinc sulphate monohydrate (33%)  mixed with an equal quantity of dry soil along 
-rows, hoe it into the soil and then irrigate the field. When the symptoms are observed late 
-in the season and interculture is not possible, spray zinc sulphate-lime mixture prepared by 
-mixing 1.2 kg of zinc sulphate heptahydrate (21%) and 0.6 kg of unslaked lime or 0.75 kg 
-zinc sulphate monohydrate (33%)  and 0.38 kg of unslaked lime with 200 litres of water to 
-cover one acre.
-Irrigation and Drainage 
-Irrigation: Generally, 4-6 irrigations are required depending on the rainfall.  Adequate 
-water-supply is essential throughout the crop season particularly during the pre-tasselling, 
-silking and grain filling stages.
-For sub-surface drip irrigation and fertigation in maize-wheat-summer moong and 
-maize-wheat on permanent beds, see chapter on ‘Multiple Cropping’. 
-Drainage and safeguards against excess water: Maize can tolerate heavy rains 
-provided fields are not subjected to excessive soil wetness/flooding for prolonged periods. 
-Flooding particularly at young stage causes a great damage to the crop. To avoid flooding, 
-drain away excess water by making a drain of adequate capacity at the lower end of the 
-field. If such a damage occurs, spray 6 kg urea per acre in two sprays at weekly interval 
-(3% solution) in case of moderate  damage or broadcast additional nitrogen @ 12 to 24 kg 
-(25-50 kg urea) per acre in case of moderate to severe damage only after the flooding of 
-the crop is over.
-Harvesting and Threshing: The maize crop is ready for harvesting even when the 
-stalks and leaves are some what  green but the husk cover has dried and turned brown. In 
-the fields where wheat is to be sown, harvest the stalks alongwith the cobs, stack them. 
-Maize dehusker cum thresher (Annexure V) can also be used for shelling of un-husked 
-maize. However, for better results maize (with husk)  be shelled when the moisture content 
-ranges between 15 to 20%. Conventional maize sheller can also be used after removal of 
-ears.  After shelling, market the dried grains with about 15 per cent moisture content. Maize 
-shellers operated manually or with power are also available in the market (Annexure V).  
-Conventional  grain-combines can also be  used for threshing maize with husk to save
+2. PULSE CROPS
+GRAM
+Gram is an important rabi pulse crop of Punjab. In 2023-24, it was grown on 1.4 
+thousand hectares with production of 2.2 thousand tonnes. The average yield was 
+15.61 quintals per hectare (6.32 quintals per acre).
+Climatic Requirements: Gram is a winter season crop but severe cold and frost 
+are injurious to it. It is primarily a crop of low-rainfall areas, but gives good returns 
+in irrigated conditions as well. Excessive rains soon after sowing or at flowering and 
+fruiting or hail-storms at ripening cause heavy loss. Sometimes there is an early onset 
+of summer which reduces the growing  period of this crop, hastens maturity and 
+reduces the yield.
+Soil Type: Gram grows best on well-drained, light to medium textured soils. Saline, 
+alkaline or waterlogged soils are not suitable for its cultivation.
+Rotations: Gram in rotation with cereal crops helps in controlling soil-borne 
+diseases. The common rotations are: Chari/Bajra-Gram, Rice/Maize-Gram and Rice-
+Gram-Summer Moong.
+Improved Varieties
+Desi gram (Irrigated)
+PBG 10 (2023): The plants are tall with semi-erect growth habit. It has bold seeds 
+with brownish colour and 100-seed weight is 25.9 g. This variety is moderately resistant 
+to Ascochyta Blight and Botrytis grey mould. It matures in about 153 days. Its average 
+yield is 8.6 quintals per acre. 
+PBG 8 (2020): The plants are tall with semi-erect growth habit. It has medium bold 
+seeds with brownish colour and 100-seed weight is 16.5 g. This variety is moderately 
+resistant to Botrytis grey mould. It matures in about 158 days. Its average yield is 8.4 
+quintals per acre. 
+PBG 7 (2014): The plants are tall, semi-erect. It has medium bold seeds with 
+brownish colour and 100-seed weight of 16 g. This variety is moderately resistant to 
+Ascochyta blight (Chaanani) and fairly resistant to wilt and dry root rot. It matures in 
+about 159 days. Its average yield is 8 quintals per acre.
+PBG 5 (2003): It has thick stem with dark green foliage. It matures in about 165 
+days. Its seeds are medium bold (18 g/100 seeds weight) with dark brown appearance. 
+This variety is fairly resistant to Ascochyta blight (Chaanani) and wilt complex (wilt, root 
+rot and foot rot). Its average yield is 6.8 quintals per acre.
+GPF 2 (1994): The plants are semi-erect with lush green leaves and long fruiting 
+branches with two seeds per pod. It has bold seeds and matures in about 170 days. Its 
+average yield is 7.6 quintals per acre.

@@ -1,0 +1,7 @@
+{
+  "case_id": "web_case_006",
+  "agent": "web_scraper_agent",
+  "source_group": "Web",
+  "input": "data/html_snapshots/imd_districts/imd_fazilka.html",
+  "sha256": "b320dedc68ee20c1b97a5d9354627149266a257e167f9a0351d45bcaaee76b6a"
+}

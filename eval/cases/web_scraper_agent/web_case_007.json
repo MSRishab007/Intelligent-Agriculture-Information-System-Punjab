@@ -1,0 +1,7 @@
+{
+  "case_id": "web_case_007",
+  "agent": "web_scraper_agent",
+  "source_group": "Web",
+  "input": "data/html_snapshots/imd_districts/imd_firozpur.html",
+  "sha256": "3f6d074fd87104ff9798f8bc9328ff9e1374ad758846459ef4535d77313c39b5"
+}

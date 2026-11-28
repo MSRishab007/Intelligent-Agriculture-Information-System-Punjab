@@ -1,40 +1,76 @@
-SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: docs/pp_kharif.pdf | PDF_PAGE: 115
+SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: data/pp_rabi.pdf | PDF_PAGE: 115
 
 107
-Plant Protection
-Maize borer attacks the crop from March to October. For effective control, the attacked 
-plants should be uprooted and destroyed after 2-3 weeks of sowing. It can also be controlled 
-with spray of 40 mL  Coragen 18.5 SC (chlorantraniliprole*) in 60-80 litres of water per 
-acre Do not feed the fodder for atleast 21 days after the spray of Coragen. Alternatively 
-use tricho-cards twice having 50,000 eggs of Corcyra cephalonica per acre parasitized by 
-Trichogramma chilonis; first release on 10 days old crop and second one week after first 
-release. Cut tricho-cards into 50 strips, each having approximately 1000 parasitized eggs. 
-Place these strips in the central whorl uniformly at 50 spots per acre during evening hours. 
-These tricho-cards are available at the Biocontrol Labs, Department of Entomology, PAU 
-Ludhiana and Regional Station, Gurdaspur.  
-Fall armyworm: The young larvae feed by scrapping the leaf surface making papery 
-windows. The bigger larvae feed voraciously on the central whorl leaves causing round 
-to oblong holes and produce a large amount of faecal matter. The larva can be identified 
-by predominant white-coloured inverted Y-shaped mark on the head and presence of four 
-spots arranged in square pattern at the tail end. Adopt the following control measures:
-• Avoid staggered sowing in adjacent fields. 
-• Prefer mixed cropping of fodder maize with cowpea/bajra/sorghum. 
-• Use recommended seed rate (30 kg per acre) and follow line sowing method rather 
-than broadcasting. 
-• Regularly monitor the field to collect and destroy egg masses of fall armyworm from 
-leaves. Egg masses are covered with hairs and are easily visible. 
-• Spray the crop with Coragen 18.5 SC (chlorantraniliprole*) @ 0.4 mL  per litre using 
-120 litres of water per acre, for crop up to 20 days old. On older crop (up to 40 days old 
-crop only), the amount of water used per acre needs to be increased up to 200 litres with 
-corresponding increase in dose of insecticide. For effective control, direct the nozzle 
-towards the whorl. Do not harvest fodder for 21 days after insecticide application to 
-ensure safety to farm animals.
-Jassid, thrips, pyrilla and Bihar hairy caterpillar also attack this crop. 
-BAJRA 
-Bajra (pearl millet), cultivated on about 1.5 lakh hectares is a hardy fodder crop and  
-withstands adverse agroclimatic conditions. It can grow in light soils with low moisture. It 
-can tolerate hot and dry weather.
-Rotations: Bajra-maize-berseem
-Improved Varieties/Hybrid
-PCB 166 (2022): This is a dual purpose composite variety with more number of tillers. 
-It is a tall variety (281cm) with long and broad leaves. It is late maturing variety and
+Table 1. Fertilizer recommendations (kg/acre) for crops grown on different 
+fertility category soils
+Nutrient Nitrogen Phosphorus
+Soil test 
+category
+Low Medium High Low Medium High Very high
+Fertilizer Urea SSP 
+or
+DAP* SSP 
+or
+DAP * SSP 
+or
+DAP* SSP 
+or
+DAP*
+Wheat 130 110 90 190 65 155 55 125 45 - -
+Barley 65 55 40 100 35 75 25 55 20 - -
+Spring 
+Maize
+(i) Varieties: P 1844, PMH 10, DKC 9108 , PMH 8 and PMH 1
+130 110 90 190 65 155 55 125 45 - -
+(ii) Varieties:  PMH 7
+95 75 55 95 35 75 27 55 20 - -
+Toria 65 55 40 65 25 50 20 35 15 - -
+Raya and 
+Gobhi 
+Sarson
+110 90 70 100 35 75 25 60 20 - -
+Sugarcane 
+(Plant 
+Crop)
+165 130 100 75 25 - - - - - -
+Sugarcane 
+(ratoon 
+crop)
+250 195 150 75 25 - - - - - -
+Sugarcane 
+(Autumn) 250 195 150 75 25 - - - - - -
+* For each kg of DAP applied, reduce the amount of urea by 0.4 kg.
+Table 2. Recommendations for fertilizer phosphorus based on available 
+phosphorus and organic carbon content in soils
+Soil 
+organic
+carbon
+(%)
+Soil category for phosphorus
+Low 
+(below 5 kg/acre) 
+Medium 
+(5-9 kg/acre)
+High 
+(9-20 kg/acre) 
+Very high 
+(above 20 kg/
+acre)
+Below 0.4 25% more than
+recommended
+Recommended* 25% less than
+recommended
+Nil
+0.4-0.6 25% more than
+recommended
+25% less than
+recommended
+50% less than
+recommended
+Nil
+Above 0.6 25% more than
+recommended
+50% less than
+recommended
+Nil Nil
+*   Fertilizer dose for medium fertility soils as given in Table 1

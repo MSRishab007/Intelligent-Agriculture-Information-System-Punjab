@@ -1,0 +1,7 @@
+{
+  "case_id": "web_case_009",
+  "agent": "web_scraper_agent",
+  "source_group": "Web",
+  "input": "data/html_snapshots/imd_districts/imd_hoshiarpur.html",
+  "sha256": "56ddc17be5acf79ed00e6ad5efedb70a4378cf68d3d73a55643060951d15429b"
+}

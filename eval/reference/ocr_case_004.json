@@ -1,0 +1,57 @@
+{
+  "case_id": "ocr_case_004",
+  "agent": "ocr_vocabulary_agent",
+  "source_group": "OCR_Document",
+  "checked_by": "transcribed by reading the recognised Punjabi text (LLM-assisted; human spot check pending)",
+  "checked_by_human": false,
+  "reference_fields": [
+    {
+      "crop": "Dhaincha",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "SEED_RATE",
+      "value": 20.0,
+      "unit": "kg/acre",
+      "raw_value": "20",
+      "evidence": "ਢੈਂਚੇ ਦਾ 20 ਕਿੱਲੋ ਬੀਜ ਪ੍ਰਤੀ ਏਕੜ",
+      "source_locator": "file=3_p.pdf;page=30"
+    },
+    {
+      "crop": "Chilli",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "MOP_DOSE",
+      "value": 20.0,
+      "unit": "kg/acre",
+      "raw_value": "20",
+      "evidence": "20 ਕਿੱਲੋ ਮਿਊਰੇਟ ਆਫ ਪੋਟਾਸ਼",
+      "source_locator": "file=3_p.pdf;page=30"
+    },
+    {
+      "crop": "Chilli",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "SSP_DOSE",
+      "value": 175.0,
+      "unit": "kg/acre",
+      "raw_value": "175",
+      "evidence": "175 ਕਿੱਲੋ ਸਿੰਗਲ ਸੁਪਰਫਾਸਫੇਟ",
+      "source_locator": "file=3_p.pdf;page=30"
+    },
+    {
+      "crop": "Chilli",
+      "location_lgd": 3,
+      "location_name": "Punjab",
+      "period": "2022",
+      "variable": "UREA_DOSE",
+      "value": 35.0,
+      "unit": "kg/acre",
+      "raw_value": "35",
+      "evidence": "35 ਕਿੱਲੋ ਯੂਰੀਆ ਪ੍ਰਤੀ ਏਕੜ",
+      "source_locator": "file=3_p.pdf;page=30"
+    }
+  ]
+}
