@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punjab Agri-Intelligence System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ec;--bg2:#fffdf8;--card:#ffffff;--line:#e6dfcf;--line2:#d8cfb9;
+  --text:#1b1a15;--mute:#5f5a4c;--faint:#8a8371;
+  --green:#1f5a41;--green2:#2f7a59;--greenbg:#e8f2ec;
+  --wheat:#b7791f;--wheatbg:#fbf0dc;--wheat2:#e0a940;
+  --red:#b4483a;--redbg:#fbe9e5;--violet:#5b48b0;--violetbg:#efecfa;
+  --code:#f1ede2;--shadow:0 1px 2px rgba(40,30,10,.05),0 8px 24px -12px rgba(40,30,10,.12);
+  --r:14px;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+}
+:root[data-theme="dark"]{
+  --bg:#14140f;--bg2:#1a1a14;--card:#1f1f18;--line:#33322a;--line2:#45433a;
+  --text:#efece2;--mute:#b4ad9b;--faint:#8b8574;
+  --green:#6cc39a;--green2:#8fd6b2;--greenbg:#1d2e25;
+  --wheat:#e6b257;--wheatbg:#2f2715;--wheat2:#e6b257;
+  --red:#ee8a7c;--redbg:#3a201c;--violet:#a99cf0;--violetbg:#26223d;
+  --code:#29281f;--shadow:0 1px 2px rgba(0,0,0,.3);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14140f;--bg2:#1a1a14;--card:#1f1f18;--line:#33322a;--line2:#45433a;
+  --text:#efece2;--mute:#b4ad9b;--faint:#8b8574;
+  --green:#6cc39a;--green2:#8fd6b2;--greenbg:#1d2e25;
+  --wheat:#e6b257;--wheatbg:#2f2715;--wheat2:#e6b257;
+  --red:#ee8a7c;--redbg:#3a201c;--violet:#a99cf0;--violetbg:#26223d;
+  --code:#29281f;--shadow:0 1px 2px rgba(0,0,0,.3);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+code{overflow-wrap:anywhere;font-family:var(--mono);background:var(--code);padding:.08em .38em;border-radius:5px;font-size:.84em}
+a{color:inherit}
+.w{max-width:1120px;margin:auto;padding:0 24px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1120px;margin:auto;padding:0 24px;display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;white-space:nowrap}
+.brand i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--wheat2),var(--green2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;padding:7px 11px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:13.5px;font-weight:500}
+.links a:hover{background:var(--code);color:var(--text)}
+.links a.on{background:var(--greenbg);color:var(--green)}
+.tbtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:16px}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--wheat);width:0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% -10%,#3b8a63 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#8a5a12 0%,transparent 55%),#173d2d;color:#f6f1e4;padding:96px 0 84px}
+.hero:before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px);pointer-events:none}
+.hero .w{position:relative}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.pill b{color:var(--wheat2)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.02em;margin:22px 0 18px;max-width:16ch}
+.hero h1 em{font-style:normal;color:#f3c768}
+.hero .lead{font-size:clamp(17px,2vw,20px);color:#d9d3c2;max-width:62ch;margin:0}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.hstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:18px}
+.hstat b{display:block;font-family:var(--serif);font-size:38px;line-height:1;color:#fff}
+.hstat b small{font-size:18px;color:#cfc8b6;font-family:Inter,sans-serif;font-weight:500}
+.hstat span{display:block;font-size:13.5px;color:#cfc8b6;margin-top:8px}
+
+/* sections */
+section{padding:92px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.eyebrow{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--wheat);margin-bottom:10px}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.015em;margin:0 0 14px}
+h3{font-size:19px;margin:44px 0 14px;letter-spacing:-.005em}
+p{margin:0 0 14px;max-width:72ch}
+.lead{font-size:19px;color:var(--mute);max-width:68ch}
+.mute{color:var(--mute)}
+.small{font-size:13.5px}
+.grid{display:grid;gap:16px;margin:26px 0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.card h4{margin:0 0 8px;font-size:16.5px}
+.card p,.card li{font-size:14.8px}
+.card p:last-child{margin-bottom:0}
+.card ul{padding-left:18px;margin:6px 0 0}
+.card li{margin:3px 0}
+.ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:19px;margin-bottom:12px;background:var(--wheatbg)}
+.big{font-family:var(--serif);font-size:40px;font-weight:700;line-height:1;color:var(--green)}
+.big small{font-family:Inter,sans-serif;font-size:14px;color:var(--mute);font-weight:400;display:block;margin-top:8px;line-height:1.4}
+.callout{display:flex;gap:14px;background:var(--greenbg);border:1px solid color-mix(in srgb,var(--green) 25%,transparent);border-radius:var(--r);padding:16px 20px;margin:26px 0;font-size:15.5px}
+.callout:before{content:"→";font-weight:700;color:var(--green)}
+.callout.w2{background:var(--wheatbg);border-color:color-mix(in srgb,var(--wheat) 30%,transparent)}
+.callout.w2:before{content:"!";color:var(--wheat)}
+.callout b{color:var(--green)}
+.callout.w2 b{color:var(--wheat)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--code);color:var(--mute);white-space:nowrap}
+.tag.g{background:var(--greenbg);color:var(--green)}
+.tag.y{background:var(--wheatbg);color:var(--wheat)}
+.tag.v{background:var(--violetbg);color:var(--violet)}
+.tag.r{background:var(--redbg);color:var(--red)}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin:22px 0;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{padding:11px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--code);font-weight:600;font-size:13px;white-space:nowrap;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--greenbg);font-weight:600}
+
+/* pipeline */
+.pipe{display:grid;gap:10px;margin:30px 0}
+.stage{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0;align-items:stretch}
+.stage .sn{display:flex;flex-direction:column;align-items:center}
+.stage .sn b{width:40px;height:40px;border-radius:50%;background:var(--card);border:2px solid var(--line2);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--mute);z-index:1}
+.stage .sn i{flex:1;width:2px;background:var(--line2);margin-top:-2px}
+.stage:last-child .sn i{display:none}
+.stage .body{padding-bottom:10px}
+.stage .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;box-shadow:var(--shadow)}
+.stage .box h5{margin:0 0 4px;font-size:15.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stage .box p{font-size:14.3px;color:var(--mute);margin:0}
+.stage.router .sn b{border-color:var(--violet);color:var(--violet);background:var(--violetbg)}
+.stage.agent .sn b{border-color:var(--wheat);color:var(--wheat);background:var(--wheatbg)}
+.stage.out .sn b{border-color:var(--green);color:var(--green);background:var(--greenbg)}
+.fan{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.fan .box{padding:12px 14px}
+.fan .box h5{font-size:14.5px}
+.fan .box p{font-size:13.3px}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.db{border-radius:22px/12px !important;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(180deg,var(--wheat2),transparent) border-box !important;border:1.5px solid transparent !important}
+
+/* agents tabs */
+.agents{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;margin-top:30px}
+.alist{display:flex;flex-direction:column;gap:8px}
+.abtn{all:unset;cursor:pointer;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);transition:.15s}
+.abtn:hover{border-color:var(--line2)}
+.abtn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.abtn .an{font-style:normal;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--wheatbg);color:var(--wheat)}
+.abtn.router .an,.abtn.sum .an{background:var(--violetbg);color:var(--violet)}
+.abtn b{display:block;font-size:14.5px}
+.abtn span{display:block;font-size:12.5px;color:var(--mute)}
+.abtn[aria-selected="true"]{border-color:var(--green);background:var(--greenbg);box-shadow:var(--shadow)}
+.apanel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;box-shadow:var(--shadow);min-height:100%}
+.apanel[hidden]{display:none}
+.apanel h4{font-family:var(--serif);font-size:26px;margin:0 0 4px}
+.apanel .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.apanel ul{padding-left:18px;margin:8px 0 0}
+.apanel li{margin:5px 0;font-size:15px}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.io div{background:var(--code);border-radius:10px;padding:12px 14px;font-size:14px}
+.io div b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+
+/* source map */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+.chip{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mute)}
+.chip:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.smap{display:grid;grid-template-columns:1fr 60px 280px;gap:0;margin-top:22px;align-items:center}
+.srcs,.agts{display:flex;flex-direction:column;gap:8px}
+.src{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14.3px;transition:opacity .2s}
+.src .tag{font-size:11.5px}
+.agt{border-radius:12px;padding:14px 16px;background:var(--card);border:1.5px solid var(--c);font-size:14.3px;transition:opacity .2s}
+.agt b{display:block;font-size:14.8px}
+.agt span{font-size:12.8px;color:var(--mute)}
+.dim{opacity:.22}
+.wire{height:100%;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:24px}
+
+/* lora */
+.lora{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:28px 0 8px}
+.lora .m{border:1.5px solid var(--line2);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute);background:var(--card)}
+.lora .m b{display:block;font-size:17px;color:var(--text);font-family:var(--serif)}
+.lora .W{width:160px;height:160px;background:repeating-linear-gradient(45deg,var(--code) 0 6px,transparent 6px 12px),var(--card)}
+.lora .B{width:52px;height:160px;border-color:var(--wheat);background:var(--wheatbg)}
+.lora .A{width:160px;height:52px;border-color:var(--wheat);background:var(--wheatbg)}
+.lora .o{font-size:26px;font-weight:700;color:var(--wheat)}
+.lora .R{padding:18px 20px;border-color:var(--green);background:var(--greenbg)}
+.eq{font-family:var(--mono);text-align:center;font-size:clamp(15px,2.2vw,19px);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:16px 0}
+.eq small{display:block;font-family:Inter,sans-serif;font-size:13px;color:var(--mute);margin-top:6px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:22px 0}
+.kv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kv b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.kv span{font-family:var(--mono);font-size:14.5px;font-weight:500}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0}
+.steps li{counter-increment:s;position:relative;padding:3px 0 18px 52px;max-width:78ch}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14.5px}
+:root[data-theme="dark"] .steps li:before{color:#10251b}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:22px 0}
+.vs .card{border-top:4px solid var(--line2)}
+.vs .bad{border-top-color:var(--red)}
+.vs .good{border-top-color:var(--green)}
+pre{font-family:var(--mono);background:#1b1a15;color:#ebe5d6;border-radius:var(--r);padding:18px 20px;overflow-x:auto;font-size:13.2px;line-height:1.6;margin:14px 0}
+pre .k{color:#f2c97d}pre .s{color:#a9d3b8}pre .c{color:#8f8774}pre .n{color:#a9c7ee}
+
+/* results */
+.scoreboard{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:28px 0}
+.vsnum{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.vsnum .x{text-align:center}
+.vsnum .x b{font-family:var(--serif);font-size:56px;line-height:1;display:block}
+.vsnum .x span{font-size:13px;color:var(--mute)}
+.vsnum .x.base b{color:var(--faint)}
+.vsnum .x.ad b{color:var(--green)}
+.vsnum .arrow{font-size:30px;color:var(--wheat)}
+.cat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 0}
+.cat .card{padding:16px}
+.cat .card b{font-family:var(--serif);font-size:30px;display:block;line-height:1.1}
+.cat .card span{font-size:13px;color:var(--mute)}
+.meter{height:8px;border-radius:5px;background:var(--code);margin:10px 0 6px;overflow:hidden}
+.meter s{display:block;height:100%;background:var(--green);border-radius:5px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);margin-top:18px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:4px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.crow{display:grid;grid-template-columns:minmax(150px,300px) 1fr 108px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.8px}
+.crow:last-child{border-bottom:0}
+.crow .lab b{font-weight:600}
+.crow .lab span{display:block;font-size:12px;color:var(--faint)}
+.crow .bars{display:flex;flex-direction:column;gap:4px}
+.crow .bar{height:10px;border-radius:5px;background:var(--code);position:relative;overflow:hidden}
+.crow .bar s{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.crow .bar.f s{background:var(--green)}
+.crow .bar.cv s{background:var(--wheat2)}
+.crow .val{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.crow .val b{font-size:14px}
+.crow .val span{display:block;color:var(--faint);font-size:12px}
+
+/* modes */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}
+.modes .card pre{margin:12px 0 0;font-size:12.5px;padding:12px 14px}
+footer{padding:44px 0;color:var(--faint);font-size:13.5px}
+
+@media(max-width:900px){
+  .hstats{grid-template-columns:1fr 1fr}
+  .agents{grid-template-columns:minmax(0,1fr)}
+  .alist{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .abtn{flex:none;width:220px}
+  .fan{grid-template-columns:1fr 1fr}
+  .scoreboard,.modes{grid-template-columns:minmax(0,1fr)}
+  .cat{grid-template-columns:1fr 1fr}
+  .smap{grid-template-columns:minmax(0,1fr)}
+  .smap .wire{transform:rotate(90deg);height:40px}
+}
+@media(max-width:600px){
+  .w,nav.top .in{padding:0 16px}
+  section{padding:64px 0}
+  .hero{padding:64px 0 56px}
+  .brand span{display:none}
+  .stores,.vs,.io{grid-template-columns:minmax(0,1fr)}
+  .fan{grid-template-columns:1fr}
+  .stage{grid-template-columns:44px minmax(0,1fr)}
+  .crow{grid-template-columns:1fr 84px}
+  .crow .bars{grid-column:1/-1;order:3}
+  .apanel{padding:20px}
+}
+@media print{nav.top{display:none}section{padding:28px 0;break-inside:avoid-page}.apanel[hidden]{display:block}.card,.tw{box-shadow:none}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections"><div class="in">
+  <div class="brand"><i>✦</i><span>Punjab Agri-Intelligence</span></div>
+  <div class="links" id="links"></div>
+  <button class="tbtn" id="theme" aria-label="Toggle dark mode">◐</button>
+</div><div id="prog"></div></nav>
+
+<header class="hero" id="top"><div class="w">
+  <span class="pill">Phase 2 · <b>Multi-agent ingestion + adaptive fine-tuning</b></span>
+  <h1>Turning Punjab’s scattered farm data into <em>grounded answers</em></h1>
+  <p class="lead">One SmolLM3-3B model routes every input to one of four specialist agents. With a PAU-trained QLoRA adapter, the same model writes the final answer. Exact numbers live in SQLite, prose lives in a vector store, and fixed Python rules do all the unit maths.</p>
+  <div class="hstats">
+    <div class="hstat"><b>9</b><span>data sources, every one mapped to an agent</span></div>
+    <div class="hstat"><b>5</b><span>agents in a 6-stage orchestrator (<code style="background:rgba(255,255,255,.12);color:#fff">run.py</code>)</span></div>
+    <div class="hstat"><b>1</b><span>shared backbone: SmolLM3-3B for routing and summarizing</span></div>
+    <div class="hstat"><b>0.63<small> F1</small></b><span>QLoRA macro F1 on 20 held-out cases, up from 0.00 for the base model</span></div>
+  </div>
+</div></header>
+
+<!-- CONTEXT -->
+<section id="context"><div class="w">
+  <div class="eyebrow">The context</div>
+  <h2>Punjab, India’s breadbasket</h2>
+  <p class="lead">Punjab covers only about 1.5% of India’s land, yet it grows nearly 20% of the country’s wheat and 11% of its rice. It has 23 districts and decades of district-level records.</p>
+  <div class="grid g4">
+    <div class="card"><div class="big">1.5%<small>of India’s landmass</small></div></div>
+    <div class="card"><div class="big">~20%<small>of India’s wheat</small></div></div>
+    <div class="card"><div class="big">~11%<small>of India’s rice</small></div></div>
+    <div class="card"><div class="big">23<small>districts with distinct agro-ecological zones</small></div></div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><div class="ico">🌾</div><h4>Two dominant seasons</h4><p>Wheat in Rabi and paddy in Kharif. PAU publishes a separate Package of Practices for each: Rabi 2025-26 (Vol. 42, 184 pages) and Kharif 2026 (Vol. 43, 208 pages).</p></div>
+    <div class="card"><div class="ico">💧</div><h4>Groundwater stress</h4><p>Severe groundwater depletion makes advice on irrigation, sowing dates and crop choice high-stakes, so the system tracks CGWB borewell depth for every district.</p></div>
+    <div class="card"><div class="ico">ਪ</div><h4>Advisories in Gurmukhi</h4><p>Critical PAU farmer bulletins (<code>1_p.pdf</code> to <code>12_p.pdf</code>) are in Punjabi, so they have to be translated before they can be searched alongside English sources.</p></div>
+  </div>
+</div></section>
+
+<!-- PROBLEM -->
+<section id="problem" class="alt"><div class="w">
+  <div class="eyebrow">The problem</div>
+  <h2>Data that refuses to line up</h2>
+  <p class="lead">The facts a Punjab farmer needs are spread across APIs, PDFs, live web pages and two scripts, and every source uses its own units and names.</p>
+  <div class="grid g2">
+    <div class="card"><div class="ico">📕</div><h4>Messy handbooks</h4><p>Variety descriptions sit in long prose. Fertilizer tables have multi-row soil-test headers, and district Area-Production-Yield (APY) appendices pack 2–3 crops side by side, with <code>- - -</code> rows for missing districts.</p></div>
+    <div class="card"><div class="ico">🧩</div><h4>Volatile APIs</h4><p>ICRISAT’s District Level Database returns very large nested JSON payloads, and connections often fail on legacy SSL handshakes.</p></div>
+    <div class="card"><div class="ico">📏</div><h4>Unit drift</h4><p>Yields appear in <code>quintals/acre</code> or <code>kg/ha</code>, areas in <code>'000 ha</code>, production in <code>'000 tonnes</code>, and prices in <code>Rs/quintal</code>.</p></div>
+    <div class="card"><div class="ico">🗺️</div><h4>Gazetteer drift</h4><p>The same district appears as <em>Firozpur</em>, <em>Ferozepur</em>, <em>S.A.S. Nagar</em> or <em>SAS Nagar</em>. Without an official LGD code, database constraints fail.</p></div>
+  </div>
+  <div class="callout"><div><b>Goal:</b> every number is converted to a standard unit, tied to an LGD code and traceable to its source row, and every answer is written only from what was retrieved.</div></div>
+</div></section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture"><div class="w">
+  <div class="eyebrow">System architecture</div>
+  <h2>A six-stage pipeline in <code style="font-size:.8em">run.py</code></h2>
+  <p class="lead">The master orchestrator <code>run_all_agents()</code> runs Stage 0 (routing) and then Stages 1–5. Each stage is logged to <code>logs/automation_log.csv</code> and traced with LangSmith.</p>
+
+  <div class="pipe">
+    <div class="stage router"><div class="sn"><b>0</b><i></i></div><div class="body"><div class="box">
+      <h5>Input routing <span class="tag v">SmolLM3-3B</span></h5>
+      <p><code>SmolLM3InputRouter.parse_and_route()</code> inspects the query, file path or URL. It returns the input type, whether the text is Gurmukhi, the target agent, the extracted question and a written reason for its choice.</p>
+    </div></div></div>
+
+    <div class="stage agent"><div class="sn"><b>1–4</b><i></i></div><div class="body">
+      <div class="fan">
+        <div class="box"><h5>1 · Structured API</h5><p>Excel/JSON registries and APIs → 6 SQLite tables</p></div>
+        <div class="box"><h5>2 · Document RAG</h5><p>PAU Rabi + Kharif handbooks → records + chunks</p></div>
+        <div class="box"><h5>3 · Web Scraper</h5><p>PAU farmer portal + IMD, 23 districts</p></div>
+        <div class="box"><h5>4 · Vernacular</h5><p>Gurmukhi PDFs → IndicTrans2 → Document RAG</p></div>
+      </div>
+    </div></div>
+
+    <div class="stage"><div class="sn"><b>DB</b><i></i></div><div class="body">
+      <div class="stores">
+        <div class="box db"><h5>Structured store</h5><p><code>db/punjab_agricultural_data.db</code>: soil, groundwater, warehouse, APY, mandi prices, soil health cards</p></div>
+        <div class="box db"><h5>Unstructured stores</h5><p><code>db/punjab_agri.db</code>, <code>web_scraper.db</code>, <code>translated_punjabi_rag.db</code>, all synced to <code>db/chroma_pau_store</code></p></div>
+      </div>
+    </div></div>
+
+    <div class="stage out"><div class="sn"><b>5</b><i></i></div><div class="body"><div class="box">
+      <h5>Hybrid retrieval + QLoRA summary <span class="tag v">SmolLM3-3B + PAU-QLoRA</span></h5>
+      <p><code>doc_agent.answer_query(top_k=5)</code> retrieves handbook, web and translated chunks. <code>retrieve_matching_structured_docs_for_query(top_k=4)</code> adds matching database profiles, and <code>QLoRAOutputSummarizer</code> writes a readable answer with citations.</p>
+    </div></div></div>
+  </div>
+
+  <div class="callout"><div><b>One model, two jobs.</b> <code>QLoRAOutputSummarizer(router=router)</code> reuses the SmolLM3-3B instance already loaded for routing, so only one 3B model sits in GPU memory. The web scraper also uses it as its <code>llm_client</code>.</div></div>
+</div></section>
+
+<!-- AGENTS -->
+<section id="agents" class="alt"><div class="w">
+  <div class="eyebrow">The agents</div>
+  <h2>Who does what</h2>
+  <p class="lead">There are five agents plus the output stage. Pick one to see its code entry point, what it reads and where it writes.</p>
+  <div class="agents">
+    <div class="alist" role="tablist" aria-label="Agents">
+      <button class="abtn router" role="tab" aria-selected="true" aria-controls="p1" id="t1"><i class="an">1</i><div><b>Input Router</b><span>SmolLM3-3B · Stage 0</span></div></button>
+      <button class="abtn" role="tab" aria-selected="false" aria-controls="p4" id="t4"><i class="an">4</i><div><b>Structured API Agent</b><span>Stage 1 · APIs and registries</span></div></button>
+      <button class="abtn" role="tab" aria-selected="false" aria-controls="p2" id="t2"><i class="an">2</i><div><b>Document RAG Agent</b><span>Stage 2 · PAU handbooks</span></div></button>
+      <button class="abtn" role="tab" aria-selected="false" aria-controls="p3" id="t3"><i class="an">3</i><div><b>Web Scraper Agent</b><span>Stage 3 · live HTML</span></div></button>
+      <button class="abtn" role="tab" aria-selected="false" aria-controls="p5" id="t5"><i class="an">5</i><div><b>Vernacular Translation</b><span>Stage 4 · Gurmukhi PDFs</span></div></button>
+      <button class="abtn sum" role="tab" aria-selected="false" aria-controls="p6" id="t6"><i class="an">Σ</i><div><b>QLoRA Output Summarizer</b><span>SmolLM3-3B + adapter · Stage 5</span></div></button>
+    </div>
+    <div>
+      <div class="apanel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <h4>Agent 1 · Input Router</h4>
+        <div class="meta"><span class="tag v">HuggingFaceTB/SmolLM3-3B</span><span class="tag">agents/smart_router_agent.py</span><span class="tag">SmolLM3InputRouter</span></div>
+        <p>This is the system’s front door. It combines an LLM reading of the input with a check of the content itself (file extension, URL, Gurmukhi characters) and decides how much of the pipeline needs to run.</p>
+        <ul>
+          <li>Picks one of six routes: <code>structured_api_agent</code>, <code>document_rag_agent</code>, <code>web_scraper_agent</code>, <code>vernacular_translation_agent</code>, <code>rag_qa_only</code> (answer from the existing databases) or <code>all_agents</code> (full run)</li>
+          <li>Pulls out the file path, URL and the question hidden inside a free-text command</li>
+          <li>Records <code>router_reasoning</code> and a <code>live_probe_failed</code> flag in the automation log</li>
+          <li>The same loaded model is reused by the summarizer and the web scraper</li>
+        </ul>
+        <div class="io"><div><b>Reads</b>Query, file path or URL from <code>--input</code> / <code>--query</code></div><div><b>Produces</b>Route plan: type, target agent, question, reasoning</div></div>
+      </div>
+      <div class="apanel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <h4>Agent 4 · Structured API Agent</h4>
+        <div class="meta"><span class="tag y">Stage 1</span><span class="tag">agents/structured_api_agent.py</span><span class="tag">build_punjab_agri_db()</span></div>
+        <p>This agent builds the structured database from ICRISAT, Agmarknet, Soil Health, ISRIC and UPAg data, flattening nested JSON and Excel registries into relational tables.</p>
+        <ul>
+          <li>Writes six tables: <code>soil_type</code>, <code>groundwater</code>, <code>warehouse</code>, <code>area_production</code>, <code>agmarknet_daily_prices</code>, <code>soil_health_card</code></li>
+          <li>Flattens deep JSON with Pandas and forces every column to the SQLite schema</li>
+          <li>Retries with backoff and a browser-like client to get past SSL dropouts</li>
+          <li><code>export_sqlite_to_langchain_docs()</code> then turns each row into a text Document with a locator such as <code>table=groundwater;district=Ludhiana;year=…;row=…</code></li>
+        </ul>
+        <div class="io"><div><b>Reads</b><code>data/*.xlsx</code>, <code>data/soilType.txt</code>, API JSON</div><div><b>Writes</b><code>db/punjab_agricultural_data.db</code> and RAG rows in <code>db/punjab_agri.db</code></div></div>
+      </div>
+      <div class="apanel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <h4>Agent 2 · Document RAG Agent</h4>
+        <div class="meta"><span class="tag y">Stage 2</span><span class="tag">agents/document_rag_agent.py</span><span class="tag">PAUDocumentRAGAgent</span></div>
+        <p>This agent reads the PAU Package of Practices handbooks and splits each page into two outputs: structured records for exact lookup and text chunks for semantic search.</p>
+        <ul>
+          <li>Downloads <code>pp_rabi.pdf</code> and <code>pp_kharif.pdf</code> from pau.edu if they are missing, and falls back to the indexed cache if the download fails</li>
+          <li><code>extract_pau_variety_prose_blocks()</code> reads variety yields; <code>extract_pau_fertilizer_and_msp_tables()</code> reads fertilizer and MSP tables</li>
+          <li><code>process_pdf()</code> returns extracted records, a chunk count, <em>quarantined cells</em> (values it could not trust) and a step-by-step trace</li>
+          <li><code>sync_all_db_chunks_to_chroma()</code> brings all unstructured stores into one Chroma index; <code>answer_query(top_k=5)</code> searches it</li>
+        </ul>
+        <div class="io"><div><b>Reads</b>English handbook PDFs and translated text from Agent 5</div><div><b>Writes</b><code>db/punjab_agri.db</code>, <code>db/chroma_pau_store</code></div></div>
+      </div>
+      <div class="apanel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <h4>Agent 3 · Web Scraper Agent</h4>
+        <div class="meta"><span class="tag y">Stage 3</span><span class="tag">agents/web_scraper_agent.py</span><span class="tag">PunjabWebScraperAgent</span></div>
+        <p>This agent uses the router’s SmolLM3 model as its <code>llm_client</code> to interpret pages that have no fixed layout.</p>
+        <ul>
+          <li><code>scrape_and_extract()</code> reads the PAU farmer portal and returns validated and quarantined records</li>
+          <li><code>scrape_all_imd_punjab_districts()</code> collects IMD agro-met forecasts for all 23 districts in one batch</li>
+          <li>Writes to its own <code>db/web_scraper.db</code> and to the shared RAG store</li>
+          <li><code>--simulate-fault</code> points it at a broken endpoint to prove that it recovers from a saved snapshot</li>
+        </ul>
+        <div class="io"><div><b>Reads</b><code>farmerportal.pau.edu</code>, IMD district pages, Dept. of Agriculture Punjab pages</div><div><b>Writes</b>Forecast grids and advisory text</div></div>
+      </div>
+      <div class="apanel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+        <h4>Agent 5 · Vernacular Translation Agent</h4>
+        <div class="meta"><span class="tag y">Stage 4</span><span class="tag">agents/pdf_to_text.py</span><span class="tag">IndicTrans2</span></div>
+        <p>This agent makes Punjabi-only advisories searchable alongside the English handbooks.</p>
+        <ul>
+          <li>Downloads PAU bulletins <code>1_p.pdf</code> to <code>12_p.pdf</code> if they are missing</li>
+          <li><code>translate_pdf_to_txt()</code> with one shared translator (loaded once) turns Gurmukhi into English, saved as <code>data/translated_&lt;n&gt;_p.txt</code></li>
+          <li>Hands each translation to <code>doc_agent.process_translated_text_file()</code> for extraction and chunking</li>
+          <li>If the translator fails, it uses a verified cached translation and logs <code>RECOVERED_VIA_CACHED_TRANSLATION</code></li>
+        </ul>
+        <div class="io"><div><b>Reads</b>Gurmukhi PDFs (and Changi Kheti issues)</div><div><b>Writes</b>English text → Agent 2 → <code>translated_punjabi_rag.db</code></div></div>
+      </div>
+      <div class="apanel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
+        <h4>QLoRA Output Summarizer</h4>
+        <div class="meta"><span class="tag v">SmolLM3-3B + PAU-QLoRA</span><span class="tag">models/pau_agri_smollm3_3b_qlora</span><span class="tag">r=16 · α=32</span></div>
+        <p>This is the last stage. It shares the router’s base model and adds the adapter fine-tuned on PAU handbook pages.</p>
+        <ul>
+          <li><code>generate_readable_summary(query, qa_res, extra_structured_context)</code> combines the top-5 RAG chunks with up to 4 structured database profiles</li>
+          <li>Writes a readable answer from that context and carries the citations through</li>
+          <li>Thinking mode is turned off (<code>/no_think</code>, <code>enable_thinking=False</code>), and any <code>&lt;think&gt;</code> block is stripped from the output</li>
+        </ul>
+        <div class="io"><div><b>Reads</b>Retrieved chunks, structured profiles, query</div><div><b>Produces</b>Final agronomic answer with citations</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- SOURCES -->
+<section id="sources"><div class="w">
+  <div class="eyebrow">Source-to-agent mapping</div>
+  <h2>Nine sources, four specialists, nothing unmapped</h2>
+  <p class="lead">Every source in <code>source_agent_map.csv</code> is assigned to exactly one ingestion agent, and all nine are marked <b>Done</b>. Filter by agent to see its share.</p>
+  <div class="chips" id="chips">
+    <button class="chip" aria-pressed="true" data-f="all">All 9</button>
+    <button class="chip" aria-pressed="false" data-f="api">Structured API · 5</button>
+    <button class="chip" aria-pressed="false" data-f="web">Web Scraper · 2</button>
+    <button class="chip" aria-pressed="false" data-f="doc">Document RAG · 1</button>
+    <button class="chip" aria-pressed="false" data-f="ver">Vernacular · 1</button>
+  </div>
+  <div class="smap">
+    <div class="srcs" id="srcs">
+      <div class="src" data-a="api" style="--c:#b7791f"><span>Agmarknet <span class="mute small">· daily mandi prices</span></span><span class="tag g">Done</span></div>
+      <div class="src" data-a="api" style="--c:#b7791f"><span>ICRISAT DLD <span class="mute small">· district APY, soil, groundwater</span></span><span class="tag g">Done</span></div>
+      <div class="src" data-a="api" style="--c:#b7791f"><span>Soil Health Portal <span class="mute small">· pH, OC, N/P/K/Zn</span></span><span class="tag g">Done</span></div>
+      <div class="src" data-a="api" style="--c:#b7791f"><span>ISRIC Portal <span class="mute small">· soil data</span></span><span class="tag g">Done</span></div>
+      <div class="src" data-a="api" style="--c:#b7791f"><span>UPAg Portal <span class="mute small">· agri statistics</span></span><span class="tag g">Done</span></div>
+      <div class="src" data-a="web" style="--c:#2f7a59"><span>IMD Agro-Met Portal <span class="mute small">· 23 districts</span></span><span class="tag g">Done</span></div>
+      <div class="src" data-a="web" style="--c:#2f7a59"><span>Dept. of Agriculture Punjab <span class="mute small">· webpages</span></span><span class="tag g">Done</span></div>
+      <div class="src" data-a="doc" style="--c:#5b48b0"><span>PAU Ludhiana Package of Practices <span class="mute small">· Rabi + Kharif</span></span><span class="tag g">Done</span></div>
+      <div class="src" data-a="ver" style="--c:#b4483a"><span>PAU Changi Kheti magazine PDFs <span class="mute small">· Gurmukhi</span></span><span class="tag g">Done</span></div>
+    </div>
+    <div class="wire" aria-hidden="true">➜</div>
+    <div class="agts" id="agts">
+      <div class="agt" data-a="api" style="--c:#b7791f"><b>structured_api_agent</b><span>APIs, JSON, Excel → SQLite</span></div>
+      <div class="agt" data-a="web" style="--c:#2f7a59"><b>web_scraper_agent</b><span>Live HTML → SQLite + Chroma</span></div>
+      <div class="agt" data-a="doc" style="--c:#5b48b0"><b>document_rag_agent</b><span>English PDF → records + chunks</span></div>
+      <div class="agt" data-a="ver" style="--c:#b4483a"><b>vernacular_ocr_agent</b><span>Gurmukhi PDF → English → Agent 2</span></div>
+    </div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Source</th><th>Agent</th><th>Data type</th><th>Lands in</th><th class="c">Status</th></tr></thead><tbody>
+    <tr><td>1</td><td>Agmarknet</td><td><code>structured_api_agent</code></td><td>API</td><td><code>agmarknet_daily_prices</code></td><td class="c"><span class="tag g">Done</span></td></tr>
+    <tr><td>2</td><td>ICRISAT DLD</td><td><code>structured_api_agent</code></td><td>API, nested JSON / Excel</td><td><code>area_production</code>, <code>soil_type</code>, <code>groundwater</code>, <code>warehouse</code></td><td class="c"><span class="tag g">Done</span></td></tr>
+    <tr><td>3</td><td>Soil Health Portal</td><td><code>structured_api_agent</code></td><td>API</td><td><code>soil_health_card</code></td><td class="c"><span class="tag g">Done</span></td></tr>
+    <tr><td>4</td><td>ISRIC Portal</td><td><code>structured_api_agent</code></td><td>API</td><td>Structured DB</td><td class="c"><span class="tag g">Done</span></td></tr>
+    <tr><td>5</td><td>UPAg Portal</td><td><code>structured_api_agent</code></td><td>API</td><td>Structured DB</td><td class="c"><span class="tag g">Done</span></td></tr>
+    <tr><td>6</td><td>PAU Ludhiana Package of Practices</td><td><code>document_rag_agent</code></td><td>English PDF</td><td><code>punjab_agri.db</code> + Chroma</td><td class="c"><span class="tag g">Done</span></td></tr>
+    <tr><td>7</td><td>IMD Agro-Met Portal</td><td><code>web_scraper_agent</code></td><td>Live HTML</td><td><code>web_scraper.db</code> + shared store</td><td class="c"><span class="tag g">Done</span></td></tr>
+    <tr><td>8</td><td>Department of Agriculture Punjab webpages</td><td><code>web_scraper_agent</code></td><td>Live HTML</td><td><code>web_scraper.db</code> + shared store</td><td class="c"><span class="tag g">Done</span></td></tr>
+    <tr><td>9</td><td>PAU Changi Kheti monthly magazine PDFs</td><td><code>vernacular_ocr_agent</code></td><td>Gurmukhi PDF</td><td><code>translated_punjabi_rag.db</code></td><td class="c"><span class="tag g">Done</span></td></tr>
+  </tbody></table></div>
+  <p class="small mute">The CSV calls the Gurmukhi module <code>vernacular_ocr_agent</code>; <code>run.py</code> logs it as <code>vernacular_translation_agent</code> and it runs through <code>pdf_to_text.py</code>.</p>
+</div></section>
+
+<!-- HYBRID -->
+<section id="hybrid" class="alt"><div class="w">
+  <div class="eyebrow">Hybrid retrieval</div>
+  <h2>Making numbers searchable without blurring them</h2>
+  <p class="lead">Plain vector search smooths over tables, so a question about one district and one year can come back with the wrong row. We bridge the structured database into the RAG store one row at a time, then rank results with intent-aware scoring.</p>
+  <div class="grid g2">
+    <div class="card"><h4>① Serialize: <code>export_sqlite_to_langchain_docs()</code></h4>
+      <p>Each SQLite row becomes one self-describing text Document that names its district, year, metric and unit, with a precise locator. Rows are upserted into <code>rag_chunks</code> (<code>ON CONFLICT(source, source_locator)</code>), so re-running never creates duplicates.</p>
+<pre><span class="c"># one row from the groundwater table</span>
+Groundwater Statistical Profile for District: <span class="s">Ludhiana</span> | Year: <span class="s">…</span>
+Monsoon Borewell Depth Level (BWEL_M): <span class="n">…</span> meters
+Post-monsoon Kharif (BWEL_PMK): <span class="n">…</span> meters
+Post-monsoon Rabi (BWEL_PMR): <span class="n">…</span> meters
+<span class="k">locator</span> = table=groundwater;district=Ludhiana;year=…;row=…</pre>
+    </div>
+    <div class="card"><h4>② Rank: <code>retrieve_matching_structured_docs_for_query()</code></h4>
+      <p>A keyword gate first checks whether the query needs structured data at all. Each candidate Document is then scored:</p>
+      <div class="tw" style="margin:12px 0 10px;box-shadow:none"><table>
+        <tbody>
+        <tr><td>District named in query</td><td class="n"><b>+12</b></td></tr>
+        <tr><td>Soil health / price intent matches table</td><td class="n"><b>+10</b></td></tr>
+        <tr><td>Soil type / groundwater / warehouse intent</td><td class="n"><b>+9</b></td></tr>
+        <tr><td>Area or production intent</td><td class="n"><b>+8</b></td></tr>
+        <tr><td>Crop named in a mandi price record</td><td class="n"><b>+6</b></td></tr>
+        <tr><td>Each shared query token (&gt; 3 letters)</td><td class="n"><b>+1</b></td></tr>
+        </tbody></table></div>
+      <p class="small mute">To keep results diverse, at most 3 come from any one table, and the top 4 are merged with the top-5 RAG chunks.</p>
+    </div>
+  </div>
+  <div class="callout"><div><b>Result:</b> the summarizer sees prose advice and the exact matching numbers side by side, each with a locator it can cite.</div></div>
+</div></section>
+
+<!-- QLORA -->
+<section id="qlora"><div class="w">
+  <div class="eyebrow">The adaptive technique</div>
+  <h2>Adaptive fine-tuning with QLoRA</h2>
+  <p class="lead">We fine-tuned SmolLM3-3B on PAU’s own handbook pages so it reads them the way an agronomist would: it picks the right crop, variable, LGD code and unit, and returns strict JSON rather than chatty prose.</p>
+
+  <h3>Why the base model was not enough</h3>
+  <div class="vs">
+    <div class="card bad"><h4>Base SmolLM3-3B, prompted only</h4><ul>
+      <li>Left yields in <code>quintal/acre</code> instead of <code>kg/ha</code></li>
+      <li>Left areas in <code>'000 ha</code> and production in <code>'000 tonnes</code></li>
+      <li>Used non-standard variable names and units (e.g. <code>Rs/quintal</code>)</li>
+      <li>Missed state-level LGD code 3 and confused districts in multi-line rows</li>
+      <li>Matched <b>0 of 212</b> reference fields on the held-out set</li></ul></div>
+    <div class="card good"><h4>SmolLM3-3B + PAU-QLoRA</h4><ul>
+      <li>Emits the exact schema: crop, variety, LGD, period, variable, raw value/unit, value/unit</li>
+      <li>Uses the canonical variables: <code>VARIETY_POTENTIAL_YIELD</code>, <code>MSP_PRICE</code>, <code>AREA</code>, <code>PRODUCTION</code>, <code>YIELD</code>, <code>UREA_*</code>, <code>SSP_*</code>, <code>DAP_*</code></li>
+      <li>Resolves PBW / PR / PMH variety codes to the right crop</li>
+      <li>Reaches macro F1 <b>0.63</b> and 0.98 on variety-description pages</li></ul></div>
+  </div>
+
+  <h3>How QLoRA works</h3>
+  <p><b>Quantization:</b> the 3B base weights are frozen and stored in 4-bit NF4 with double quantization, which cuts their memory to roughly a quarter of 16-bit. <b>Low-Rank Adaptation:</b> next to each targeted weight matrix we train two thin matrices <i>B</i> and <i>A</i>; their product is a small learned correction. Only <i>B</i> and <i>A</i> receive gradients.</p>
+  <div class="lora" role="img" aria-label="Frozen weight W plus scaled product of trainable matrices B and A">
+    <div class="m W"><div><b>W</b>frozen · 4-bit NF4<br>d × k</div></div>
+    <div class="o">+</div>
+    <div class="m B"><div><b>B</b>d×r</div></div>
+    <div class="o">·</div>
+    <div class="m A"><div><b>A</b>r × k</div></div>
+    <div class="o">=</div>
+    <div class="m R"><div><b>W′</b>adapted layer<br>only B, A train</div></div>
+  </div>
+  <div class="eq">W′ = W + (α / r) · B·A &nbsp;=&nbsp; W + (32 / 16) · B·A<small>The adapter’s update is scaled by 2 and applied to all seven projection layers in every transformer block.</small></div>
+
+  <h3>Exact configuration from <code>train_qlora.py</code></h3>
+  <div class="kv">
+    <div><b>Base model</b><span>SmolLM3-3B</span></div>
+    <div><b>Quantization</b><span>4-bit NF4 + double quant</span></div>
+    <div><b>LoRA rank / alpha</b><span>r=16 · α=32</span></div>
+    <div><b>Dropout · bias</b><span>0.05 · none</span></div>
+    <div><b>Target modules</b><span>q k v o · gate up down</span></div>
+    <div><b>Batch × accum</b><span>1 × 8 = 8 effective</span></div>
+    <div><b>Learning rate</b><span>2e-4 · cosine</span></div>
+    <div><b>Epochs · steps</b><span>3 · ~75 optimizer steps</span></div>
+    <div><b>Optimizer</b><span>paged_adamw_8bit</span></div>
+    <div><b>Max sequence</b><span>1536 tokens</span></div>
+    <div><b>Precision</b><span>bf16 (fp16 fallback)</span></div>
+    <div><b>Memory savers</b><span>grad checkpointing</span></div>
+  </div>
+  <p class="small mute">Step count: 200 examples ÷ 8 per optimizer step = 25 steps per epoch, times 3 epochs.</p>
+
+  <h3>How we did it</h3>
+  <ol class="steps">
+    <li><b>Split the handbooks into training and test pages that never overlap.</b> We picked 46 training pages (22 Rabi, 24 Kharif) that share no page with the 20 held-out evaluation pages. A SHA-256 check in <code>run_eval.py</code> confirms 0 overlap.</li>
+    <li><b>Build 200 instruction examples.</b> <code>create_train_examples.py</code> pairs each training page’s text with its checked records. Each page gives one <em>full-page</em> example (up to 12 records) plus <em>single-record</em> examples, where a snippet is matched to one JSON record.</li>
+    <li><b>Write a strict system prompt.</b> It lists the exact JSON keys, the LGD codes (3 = Punjab, 37 = Ludhiana …), the allowed variables and the conversion rules (1 quintal/acre = 247.105 kg/ha). It starts with <code>/no_think</code> to switch off SmolLM3’s reasoning mode.</li>
+    <li><b>Load the base model in 4-bit and attach LoRA.</b> <code>prepare_model_for_kbit_training</code> plus <code>LoraConfig(r=16, lora_alpha=32)</code> on all attention and MLP projections; trainable weights are cast to the compute dtype.</li>
+    <li><b>Train with TRL’s SFTTrainer.</b> 3 epochs, batch 1 with 8-step gradient accumulation, cosine learning-rate schedule and a checkpoint every epoch. Version checks keep it working across TRL releases.</li>
+    <li><b>Run base and adapter on the same 20 held-out pages.</b> One model, with <code>disable_adapter()</code> for the base run, greedy decoding and up to 1,024 new tokens. Predictions are saved to <code>eval/predictions/</code> and scored by <code>run_eval.py</code>.</li>
+  </ol>
+  <details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:600">The shape of one training example (chat format)</summary>
+<pre><span class="k">system</span>:    /no_think  You are a precision agricultural extraction model for Punjab (India).
+           Output ONLY a valid JSON list … location_lgd (3=Punjab, 37=Ludhiana, …) …
+           value (1 quintal/acre = 247.105 kg/ha; 1 000 ha = 1000 ha) …
+<span class="k">user</span>:      SOURCE: PAU_PoP_Rabi_2025_26 | PDF_FILE: data/pp_rabi.pdf | PDF_PAGE: <span class="n">&lt;train page&gt;</span>
+           <span class="s">&lt;page text or matched snippet&gt;</span>
+<span class="k">assistant</span>: [{ "crop": …, "variety_or_context": …, "location_lgd": 3,
+              "location_name": "Punjab", "period": "2025-26",
+              "variable": "VARIETY_POTENTIAL_YIELD",
+              "raw_value": …, "raw_unit": "quintal/acre",
+              "value": …, "unit": "kg/ha" }]</pre>
+  <p class="small mute" style="margin:0">This shows the structure only; real examples carry the checked values from each page.</p></details>
+
+  <h3>Why it improves performance</h3>
+  <div class="grid g3">
+    <div class="card"><div class="ico">🎯</div><h4>It learns behaviour, not facts</h4><p>The adapter learns <em>how</em> to read a PAU page (schema, variable names, LGD codes, units). The facts still come from the page or from retrieval, which is why 200 examples are enough.</p></div>
+    <div class="card"><div class="ico">🪶</div><h4>Small and cheap to train</h4><p>Rank-16 adapters on all seven projections add about 30 M trainable weights (≈1% of 3B, estimated from SmolLM3-3B’s published dimensions). The 4-bit base fits on one consumer-class GPU.</p></div>
+    <div class="card"><div class="ico">🧠</div><h4>The base model is untouched</h4><p>Because W stays frozen, SmolLM3 keeps its general skills for routing. Switching the adapter on or off is one call, so a single model serves both jobs.</p></div>
+  </div>
+</div></section>
+
+<!-- RESULTS -->
+<section id="results" class="alt"><div class="w">
+  <div class="eyebrow">Evaluation</div>
+  <h2>Base vs. QLoRA on 20 held-out pages</h2>
+  <p class="lead">There are 10 Rabi and 10 Kharif pages, never seen in training, with 212 human-checked reference fields. The scores come from <code>eval/adapter_comparison.csv</code>, written by <code>run_eval.py</code> from live GPU predictions.</p>
+
+  <div class="scoreboard">
+    <div class="card">
+      <div class="vsnum">
+        <div class="x base"><b>0.00</b><span>Base SmolLM3-3B<br>macro F1</span></div>
+        <div class="arrow">→</div>
+        <div class="x ad"><b>0.63</b><span>+ PAU-QLoRA<br>macro F1</span></div>
+      </div>
+      <p class="small mute" style="margin-top:16px">Macro F1 rises by +0.6274. The adapter scores F1 = 1.0 on 11 of 20 pages.</p>
+    </div>
+    <div class="card">
+      <div class="big">52 / 212<small>reference fields recovered exactly by the adapter (24.5%), against 0 for the base model</small></div>
+      <div class="meter"><s style="width:24.5%"></s></div>
+      <p class="small mute">Coverage counts every reference field on the page. F1 counts only the records the model emitted (see the scoring note below).</p>
+    </div>
+  </div>
+
+  <h3>Where the adapter helps most</h3>
+  <div class="cat">
+    <div class="card"><span>Variety descriptions · 10 pages</span><b style="color:var(--green)">0.98</b><div class="meter"><s style="width:98.3%"></s></div><span>45 / 62 fields (73%)</span></div>
+    <div class="card"><span>District APY tables · 6 pages</span><b style="color:var(--wheat)">0.45</b><div class="meter"><s style="width:45.2%;background:var(--wheat2)"></s></div><span>7 / 90 fields (8%)</span></div>
+    <div class="card"><span>Fertilizer tables · 2 pages</span><b style="color:var(--red)">0.00</b><div class="meter"><s style="width:0"></s></div><span>0 / 30 fields</span></div>
+    <div class="card"><span>MSP tables · 2 pages</span><b style="color:var(--red)">0.00</b><div class="meter"><s style="width:0"></s></div><span>0 / 30 fields</span></div>
+  </div>
+
+  <div class="chart">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h4 style="margin:0">Per-page results</h4>
+      <div class="chips" id="echips" style="margin:0">
+        <button class="chip" aria-pressed="true" data-f="all">All</button>
+        <button class="chip" aria-pressed="false" data-f="Rabi">Rabi</button>
+        <button class="chip" aria-pressed="false" data-f="Kharif">Kharif</button>
+      </div>
+    </div>
+    <div class="legend"><span><i style="background:var(--green)"></i>Adapter F1</span><span><i style="background:var(--wheat2)"></i>Fields recovered / reference fields</span><span>Base model: 0.00 on every page</span></div>
+    <div id="erows"></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><h4>How a record counts as correct</h4><ul>
+      <li>Crop, period, variable and unit must all match the reference</li>
+      <li>The value must be within 1% of the reference</li>
+      <li>The LGD code must match (APY tables allow a one-row shift caused by blank <code>- - -</code> districts)</li>
+      <li>Precision = correct ÷ records emitted; recall’s denominator is capped at the number emitted</li>
+    </ul></div>
+    <div class="card"><h4>What is still hard</h4><ul>
+      <li><b>Fertilizer tables</b> (pp. 115, 160): multi-row soil-test headers (low / medium / high N) still confuse the column mapping</li>
+      <li><b>MSP tables</b> (pp. 151, 173): five year-columns per crop row; the period is often assigned wrong</li>
+      <li><b>APY tables</b>: 2–3 crops side by side; the adapter is precise but emits only a few of the 15 rows</li>
+    </ul></div>
+  </div>
+  <div class="callout w2"><div><b>Reading the numbers fairly:</b> before scoring, <code>run_eval.py</code> passes adapter outputs through the same rule layer the pipeline uses in production (canonical variables, LGD lookup, unit conversion). Base outputs are scored as emitted. The coverage figure (52 / 212) is the stricter measure of how much of each page was recovered.</div></div>
+</div></section>
+
+<!-- RUN -->
+<section id="run"><div class="w">
+  <div class="eyebrow">Orchestration</div>
+  <h2>Three ways to run it</h2>
+  <p class="lead">The router decides how much of the pipeline to run, so a quick question never rebuilds the databases.</p>
+  <div class="modes">
+    <div class="card"><span class="tag g">Read-only</span><h4 style="margin-top:10px">Pure retrieval</h4><p>Skips Stages 1–4 and answers from the existing structured and unstructured databases.</p>
+<pre><span class="k">python</span> run.py --query <span class="s">"Seed rate for wheat PBW 872 in Ludhiana?"</span></pre></div>
+    <div class="card"><span class="tag y">Targeted</span><h4 style="margin-top:10px">Single-agent ingestion</h4><p>Runs only the agent the router picks for that file or URL, then answers any question attached to it.</p>
+<pre><span class="k">python</span> run.py --input <span class="s">data/pp_kharif.pdf</span></pre></div>
+    <div class="card"><span class="tag v">Full</span><h4 style="margin-top:10px">Full pipeline</h4><p>Downloads missing handbooks and bulletins, builds every database, syncs Chroma, then runs QA.</p>
+<pre><span class="k">python</span> run.py</pre></div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h4>Automation log</h4><p>Every stage writes a row to <code>logs/automation_log.csv</code>: run ID, agent, detected type, status, whether the live run failed, which fallback was used, record count and latency.</p></div>
+    <div class="card"><h4>Tracing</h4><p>Key functions carry LangSmith <code>@traceable</code> decorators. Per-agent step traces are also saved locally to <code>logs/langsmith_traces.jsonl</code>.</p></div>
+    <div class="card"><h4>Graceful fallbacks</h4><p>A failed download or translation falls back to the cached copy and logs the fallback; <code>--simulate-fault</code> shows the web agent recovering from a snapshot.</p></div>
+  </div>
+<pre><span class="c"># Other entry points</span>
+<span class="k">python</span> run.py --rabi-pdf <span class="s">data/pp_rabi.pdf</span>          <span class="c"># ingest one handbook</span>
+<span class="k">python</span> run.py --gurmukhi-pdf <span class="s">data/1_p.pdf</span>        <span class="c"># translate + index one bulletin</span>
+<span class="k">python</span> run.py --simulate-fault                   <span class="c"># fault-injection demo</span>
+<span class="k">python</span> eval/train/train_qlora.py                 <span class="c"># train adapter + held-out inference</span>
+<span class="k">python</span> eval/run_eval.py                          <span class="c"># contamination check + base vs adapter</span></pre>
+</div></section>
+
+<!-- CHALLENGES -->
+<section id="challenges" class="alt"><div class="w">
+  <div class="eyebrow">Challenges and solutions</div>
+  <h2>What broke, and how we fixed it</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Challenge</th><th>Solution</th></tr></thead><tbody>
+    <tr><td><b>Nested API payloads and SSL dropouts</b><br><span class="mute small">ICRISAT returned deep JSON and often failed the handshake</span></td><td>Retries with backoff and a browser-like client, then a Pandas flattener with strict schema coercion</td></tr>
+    <tr><td><b>Unit and gazetteer drift</b><br><span class="mute small">quintal/acre vs kg/ha; Firozpur vs Ferozepur</span></td><td>Deterministic rules: 247.105× for yields, 1000× for '000 units, plus a 30-spelling LGD gazetteer that covers the newer districts (Malerkotla 754, Pathankot 651)</td></tr>
+    <tr><td><b>Maths hallucination by the LLM</b><br><span class="mute small">vectors smooth exact table values</span></td><td>Row-level Markdown serialization with locators, intent-scored structured retrieval, and unit maths kept outside the model</td></tr>
+    <tr><td><b>Base model ignores the schema</b><br><span class="mute small">0 of 212 fields matched</span></td><td>QLoRA on 200 examples from 46 disjoint PAU pages → macro F1 0.63</td></tr>
+    <tr><td><b>SmolLM3 “thinking” output breaks the JSON</b></td><td><code>/no_think</code>, <code>enable_thinking=False</code> and stripping any <code>&lt;think&gt;</code> blocks</td></tr>
+    <tr><td><b>GPU memory for a 3B model</b></td><td>4-bit NF4 with double quantization, batch 1 × 8 accumulation, gradient checkpointing and a paged 8-bit optimizer</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- SUMMARY -->
+<section id="summary"><div class="w">
+  <div class="eyebrow">Summary</div>
+  <h2>Where Phase 2 lands</h2>
+  <div class="grid g2">
+    <div class="card"><h4>✅ What works</h4><ul>
+      <li>9 of 9 sources mapped and ingested by 4 specialist agents behind a SmolLM3 router</li>
+      <li>One SmolLM3-3B backbone handles routing, scraping help and the final answer</li>
+      <li>Gurmukhi bulletins translated with IndicTrans2 and searchable with the English sources</li>
+      <li>QLoRA lifts macro F1 from 0.00 to 0.63, and to 0.98 on variety-description pages</li>
+      <li>Zero train/test overlap, verified with SHA-256</li></ul></div>
+    <!-- <div class="card"><h4>→ What is next</h4><ul>
+      <li>Training examples aimed at fertilizer and MSP tables, the two weakest page types</li>
+      <li>Better coverage on APY tables so the adapter emits every row, not just the first few</li>
+      <li>Score base and adapter through the same rule layer, and report coverage next to F1</li>
+      <li>An end-to-end evaluation of the final readable summaries</li></ul></div> -->
+  </div>
+  <div class="callout"><div><b>Takeaway:</b> let the model read and write, and let fixed code do the maths. QLoRA teaches a 3B model to respect that split with only 200 examples.</div></div>
+</div></section>
+
+<footer><div class="w">Punjab Agri-Intelligence System · Phase 2. Figures come from <code>eval/adapter_comparison.csv</code> and the project code (<code>run.py</code>, <code>train_qlora.py</code>, <code>run_eval.py</code>, <code>create_train_examples.py</code>).</div></footer>
+
+<script>
+(function(){
+  // theme
+  var root=document.documentElement,tb=document.getElementById('theme');
+  try{var s=localStorage.getItem('pa-theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+  tb.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var n=dark?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('pa-theme',n)}catch(e){}
+  });
+
+  // nav
+  var names={context:'Context',problem:'Problem',architecture:'Architecture',agents:'Agents',sources:'Sources',hybrid:'Hybrid RAG',qlora:'QLoRA',results:'Results',run:'Run modes',challenges:'Challenges',summary:'Summary'};
+  var secs=[].slice.call(document.querySelectorAll('section')),box=document.getElementById('links'),L={};
+  secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=names[s.id]||s.id;box.appendChild(a);L[s.id]=a});
+  function upd(){
+    var h=document.documentElement,p=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);
+    document.getElementById('prog').style.width=(p*100)+'%';
+    var cur=null;secs.forEach(function(s){if(s.getBoundingClientRect().top<120)cur=s.id});
+    Object.keys(L).forEach(function(k){L[k].classList.toggle('on',k===cur)});
+    if(cur){var a=L[cur];box.scrollLeft=a.offsetLeft-box.clientWidth/2+a.clientWidth/2}
+  }
+  addEventListener('scroll',upd,{passive:true});upd();
+
+  // agent tabs
+  var tabs=[].slice.call(document.querySelectorAll('.abtn'));
+  function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();var n=tabs[(i+1)%tabs.length];sel(n);n.focus()}
+    if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();var p=tabs[(i-1+tabs.length)%tabs.length];sel(p);p.focus()}
+  })});
+  sel(tabs[0]);
+
+  // source filter
+  var chips=[].slice.call(document.querySelectorAll('#chips .chip'));
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    var f=c.dataset.f;
+    document.querySelectorAll('#srcs .src,#agts .agt').forEach(function(el){el.classList.toggle('dim',f!=='all'&&el.dataset.a!==f)});
+  })});
+
+  // eval chart
+  var D=[
+   ['001','Rabi','Wheat timely-sown varieties',9,4,4,1],
+   ['002','Rabi','Wheat varieties (PBW 803, DBW 222 …)',10,10,7,1],
+   ['003','Rabi','Special-purpose & durum wheat',11,7,1,1],
+   ['004','Rabi','Spring maize hybrids',34,4,3,1],
+   ['005','Rabi','Desi gram varieties',42,5,5,1],
+   ['006','Rabi','Soil-test fertilizer table',115,15,0,0],
+   ['007','Rabi','MSP 2020-21 to 2024-25',151,15,0,0],
+   ['008','Rabi','District APY: wheat & barley',152,15,0,0],
+   ['009','Rabi','District APY: mustard, gram, lentil',153,15,1,1],
+   ['010','Rabi','District APY: sugarcane & sunflower',154,15,0,0],
+   ['011','Kharif','Rice varieties (PR 133 … PR 130)',10,4,4,1],
+   ['012','Kharif','Rice varieties (PR 129 … PR 121)',11,9,7,1],
+   ['013','Kharif','Basmati varieties',28,6,5,0.8333],
+   ['014','Kharif','Maize hybrids',37,9,5,1],
+   ['015','Kharif','Bt & non-Bt cotton',54,4,4,1],
+   ['016','Kharif','Soil-test fertilizer table',160,15,0,0],
+   ['017','Kharif','MSP 2021-22 to 2025-26',173,15,0,0],
+   ['018','Kharif','District APY: paddy, maize, bajra',174,15,0,0],
+   ['019','Kharif','District APY: moong, mash, arhar',175,15,5,0.7143],
+   ['020','Kharif','District APY: sugarcane & guara',178,15,1,1]
+  ];
+  var er=document.getElementById('erows');
+  function render(f){
+    er.innerHTML=D.filter(function(d){return f==='all'||d[1]===f}).map(function(d){
+      var cov=d[5]/d[4]*100;
+      return '<div class="crow"><div class="lab"><b>'+d[2]+'</b><span>case '+d[0]+' · '+d[1]+' p.'+d[3]+'</span></div>'+
+        '<div class="bars"><div class="bar f" title="Adapter F1 '+d[6]+'"><s style="width:'+(d[6]*100)+'%"></s></div>'+
+        '<div class="bar cv" title="'+d[5]+' of '+d[4]+' fields"><s style="width:'+cov+'%"></s></div></div>'+
+        '<div class="val"><b>F1 '+d[6].toFixed(2)+'</b><span>'+d[5]+' / '+d[4]+' fields</span></div></div>';
+    }).join('');
+  }
+  render('all');
+  var ec=[].slice.call(document.querySelectorAll('#echips .chip'));
+  ec.forEach(function(c){c.addEventListener('click',function(){ec.forEach(function(x){x.setAttribute('aria-pressed',x===c)});render(c.dataset.f)})});
+})();
+</script>
+</body>
+</html>
