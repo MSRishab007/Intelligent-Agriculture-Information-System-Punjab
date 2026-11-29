@@ -50,7 +50,8 @@ ENV AGRI_QUERY_ENGINE=lite \
     AGRI_LLM_WARMUP=1 \
     AGRI_UPLOAD_DIR=/mnt/workspace/uploads \
     AGRI_UPLOAD_MAX_MB=1024 \
-    AGRI_RATE_LIMIT=1
+    AGRI_RATE_LIMIT=1 \
+    AGRI_FRAME_ANCESTORS="https://www.modelscope.ai https://modelscope.ai https://www.modelscope.cn https://modelscope.cn https://*.ms.fun"
 
 EXPOSE 7860
 # /mnt/workspace is ModelScope's persistent disk (runtime only): the 6 GB model is downloaded once and kept.

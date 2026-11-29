@@ -92,11 +92,15 @@ async def harden(request: Request, call_next):
             _hits.clear()
     response = await call_next(request)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
-    response.headers.setdefault("X-Frame-Options", "DENY")
+    # Hosts such as ModelScope Studios show the app inside a frame on their own page. List those sites in
+    # AGRI_FRAME_ANCESTORS (space-separated); by default no site may frame the app.
+    frame_ancestors = os.environ.get("AGRI_FRAME_ANCESTORS", "").strip()
+    if not frame_ancestors:
+        response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("Content-Security-Policy",
                                 "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
-                                "font-src 'self' data:; frame-ancestors 'none'")
+                                f"font-src 'self' data:; frame-ancestors {frame_ancestors or chr(39) + 'none' + chr(39)}")
     return response
 
 
