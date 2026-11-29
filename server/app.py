@@ -68,6 +68,7 @@ def sse(event: str, payload: Dict[str, Any]) -> str:
 
 
 SSE_HEADERS = {"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
+KEEPALIVE_SECONDS = float(os.environ.get("AGRI_SSE_KEEPALIVE", "15"))
 
 
 # ---------------------------------------------------------------------------
@@ -193,7 +194,13 @@ async def _llm_events(query: str, result: Dict[str, Any]) -> AsyncIterator[str]:
     if not context:
         return
     name = llm.model_name()
-    yield sse("llm_start", {"model": name, "backend": llm.backend(), "loading": not llm.is_loaded(), "sources": len(context)})
+    yield sse("llm_start", {"model": name, "backend": llm.backend(), "loading": not llm.is_loaded(), "sources": len(context),
+                            **llm.device()})
+    if llm.is_loading():  # the start-up download/load can take many minutes on a CPU host: do not hold the visitor
+        yield sse("llm_error", {"message": f"{name} is still being downloaded and loaded after a restart, so it cannot "
+                                           "write an answer yet. The quoted answer above is complete; ask again in a "
+                                           "few minutes."})
+        return
     started = time.perf_counter()
     loop = asyncio.get_running_loop()
     queue: asyncio.Queue = asyncio.Queue()
@@ -211,7 +218,13 @@ async def _llm_events(query: str, result: Dict[str, Any]) -> AsyncIterator[str]:
     chars = 0
     try:
         while True:
-            kind, value = await queue.get()
+            try:
+                kind, value = await asyncio.wait_for(queue.get(), timeout=KEEPALIVE_SECONDS)
+            except asyncio.TimeoutError:
+                # A slow CPU model can be silent for minutes before its first word; proxies (e.g. ModelScope's
+                # gateway) close idle connections. An SSE comment keeps the connection open and is ignored by the page.
+                yield ": keep-alive\n\n"
+                continue
             if kind == "token":
                 chars += len(value)
                 yield sse("llm_token", {"text": value})

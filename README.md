@@ -21,6 +21,18 @@
 
 See `CONTRIBUTIONS.md` and the agent cards in `docs/agents/`.
 
+## 🌐 Live demo
+
+| Site | Link | What it runs |
+|---|---|---|
+| ModelScope Studio | **[besthospital-punjab.ms.fun](https://besthospital-punjab.ms.fun/)** | Full system: cited answers **plus** answers written by our fine-tuned SmolLM3-3B + PAU QLoRA adapter (CPU) |
+| Render | **[agriagent-punjab.onrender.com](https://agriagent-punjab.onrender.com/)** | Lite mode: cited answers from the knowledge base, no language model |
+
+Both are free tiers, so expect some waiting:
+- **ModelScope:** the model runs on 2 CPU cores, so a written answer takes a minute or more; the quoted
+  answer and sources appear at once. After a restart the model needs a few minutes to load.
+- **Render:** the site sleeps after 15 idle minutes, and the first visit after that takes about a minute.
+
 ## 🌾 Data sources
 
 | Lifecycle stage | Source | Agent | Coverage |
@@ -119,11 +131,25 @@ python run.py --simulate-fault
 python run.py --query "What is the recommended seed rate, average yield, and weather advisory for Wheat PBW 872 in Ludhiana?"
 ```
 
-### Hosted website (Render, free)
+### Hosted websites (free)
+The site is deployed on two free hosts (links under [Live demo](#-live-demo)):
+
+| | Render | ModelScope Docker Studio |
+|---|---|---|
+| Config | `render.yaml` + `Dockerfile` | `Dockerfile.modelscope` (copied to the Studio as `Dockerfile`) |
+| Machine | 512 MB RAM | 2 vCPU, 16 GB RAM, Python 3.10 |
+| Answers | Cited answers only (`AGRI_LLM=off`) | Cited answers + SmolLM3-3B with the PAU QLoRA adapter on CPU (`AGRI_LLM=local`) |
+| Deploys | Automatically on every push to `main` | `scripts/push_to_modelscope.ps1`, then **Launch** in the Studio ([guide](docs/deploy_modelscope.md)) |
+
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/MSRishab007/Intelligent-Agriculture-Information-System-Punjab)
 
-`render.yaml` deploys the website from the `Dockerfile` on Render's free plan in lite mode (cited answers, no GPU).
-The free instance sleeps after 15 idle minutes and takes about a minute to wake, and uploads are cleared on restart.
+Notes for the ModelScope Studio:
+- The Studio stores large files through Git LFS, and some arrive as pointers. The server then downloads the
+  real database dump and adapter weights from this repository's `main` branch, so keep
+  `db/dump/punjab_agri_dump.sql` and `models/pau_agri_smollm3_3b_qlora/` committed as normal files.
+- SmolLM3 is downloaded once from Hugging Face (`AGRI_MODEL_SOURCE=hf`) to the Studio's persistent disk;
+  `AGRI_MODEL_SOURCE=modelscope` downloads it from ModelScope instead (slower from the Singapore region).
+- Uploads on both hosts are temporary and cleared when the service restarts.
 
 ### Quick start on a fresh clone (website + cited answers)
 ```bash

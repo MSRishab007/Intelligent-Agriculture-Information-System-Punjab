@@ -49,7 +49,8 @@ Copy-Item (Join-Path $repo "Dockerfile.modelscope") (Join-Path $work "Dockerfile
 
 Set-Location $work
 git lfs install --local | Out-Null
-git lfs track "*.safetensors" "*.pt" "*.bin" "*.pdf" "*.xlsx" "*.xls" "*.traineddata" "*.sql" `
+# The 9 MB database dump stays a normal git file, so the site's data never depends on LFS.
+git lfs track "*.safetensors" "*.pt" "*.bin" "*.pdf" "*.xlsx" "*.xls" "*.traineddata" `
     "*.png" "*.jpg" "*.jpeg" "*.webp" "tokenizer.json" | Out-Null
 git add -A
 

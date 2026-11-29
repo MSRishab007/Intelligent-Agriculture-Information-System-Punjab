@@ -10,8 +10,11 @@ If db/punjab_agri.db has not been built by `python run.py`, it is restored from 
 """
 
 import json
+import os
 import sqlite3
+import tempfile
 import threading
+import urllib.request
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -51,16 +54,68 @@ SHORT_NAMES = {"Shaheed Bhagat Singh Nagar": "SBS Nagar", "Sahibzada Ajit Singh 
                "Sri Muktsar Sahib": "Muktsar", "Fatehgarh Sahib": "Fatehgarh S."}
 
 
+def _restore(script: str, target: Path) -> None:
+    """Build the store from the dump into a temporary file and rename it, so a failure never leaves a half-built file."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    partial = target.with_name(target.name + ".partial")
+    partial.unlink(missing_ok=True)
+    build = sqlite3.connect(str(partial))
+    try:
+        build.executescript(script)
+        build.commit()
+    finally:
+        build.close()
+    partial.replace(target)
+
+
+LFS_POINTER = "version https://git-lfs"
+# Where to fetch the dump when the host only received a Git LFS pointer (empty AGRI_DUMP_URL disables this).
+DUMP_URL = os.environ.get("AGRI_DUMP_URL", "https://raw.githubusercontent.com/MSRishab007/"
+                          "Intelligent-Agriculture-Information-System-Punjab/main/db/dump/punjab_agri_dump.sql")
+
+
+def _dump_script() -> str:
+    """The SQL dump's text: the committed file, or a download of it when the host has only an LFS pointer."""
+    text = DUMP_PATH.read_text(encoding="utf-8") if DUMP_PATH.exists() else ""
+    if text and not text.startswith(LFS_POINTER):
+        return text
+    problem = "a Git LFS pointer" if text else "missing"
+    if DUMP_URL:
+        print(f"[punjab] {DUMP_PATH} is {problem}; downloading the dump from {DUMP_URL}", flush=True)
+        try:
+            request = urllib.request.Request(DUMP_URL, headers={"User-Agent": "AgriAgent-Punjab/1.0"})
+            with urllib.request.urlopen(request, timeout=120) as response:
+                text = response.read().decode("utf-8")
+            if text and not text.startswith(LFS_POINTER):
+                print(f"[punjab] downloaded the dump ({len(text) / 1e6:.1f} MB)", flush=True)
+                return text
+            print("[punjab] the download is not the SQL dump either", flush=True)
+        except Exception as error:  # noqa: BLE001
+            print(f"[punjab] dump download failed ({type(error).__name__}: {error})", flush=True)
+    raise RuntimeError(f"{DUMP_PATH} is {problem}: upload the real file (about 9 MB) to the host, "
+                       "or run `python run.py` to build the database")
+
+
 def connect() -> sqlite3.Connection:
-    """Open the store read-only, restoring it from the dump on first use if it was never built."""
+    """Open the store read-only, restoring it from the dump on first use if it was never built.
+
+    Some hosts (e.g. ModelScope Studios) run the app as a user who cannot write to the app folder; the store
+    is then built in the temp folder instead.
+    """
+    global DB_PATH
     with _lock:
         if not DB_PATH.exists():
-            if not DUMP_PATH.exists():
-                raise FileNotFoundError("No database: run `python run.py` or restore db/dump/punjab_agri_dump.sql")
-            build = sqlite3.connect(str(DB_PATH))
-            build.executescript(DUMP_PATH.read_text(encoding="utf-8"))
-            build.commit()
-            build.close()
+            fallback = Path(tempfile.gettempdir()) / "agriagent" / DB_PATH.name
+            if fallback.exists():
+                DB_PATH = fallback
+            else:
+                script = _dump_script()
+                try:
+                    _restore(script, DB_PATH)
+                except (OSError, sqlite3.OperationalError) as error:
+                    print(f"[punjab] cannot write {DB_PATH} ({error}); building the store at {fallback}", flush=True)
+                    _restore(script, fallback)
+                    DB_PATH = fallback
     conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn

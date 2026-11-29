@@ -37,6 +37,7 @@ SYSTEM_PROMPT = (
 _lock = threading.Lock()          # one generation at a time on a local model
 _model = None
 _tokenizer = None
+_device: Optional[str] = None   # "cpu" or "cuda" once the local model is loaded
 _load_error: Optional[str] = None
 
 
@@ -118,8 +119,45 @@ def _resolve_model_path(name: str) -> str:
         return name
 
 
+ADAPTER_WEIGHTS = "adapter_model.safetensors"
+# Where to fetch the adapter weights when the host only received a Git LFS pointer (empty disables this).
+ADAPTER_URL = os.environ.get("AGRI_ADAPTER_URL", "https://raw.githubusercontent.com/MSRishab007/"
+                             "Intelligent-Agriculture-Information-System-Punjab/main/models/"
+                             "pau_agri_smollm3_3b_qlora/adapter_model.safetensors")
+
+
+def _usable_adapter(adapter: Optional[str]) -> Optional[str]:
+    """The adapter folder to load, or None. If its weights are only a Git LFS pointer, they are downloaded into a
+    copy of the folder in the temp directory; if that fails, the model runs without the adapter."""
+    weights = os.path.join(adapter or "", ADAPTER_WEIGHTS)
+    if not adapter or not os.path.isfile(weights) or os.path.getsize(weights) >= 10_000:
+        return adapter
+    print(f"[llm] {weights} is only {os.path.getsize(weights)} bytes (a Git LFS pointer)", flush=True)
+    if ADAPTER_URL:
+        import shutil
+        import tempfile
+        import urllib.request
+
+        copy = os.path.join(tempfile.gettempdir(), "agriagent", "adapter")
+        target = os.path.join(copy, ADAPTER_WEIGHTS)
+        try:
+            if not (os.path.isfile(target) and os.path.getsize(target) >= 10_000):
+                shutil.copytree(adapter, copy, dirs_exist_ok=True)
+                print(f"[llm] downloading the adapter weights from {ADAPTER_URL}", flush=True)
+                request = urllib.request.Request(ADAPTER_URL, headers={"User-Agent": "AgriAgent-Punjab/1.0"})
+                with urllib.request.urlopen(request, timeout=300) as response, open(target + ".part", "wb") as out:
+                    shutil.copyfileobj(response, out)
+                os.replace(target + ".part", target)
+            if os.path.getsize(target) >= 10_000:
+                return copy
+        except Exception as error:  # noqa: BLE001
+            print(f"[llm] adapter download failed ({type(error).__name__}: {error})", flush=True)
+    print("[llm] WARNING: running without the adapter", flush=True)
+    return None
+
+
 def _load_local() -> None:
-    global _model, _tokenizer, _load_error
+    global _model, _tokenizer, _load_error, _device
     if _model is not None:
         return
     import torch
@@ -141,7 +179,8 @@ def _load_local() -> None:
         if cuda:
             kwargs["device_map"] = "auto"
         model = AutoModelForCausalLM.from_pretrained(name, **kwargs)
-        adapter = os.environ.get("AGRI_LLM_ADAPTER")  # the project adapter was trained for JSON extraction, so it is off by default
+        # The project adapter was trained for JSON extraction, so it is off by default.
+        adapter = _usable_adapter(os.environ.get("AGRI_LLM_ADAPTER"))
         if adapter and os.path.isdir(adapter):
             from peft import PeftModel
 
@@ -151,6 +190,7 @@ def _load_local() -> None:
             print(f"[llm] adapter loaded from {adapter}", flush=True)
         model.eval()
         print("[llm] model ready", flush=True)
+        _device = "cuda" if cuda else "cpu"
         _model = model
         _load_error = None
     except Exception as error:  # noqa: BLE001
@@ -239,8 +279,24 @@ def stream(question: str, context: List[Dict[str, Any]], computed: str = "",
         yield from _stream_openai(messages, stop)
 
 
+def device() -> Dict[str, Any]:
+    """Where generation runs, so the page can set expectations: a CPU-only host writes slowly."""
+    if backend() != "local":
+        return {"device": "remote", "threads": None}
+    threads = os.environ.get("AGRI_LLM_THREADS")
+    return {"device": _device, "threads": int(threads) if threads and threads.isdigit() else (os.cpu_count() or None)}
+
+
 def is_loaded() -> bool:
     return backend() != "local" or _model is not None
+
+
+_warming = threading.Event()  # set while the background warm-up is downloading/loading the local model
+
+
+def is_loading() -> bool:
+    """True while the start-up warm-up is still downloading or loading the local model."""
+    return backend() == "local" and _model is None and _warming.is_set()
 
 
 def warm_up() -> None:
@@ -252,6 +308,9 @@ def warm_up() -> None:
                     _load_local()
             except Exception:  # noqa: BLE001 - reported through status()
                 pass
+            finally:
+                _warming.clear()
+        _warming.set()
         threading.Thread(target=load, daemon=True).start()
 
 

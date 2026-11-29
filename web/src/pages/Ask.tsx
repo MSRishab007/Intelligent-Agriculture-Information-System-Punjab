@@ -14,7 +14,10 @@ interface Turn {
   error?: string;
   elapsed?: number;
   engine?: string;
-  llm?: { model: string; text: string; state: "loading" | "streaming" | "done" | "error"; error?: string; seconds?: number };
+  llm?: {
+    model: string; text: string; state: "loading" | "streaming" | "done" | "error"; error?: string; seconds?: number;
+    device?: string | null; threads?: number | null; startedAt: number;
+  };
 }
 
 const SUGGESTIONS = [
@@ -66,7 +69,8 @@ export function Ask({ health, districts, district, onDistrict, uploads, onRemove
           if (event === "token") patch(id, (t) => ({ ...t, answer: t.answer + data.text }));
           else if (event === "trace") patch(id, (t) => ({ ...t, trace: [...t.trace, data] }));
           else if (event === "sources") patch(id, (t) => ({ ...t, sources: data.sources }));
-          else if (event === "llm_start") patch(id, (t) => ({ ...t, llm: { model: data.model, text: "", state: data.loading ? "loading" : "streaming" } }));
+          else if (event === "llm_start") patch(id, (t) => ({ ...t, llm: { model: data.model, text: "", state: data.loading ? "loading" : "streaming",
+                                                                          device: data.device, threads: data.threads, startedAt: Date.now() } }));
           else if (event === "llm_token") patch(id, (t) => (t.llm ? { ...t, llm: { ...t.llm, state: "streaming", text: t.llm.text + data.text } } : t));
           else if (event === "llm_done") patch(id, (t) => (t.llm ? { ...t, llm: { ...t.llm, state: "done", seconds: data.seconds } } : t));
           else if (event === "llm_error") patch(id, (t) => (t.llm ? { ...t, llm: { ...t.llm, state: "error", error: data.message } } : t));
@@ -272,13 +276,24 @@ function Cited({ text, onCite, tone }: { text: string; onCite: (n: number) => vo
 function Generated({ turn, onCite }: { turn: Turn; onCite: (n: number) => void }) {
   const llm = turn.llm!;
   const paragraphs = llm.text.trim().split(/\n\n+/).filter(Boolean);
+  const working = llm.state === "loading" || llm.state === "streaming";
+  const onCpu = llm.device === "cpu";
   return (
     <section aria-label="Generated answer" className="mt-5 rounded-md border border-ai/30 bg-ai-soft p-4">
       <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-ai-strong">
         <Sparkles aria-hidden className="size-3.5 text-ai" />
         Written by {llm.model} from the sources above
-        {llm.state === "done" && llm.seconds !== undefined && <span className="tabular font-normal">· {llm.seconds.toFixed(1)} s</span>}
+        {llm.state === "done" && llm.seconds !== undefined && (
+          <span className="tabular font-normal">· {llm.seconds.toFixed(1)} s{onCpu ? " on CPU" : ""}</span>
+        )}
+        {working && <span className="tabular font-normal">· <Elapsed since={llm.startedAt} /></span>}
       </p>
+      {working && onCpu && (
+        <p className="mt-2 text-sm text-muted">
+          This model runs on a CPU{llm.threads ? ` (${llm.threads} ${llm.threads === 1 ? "core" : "cores"})` : ""}, not a GPU, so the
+          written answer can take a few minutes. The quoted answer and sources above are already complete.
+        </p>
+      )}
       {llm.state === "loading" && !llm.text && (
         <p className="mt-2 text-sm text-ink">Loading the model; the first answer takes longer<span className="animate-caret">…</span></p>
       )}
@@ -300,6 +315,16 @@ function Generated({ turn, onCite }: { turn: Turn; onCite: (n: number) => void }
       <p className="mt-3 text-xs text-muted">Generated text can be wrong. Check each number against the quoted lines and sources.</p>
     </section>
   );
+}
+
+/** Seconds since `since`, updated every second while mounted. */
+function Elapsed({ since }: { since: number }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return <>{Math.max(0, Math.floor((now - since) / 1000))} s</>;
 }
 
 function SourceList({ sources, highlight }: { sources: Source[]; highlight: number | null }) {

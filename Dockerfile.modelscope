@@ -6,10 +6,13 @@
 # Base image from ModelScope's registry: Docker Hub is often unreachable from the build servers.
 FROM modelscope-registry.cn-beijing.cr.aliyuncs.com/modelscope-repo/python:3.10
 
+# The international Studios build in Singapore, where the official package sites are fastest.
+# (For a modelscope.cn Studio, set PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ instead.)
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ \
-    PIP_TRUSTED_HOST=mirrors.aliyun.com
+    PIP_DEFAULT_TIMEOUT=300 \
+    PIP_RETRIES=10 \
+    PIP_INDEX_URL=https://pypi.org/simple
 
 # Tesseract for scanned pages. If the package mirror fails, the site still runs without OCR.
 RUN (sed -i 's@deb.debian.org@mirrors.aliyun.com@g' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true) \
@@ -20,16 +23,19 @@ RUN (sed -i 's@deb.debian.org@mirrors.aliyun.com@g' /etc/apt/sources.list.d/debi
 
 WORKDIR /home/user/app
 
-# CPU-only PyTorch (much smaller than the default CUDA build); falls back to the mirror's default build.
-RUN pip install torch --index-url https://download.pytorch.org/whl/cpu || pip install torch
+# CPU-only PyTorch (~200 MB instead of 2+ GB of CUDA libraries). Its small dependencies come from PyPI first,
+# then torch itself from the CPU index with --no-deps, so pip can never fall back to the GPU build.
+RUN pip install filelock "typing-extensions>=4.10" setuptools "sympy>=1.13.3" "networkx>=2.5.1" jinja2 "fsspec>=0.8.5" \
+ && pip install --no-deps torch --index-url https://download.pytorch.org/whl/cpu \
+ && python -c "import torch; print('torch', torch.__version__, 'cuda', torch.version.cuda)"
 
 COPY requirements-dashboard.txt requirements-modelscope.txt ./
 RUN pip install -r requirements-dashboard.txt -r requirements-modelscope.txt
 
-# Node.js comes from PyPI (nodejs-wheel), npm packages from the npmmirror registry.
+# Node.js comes from PyPI (nodejs-wheel), so no Docker Hub image is needed.
 COPY web/package.json web/package-lock.json ./web/
 RUN pip install "nodejs-wheel>=22,<25" \
- && cd web && npm ci --no-audit --no-fund --registry=https://registry.npmmirror.com
+ && cd web && npm ci --no-audit --no-fund
 
 COPY ./ /home/user/app
 RUN cd web && npm run build && rm -rf node_modules
@@ -39,7 +45,7 @@ ENV AGRI_QUERY_ENGINE=lite \
     AGRI_LLM=local \
     DISABLE_LOCAL_LLM=0 \
     AGRI_LLM_MODEL=HuggingFaceTB/SmolLM3-3B \
-    AGRI_MODEL_SOURCE=modelscope \
+    AGRI_MODEL_SOURCE=hf \
     AGRI_MODEL_CACHE=/mnt/workspace/models \
     HF_HOME=/mnt/workspace/hf \
     MODELSCOPE_CACHE=/mnt/workspace/modelscope \

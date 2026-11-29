@@ -150,6 +150,13 @@ def _match_commodity(q: str) -> Optional[str]:
 # Data access
 # ---------------------------------------------------------------------------
 def _connect(db_path: str = DEFAULT_DB) -> sqlite3.Connection:
+    if db_path == DEFAULT_DB:
+        try:  # inside the website: one shared restore, which also works when the app folder is read-only
+            from server import punjab
+
+            return punjab.connect()
+        except ImportError:
+            pass
     dump = os.path.join(PROJECT_ROOT, "db", "dump", "punjab_agri_dump.sql")
     if not os.path.exists(db_path) and db_path == DEFAULT_DB and os.path.exists(dump):
         build = sqlite3.connect(db_path)  # fresh clone: restore the committed dump once
@@ -442,7 +449,8 @@ def _provenance(conn: sqlite3.Connection, p: Dict[str, Any]) -> Optional[Dict[st
     page = re.search(r"pdf_page=(\d+)", loc)
     where = f"page {page.group(1)} of {SOURCE_NAMES.get(row['source'], row['source'])}" if page else \
         f"{SOURCE_NAMES.get(row['source'], row['source'])} at {loc}"
-    text = (f"{re.sub(r' \\[\\d+\\]', '', base['answer']).rstrip('.')}. This value comes from {where} [1]. "
+    lead = re.sub(r" \[\d+\]", "", base["answer"]).rstrip(".")  # outside the f-string: Python 3.10 forbids backslashes there
+    text = (f"{lead}. This value comes from {where} [1]. "
             f"It was extracted by {row['agent']} in run {row['run_id'][:8]} and stored as record {row['record_id']} "
             f"with locator {loc}.{check}")
     return {"answer": text, "rows": [dict(row)], "citations": [_cite(row)], "sql": base["sql"]}
